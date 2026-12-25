@@ -6,7 +6,7 @@ and does not implement M7b, M7c, or M8.
 
 ## 1. Sources and conventions
 
-- P. Ochem and J. Zelinsky, *On restrained odd perfect numbers*,
+- P. Ochem and J. Zelinsky, *On odd perfect numbers with exactly one even exponent greater than 2*,
   [arXiv:2607.19746](https://arxiv.org/abs/2607.19746), v1,
   22 July 2026, particularly Lemmas 3–8 and Theorem 1.
 - P. Ochem, [restrained OPN project and open questions](https://www.lirmm.fr/~ochem/opn/restrained/).
@@ -46,8 +46,11 @@ otherwise r divides the sum exactly when ord_r(s) divides a+1.
 This follows from the geometric sum modulo r. For s=r the sum is 1
 modulo r. Hence even order cannot supply a target from an even exponent
 (Lemma 4). When d=ord_r(s)>1 and r divides sigma(s^a), d divides a+1
-and r divides sigma(s^(d-1)); if a+1 divides b+1 then every prime
-divisor of sigma(s^a) divides sigma(s^b) (Lemma 5 mechanism).
+and r divides sigma(s^(d-1)). More precisely, for distinct primes
+s,r,t with s and r not dividing t-1, if ord_s(t) divides ord_r(t),
+then r | sigma(t^a) implies s | sigma(t^a) (Lemma 5). This follows
+by transitivity of divisibility of the orders into a+1. Also, if
+a+1 divides b+1 then sigma(t^a) divides sigma(t^b).
 The modular predicate in restricted.py does not evaluate enormous powers.
 
 Every prime divisor r of F(s) is 3 or 1 mod 3; v_3(F(s)) is 1 when
@@ -94,7 +97,13 @@ We do not independently reconstruct the large factor-chain exclusions
 or sieve giving this threshold. The model explicitly assumes n=3;
 the large lower bound is a separate opt-in literature premise.
 No power 3^q is constructed. This does not reproduce the complete
-restrained-case theorem from first principles.
+restrained-case theorem from first principles. The introduction to
+Ochem–Zelinsky also lists earlier restrictions q != 2 mod 3 and
+q not in {4,6,10,12}; these are not encoded as new typed constraints
+in M7a. In the unbounded witness family one can take arbitrarily
+large multiples of six, so these exclusions on q alone do not
+remove that family. This is not a witness for all restrictions
+in the paper.
 
 ### Capacity lemma (Lemma 8)
 
@@ -180,7 +189,13 @@ X<=C1 H+C0, not a counterexample to that inequality for OPNs.
 ## 5. Regression arithmetic and subsequent stages
 
 Small exact modular-sum tests check the divisibility predicate
-independently. Factorization identities from Petrosian show that
+independently. As a short factor-chain example, 5 cannot divide a
+restrained OPN with n=3: Lemma 6 excludes 5 as Euler prime, and
+5² forces 31, then 31² forces 331, then 331² forces 7.
+The primes 31, 331 and 7 are all 3 mod 4, so none is Euler.
+But sigma(3² 5² 7²)/(3² 5² 7²) = 7657/3675 > 2, a contradiction.
+The three divisor-sum identities are regression-tested; the full
+factor-tree search is not. Factorization identities from Petrosian show that
 local image capacity is not simply a distinct-neighbor count:
 F(521)=31²*283 and F(119747)=31*307*1506721. The largest Phi5 factors
 of 24979 and 44491 coincide at 363731, so injectivity of that map
