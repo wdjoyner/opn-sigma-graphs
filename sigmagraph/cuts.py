@@ -4,7 +4,10 @@ All tests concern fixed integer inputs, not partial exponent assignments.
 A failed OPN predicate excludes only that input. A passed local test does
 not establish perfectness. Partial edge weights are lower bounds.
 """
+from collections import Counter
 from dataclasses import dataclass
+from enum import Enum
+from typing import Literal
 from fractions import Fraction
 from math import prod
 
@@ -15,19 +18,47 @@ from .layers import CyclotomicBlowup
 @dataclass(frozen=True)
 class CutResult:
     subset: frozenset[int]
-    incoming: int
-    outgoing: int
+    incoming_factors: tuple[tuple[int, int], ...]
+    outgoing_factors: tuple[tuple[int, int], ...]
     complete: bool
     abundancy: Fraction
     defect_factor: Fraction | None
     recovered_abundancy: Fraction | None
+    scope: Literal['extended', 'internal_odd']
+
+    @property
+    def exact(self) -> bool:
+        """Whether both crossing products are exact (otherwise lower bounds)."""
+        return self.complete
+
+    @property
+    def incoming(self) -> int:
+        return prod(r**e for r, e in self.incoming_factors)
+
+    @property
+    def outgoing(self) -> int:
+        return prod(r**e for r, e in self.outgoing_factors)
+
+
+class Status(str, Enum):
+    PASS = 'pass'
+    FAIL = 'fail'
+    UNRESOLVED = 'unresolved'
+    NOT_APPLICABLE = 'not_applicable'
 
 
 @dataclass(frozen=True)
 class Check:
     name: str
-    status: str  # pass, fail, unresolved, not_applicable
+    status: Status
     detail: str
+
+    def __post_init__(self):
+        object.__setattr__(self, 'status', Status(self.status))
+
+
+def any_fail(checks) -> bool:
+    return any(c.status == Status.FAIL for c in checks)
 
 
 @dataclass(frozen=True)
@@ -37,7 +68,16 @@ class OPNCutResult:
     epsilon: int
     predicted_abundancy: Fraction | None
     equality: Check
-    inequalities: Check
+    abundancy_bounds: Check
+    ratio_bounds: Check
+
+    @property
+    def inequalities(self) -> Check:
+        """Compatibility aggregate: fail if either bound fails."""
+        checks = (self.abundancy_bounds, self.ratio_bounds)
+        status = ('fail' if any_fail(checks) else 'unresolved'
+                  if any(c.status == Status.UNRESOLVED for c in checks) else 'pass')
+        return Check('cut_bounds', status, 'combined direct and crossing bounds')
 
 
 def _support(b):
@@ -59,11 +99,21 @@ def _check(name, truth, detail):
 
 
 def _crossing(weights, subset):
-    incoming = prod(r**e for (s, r), e in weights.items()
-                    if s not in subset and r in subset)
-    outgoing = prod(r**e for (s, r), e in weights.items()
-                    if s in subset and r not in subset)
-    return incoming, outgoing
+    incoming, outgoing = Counter(), Counter()
+    for (s, r), e in weights.items():
+        if s not in subset and r in subset:
+            incoming[r] += e
+        elif s in subset and r not in subset:
+            outgoing[r] += e
+    return tuple(sorted(incoming.items())), tuple(sorted(outgoing.items()))
+
+
+def _ratio(O, I, epsilon=0):
+    exponents = Counter(dict(O))
+    exponents.subtract(dict(I))
+    exponents[2] += epsilon
+    return Fraction(prod(r**e for r, e in exponents.items() if e > 0),
+                    prod(r**(-e) for r, e in exponents.items() if e < 0))
 
 
 def _local_abundancy(b, subset):
@@ -84,17 +134,19 @@ def extended_cut(b: CyclotomicBlowup, subset) -> CutResult:
     I, O = _crossing(W, A)
     h = _local_abundancy(b, A)
     if not b.complete:
-        return CutResult(A, I, O, False, h, None, None)
+        return CutResult(A, I, O, False, h, None, None, 'extended')
     D = prod((Fraction(r)**(
         sum(e for (s, t), e in W.items() if t == r) - b.a[r])
         for r in A), start=Fraction(1))
-    return CutResult(A, I, O, True, h, D, D * Fraction(O, I))
+    return CutResult(A, I, O, True, h, D, D * _ratio(O, I), 'extended')
 
 
 def opn_cut(b: CyclotomicBlowup, subset) -> OPNCutResult:
     """Test the necessary OPN cut formula and strict inequalities.
 
-    Requires Euler form and a nonempty proper subset of the support.
+    Requires Euler form and a nonempty proper subset of the support;
+    invalid cut requests raise ValueError. Use opn_balance for the
+    Euler-form rejection predicate.
     Uses internal odd-prime edges, not the extended crossing products.
     Unknown factors cannot be assumed to contribute zero.
     """
@@ -109,20 +161,16 @@ def opn_cut(b: CyclotomicBlowup, subset) -> OPNCutResult:
     I, O = _crossing(W, A)
     h = _local_abundancy(b, A)
     eps = int(p in A)
-    cut = CutResult(A, I, O, b.complete, h, None, None)
-    ratio = Fraction(2**eps * O, I) if b.complete else None
+    cut = CutResult(A, I, O, b.complete, h, None, None, 'internal_odd')
+    ratio = _ratio(O, I, eps) if b.complete else None
     eq = (Check("cut_equality", "unresolved", "incomplete factorization")
           if ratio is None else
           _check("cut_equality", h == ratio, "h(M) = 2**epsilon O/I"))
-    # Direct abundancy is exact even for partial layer factorizations.
-    if not 1 < h < 2:
-        bounds = Check("cut_bounds", "fail", "exact subset abundancy outside (1,2)")
-    elif ratio is None:
-        bounds = Check("cut_bounds", "unresolved", "incomplete crossing products")
-    else:
-        bounds = _check("cut_bounds", 1 < ratio < 2,
-                        "1 < 2**epsilon O/I < 2")
-    return OPNCutResult(cut, p, eps, ratio, eq, bounds)
+    direct = _check("abundancy_bounds", 1 < h < 2, "1 < h(M) < 2")
+    bounds = (Check("ratio_bounds", "unresolved", "incomplete crossing products")
+              if ratio is None else
+              _check("ratio_bounds", 1 < ratio < 2, "1 < 2**epsilon O/I < 2"))
+    return OPNCutResult(cut, p, eps, ratio, eq, direct, bounds)
 
 
 def valuation_balance(b: CyclotomicBlowup, k: int = 2) -> tuple[Check, ...]:
@@ -171,7 +219,7 @@ def opn_capacity(b: CyclotomicBlowup) -> tuple[Check, ...]:
     """
     p = _euler_prime(b)
     if p is None:
-        return (Check("euler_form", "not_applicable", "not Euler form"),)
+        return (Check("euler_form", "fail", "not Euler form"),)
     S = _support(b)
     T = {s for s in S if s == p or b.a[s] >= 4}
     ordinary = S - T
@@ -201,6 +249,8 @@ def opn_layer_capacity(b: CyclotomicBlowup) -> tuple[Check, ...]:
     Zsigmondy's exceptions do not occur for Euler-form inputs. Each layer
     must have an odd primitive target in the support. Unknown cofactors
     leave the obligation unresolved unless a known internal target suffices.
+    On complete layers this adds no exclusion beyond odd closure; it records
+    obligations individually for later typed/Hall bookkeeping.
     """
     if _euler_prime(b) is None:
         return (Check("euler_form", "not_applicable", "not Euler form"),)
@@ -219,6 +269,8 @@ def formal_abundancy(factorization) -> Fraction:
     """Formal spoof ratio; no primality claim and no valuation graph.
 
     Works for integer bases >= 2 with positive integer exponents.
+    Bases need not be coprime; this is only a formal product, not the
+    divisor sum of the represented integer.
     This is deliberately separate from the genuine graph API.
     """
     if not factorization or any(type(s) is not int or s < 2 or
