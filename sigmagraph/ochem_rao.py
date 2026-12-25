@@ -5,11 +5,22 @@ and the existing rational verifier.  No solver or exponent cap is needed.
 """
 from collections import Counter
 from dataclasses import replace
+from typing import NamedTuple
 
 from .relaxation import ConstraintRow, Scope, build_model, edge, mass, x
+from .vertex_types import VertexType
 
 
 OR_ROW = "or:normalized-phi3-injectivity"
+
+
+class _Groups(NamedTuple):
+    E: tuple[VertexType, ...]
+    D: tuple[VertexType, ...]
+    B: tuple[VertexType, ...]
+    H: tuple[VertexType, ...]
+    C: tuple[VertexType, ...]
+    R: tuple[VertexType, ...]
 
 
 def _groups(model):
@@ -20,7 +31,9 @@ def _groups(model):
     H = tuple(t for t in model.types if t not in E + D + B)
     C = tuple(t for t in B if t.residue % 3 == 1)
     R = tuple(t for t in model.types if t.residue % 3 == 1)
-    return E, D, B, H, C, R
+    if not all(not t.special and t.exponent_min >= 4 for t in H):
+        raise ValueError("unrecognized type in higher-exponent group")
+    return _Groups(E, D, B, H, C, R)
 
 
 def build_ochem_rao_model(**kwargs):
@@ -111,10 +124,45 @@ def ochem_rao_problem(**kwargs):
     return model, model.affine_objective("18/7", scale=7), -31, ochem_rao_multipliers(model)
 
 
-def certificate_record(**kwargs):
+def sharpened_ochem_rao_problem(**kwargs):
+    """Exact corollary using existing M3 outflow and zero-edge rows.
+
+    The original benchmark constructor retains the published constant.
+    Here the unconditional constant is -29, or -15 when 3 is absent.
+    This proof also works with no explicitly tracked cyclotomic levels.
+    """
+    model, objective, _, weights = ochem_rao_problem(**kwargs)
+    if model.three_free:
+        return model, objective, -15, weights
+
+    groups = _groups(model)
+    w = Counter(weights)
+    for s in groups.D:
+        if s.ordinary:
+            # Replace 2*sum_R y(s,t) by 2*(sum_R y(s,t) - x(s)).
+            # All destinations outside R are excluded for this source:
+            # residue 2 by Phi_3, and 3 by the no-loop singleton rule.
+            for t in model.types:
+                if t in groups.R:
+                    w["nn:" + edge(s, t)] -= 2
+                else:
+                    w["zero:" + edge(s, t)] -= 2
+            w["out:" + s.key] += 2
+        else:
+            # f3 - 2*d already includes at least 2*x(s) here.
+            w["nn:" + x(s)] -= 2
+    # Use 14 rather than 16 times the singleton bound, and shift
+    # the Euler equality by 2. All column changes now cancel.
+    w["singleton:3"] -= 2
+    w["euler_count"] += 2
+    return model, objective, -29, {k: v for k, v in w.items() if v}
+
+
+def certificate_record(*, commit_sha=None, **kwargs):
     """Full version-1 record, including all generated rows."""
     model, objective, bound, weights = ochem_rao_problem(**kwargs)
-    return model.certificate_record(objective, bound, weights, solver="none")
+    return model.certificate_record(objective, bound, weights,
+                                    commit_sha=commit_sha, solver="none")
 
 
 if __name__ == "__main__":
