@@ -6,6 +6,7 @@ checks only the linear algebra over the rationals. Nonnegativity of
 variables, if required, must be expressed as rows of M.
 """
 
+from collections.abc import Mapping
 from fractions import Fraction
 
 
@@ -83,6 +84,54 @@ def verify_sparse_certificate(rows, objective, bound, weights):
                 lhs[j] += w * coefficient
         rhs += w * _rational(constant)
     return valid_signs and tuple(lhs) == c and rhs >= d
+
+
+def verify_certificate_record(record):
+    """Check a version-1 serialized unconditional certificate.
+
+    Unlike the low-level arithmetic verifier, this entry point retains
+    the row metadata and rejects any nonzero conjectural multiplier.
+    Zero-weight conjectural rows are allowed and still checked for
+    well-formed arithmetic. Unknown row IDs/scopes and malformed
+    dimensions raise ValueError; a false linear implication returns False.
+    This is not authentication: a dishonest change to a row's coefficients
+    or scope cannot be detected without checking its provenance.
+    """
+    if type(record["schema_version"]) is not int or record["schema_version"] != 1:
+        raise ValueError("unsupported certificate schema version")
+    variables = tuple(record["variables"])
+    if (not variables or any(not isinstance(k, str) or not k for k in variables)
+            or len(set(variables)) != len(variables)):
+        raise ValueError("unique nonempty variable identifiers required")
+    objective = tuple(record["objective"])
+    if len(objective) != len(variables):
+        raise ValueError("objective dimension differs from variable count")
+    rows = tuple(record["rows"])
+    identifiers = [row["identifier"] for row in rows]
+    if (any(not isinstance(k, str) or not k for k in identifiers)
+            or len(set(identifiers)) != len(identifiers)):
+        raise ValueError("unique nonempty row identifiers required")
+    multipliers = record["multipliers"]
+    if not isinstance(multipliers, Mapping):
+        raise ValueError("named multipliers required")
+    if not set(multipliers) <= set(identifiers):
+        raise ValueError("unknown row identifier in certificate")
+    allowed_scopes = {"general_integer_identity", "opn_necessary_condition",
+                      "model_normalization", "conjectural"}
+    weights = []
+    sparse = []
+    for row in rows:
+        if type(row["dimension"]) is not int or row["dimension"] != len(variables):
+            raise ValueError("row dimension differs from variable count")
+        scope = row["scope"]
+        if scope not in allowed_scopes:
+            raise ValueError("unknown row scope")
+        weight = _rational(multipliers.get(row["identifier"], 0))
+        if scope == "conjectural" and weight:
+            raise ValueError("conjectural premise in certificate record")
+        weights.append(weight)
+        sparse.append((row["relation"], row["coefficients"], row["rhs"]))
+    return verify_sparse_certificate(sparse, objective, record["bound"], weights)
 
 
 def toy_certificate():
