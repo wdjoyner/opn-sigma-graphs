@@ -159,3 +159,22 @@ def test_no_integer_rounding_or_target_row():
     assert w["ch:5.13"] == 3 and w[CAPACITY_ROW] == 1
     assert "ch:5.19" not in w
     assert m.verify(c,b,w)
+
+
+@pytest.mark.parametrize("free", [False,True])
+def test_off_residue_phantom_cannot_supply_residue_one_capacity(free):
+    old,_,_,_ = clayton_hansen_problem(three_free=free)
+    m,_,_,_ = euler_capacity_problem(three_free=free)
+    v = old_typed_witness(old)
+    e = classify(m.types,13,1,True)
+    h = classify(m.types,5,4,False)
+    # M5's phantom construction repairs the coarse Euler-capacity deficit.
+    # It cannot repair the deficit restricted to residue-one target labels.
+    v.update({mass(h):1,edge(e,h):1,layer(e,2,h,True):1})
+    v["ch:g"] += 1
+    v["ch:O"] += 1
+    assert old.is_feasible(v)
+    assert h.key in m.phantom_sinks(v)
+    failed = m.violations(v)
+    assert CAPACITY_ROW not in failed
+    assert RESIDUE_CAPACITY_ROW in failed
