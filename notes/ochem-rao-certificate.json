@@ -1,0 +1,4152 @@
+{
+  "schema_version": 1,
+  "assumptions": [
+    "N is an odd perfect number"
+  ],
+  "normalization": "affine",
+  "min_omega": null,
+  "commit_sha": null,
+  "solver": "none",
+  "levels": [
+    2,
+    3
+  ],
+  "types": [
+    {
+      "key": "Q2_r3_p3",
+      "special": false,
+      "exponent_min": 2,
+      "exponent_max": 2,
+      "modulus": 12,
+      "residue": 3,
+      "prime_min": 3,
+      "prime_stop": 4
+    },
+    {
+      "key": "Q2_r1_p5",
+      "special": false,
+      "exponent_min": 2,
+      "exponent_max": 2,
+      "modulus": 12,
+      "residue": 1,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q2_r5_p5",
+      "special": false,
+      "exponent_min": 2,
+      "exponent_max": 2,
+      "modulus": 12,
+      "residue": 5,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q2_r7_p5",
+      "special": false,
+      "exponent_min": 2,
+      "exponent_max": 2,
+      "modulus": 12,
+      "residue": 7,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q2_r11_p5",
+      "special": false,
+      "exponent_min": 2,
+      "exponent_max": 2,
+      "modulus": 12,
+      "residue": 11,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q4+_r3_p3",
+      "special": false,
+      "exponent_min": 4,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 3,
+      "prime_min": 3,
+      "prime_stop": 4
+    },
+    {
+      "key": "Q4+_r1_p5",
+      "special": false,
+      "exponent_min": 4,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 1,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q4+_r5_p5",
+      "special": false,
+      "exponent_min": 4,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 5,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q4+_r7_p5",
+      "special": false,
+      "exponent_min": 4,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 7,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "Q4+_r11_p5",
+      "special": false,
+      "exponent_min": 4,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 11,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "E1+_r1_p5",
+      "special": true,
+      "exponent_min": 1,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 1,
+      "prime_min": 5,
+      "prime_stop": null
+    },
+    {
+      "key": "E1+_r5_p5",
+      "special": true,
+      "exponent_min": 1,
+      "exponent_max": null,
+      "modulus": 12,
+      "residue": 5,
+      "prime_min": 5,
+      "prime_stop": null
+    }
+  ],
+  "variables": [
+    "x:Q2_r3_p3",
+    "A:Q2_r3_p3",
+    "x:Q2_r1_p5",
+    "A:Q2_r1_p5",
+    "x:Q2_r5_p5",
+    "A:Q2_r5_p5",
+    "x:Q2_r7_p5",
+    "A:Q2_r7_p5",
+    "x:Q2_r11_p5",
+    "A:Q2_r11_p5",
+    "x:Q4+_r3_p3",
+    "A:Q4+_r3_p3",
+    "x:Q4+_r1_p5",
+    "A:Q4+_r1_p5",
+    "x:Q4+_r5_p5",
+    "A:Q4+_r5_p5",
+    "x:Q4+_r7_p5",
+    "A:Q4+_r7_p5",
+    "x:Q4+_r11_p5",
+    "A:Q4+_r11_p5",
+    "x:E1+_r1_p5",
+    "A:E1+_r1_p5",
+    "x:E1+_r5_p5",
+    "A:E1+_r5_p5",
+    "y:Q2_r3_p3:Q2_r3_p3",
+    "p:Q2_r3_p3:2:Q2_r3_p3",
+    "n:Q2_r3_p3:2:Q2_r3_p3",
+    "p:Q2_r3_p3:3:Q2_r3_p3",
+    "n:Q2_r3_p3:3:Q2_r3_p3",
+    "res:Q2_r3_p3:Q2_r3_p3",
+    "y:Q2_r3_p3:Q2_r1_p5",
+    "p:Q2_r3_p3:2:Q2_r1_p5",
+    "n:Q2_r3_p3:2:Q2_r1_p5",
+    "p:Q2_r3_p3:3:Q2_r1_p5",
+    "n:Q2_r3_p3:3:Q2_r1_p5",
+    "res:Q2_r3_p3:Q2_r1_p5",
+    "y:Q2_r3_p3:Q2_r5_p5",
+    "p:Q2_r3_p3:2:Q2_r5_p5",
+    "n:Q2_r3_p3:2:Q2_r5_p5",
+    "p:Q2_r3_p3:3:Q2_r5_p5",
+    "n:Q2_r3_p3:3:Q2_r5_p5",
+    "res:Q2_r3_p3:Q2_r5_p5",
+    "y:Q2_r3_p3:Q2_r7_p5",
+    "p:Q2_r3_p3:2:Q2_r7_p5",
+    "n:Q2_r3_p3:2:Q2_r7_p5",
+    "p:Q2_r3_p3:3:Q2_r7_p5",
+    "n:Q2_r3_p3:3:Q2_r7_p5",
+    "res:Q2_r3_p3:Q2_r7_p5",
+    "y:Q2_r3_p3:Q2_r11_p5",
+    "p:Q2_r3_p3:2:Q2_r11_p5",
+    "n:Q2_r3_p3:2:Q2_r11_p5",
+    "p:Q2_r3_p3:3:Q2_r11_p5",
+    "n:Q2_r3_p3:3:Q2_r11_p5",
+    "res:Q2_r3_p3:Q2_r11_p5",
+    "y:Q2_r3_p3:Q4+_r3_p3",
+    "p:Q2_r3_p3:2:Q4+_r3_p3",
+    "n:Q2_r3_p3:2:Q4+_r3_p3",
+    "p:Q2_r3_p3:3:Q4+_r3_p3",
+    "n:Q2_r3_p3:3:Q4+_r3_p3",
+    "res:Q2_r3_p3:Q4+_r3_p3",
+    "y:Q2_r3_p3:Q4+_r1_p5",
+    "p:Q2_r3_p3:2:Q4+_r1_p5",
+    "n:Q2_r3_p3:2:Q4+_r1_p5",
+    "p:Q2_r3_p3:3:Q4+_r1_p5",
+    "n:Q2_r3_p3:3:Q4+_r1_p5",
+    "res:Q2_r3_p3:Q4+_r1_p5",
+    "y:Q2_r3_p3:Q4+_r5_p5",
+    "p:Q2_r3_p3:2:Q4+_r5_p5",
+    "n:Q2_r3_p3:2:Q4+_r5_p5",
+    "p:Q2_r3_p3:3:Q4+_r5_p5",
+    "n:Q2_r3_p3:3:Q4+_r5_p5",
+    "res:Q2_r3_p3:Q4+_r5_p5",
+    "y:Q2_r3_p3:Q4+_r7_p5",
+    "p:Q2_r3_p3:2:Q4+_r7_p5",
+    "n:Q2_r3_p3:2:Q4+_r7_p5",
+    "p:Q2_r3_p3:3:Q4+_r7_p5",
+    "n:Q2_r3_p3:3:Q4+_r7_p5",
+    "res:Q2_r3_p3:Q4+_r7_p5",
+    "y:Q2_r3_p3:Q4+_r11_p5",
+    "p:Q2_r3_p3:2:Q4+_r11_p5",
+    "n:Q2_r3_p3:2:Q4+_r11_p5",
+    "p:Q2_r3_p3:3:Q4+_r11_p5",
+    "n:Q2_r3_p3:3:Q4+_r11_p5",
+    "res:Q2_r3_p3:Q4+_r11_p5",
+    "y:Q2_r3_p3:E1+_r1_p5",
+    "p:Q2_r3_p3:2:E1+_r1_p5",
+    "n:Q2_r3_p3:2:E1+_r1_p5",
+    "p:Q2_r3_p3:3:E1+_r1_p5",
+    "n:Q2_r3_p3:3:E1+_r1_p5",
+    "res:Q2_r3_p3:E1+_r1_p5",
+    "y:Q2_r3_p3:E1+_r5_p5",
+    "p:Q2_r3_p3:2:E1+_r5_p5",
+    "n:Q2_r3_p3:2:E1+_r5_p5",
+    "p:Q2_r3_p3:3:E1+_r5_p5",
+    "n:Q2_r3_p3:3:E1+_r5_p5",
+    "res:Q2_r3_p3:E1+_r5_p5",
+    "y:Q2_r1_p5:Q2_r3_p3",
+    "p:Q2_r1_p5:2:Q2_r3_p3",
+    "n:Q2_r1_p5:2:Q2_r3_p3",
+    "p:Q2_r1_p5:3:Q2_r3_p3",
+    "n:Q2_r1_p5:3:Q2_r3_p3",
+    "res:Q2_r1_p5:Q2_r3_p3",
+    "y:Q2_r1_p5:Q2_r1_p5",
+    "p:Q2_r1_p5:2:Q2_r1_p5",
+    "n:Q2_r1_p5:2:Q2_r1_p5",
+    "p:Q2_r1_p5:3:Q2_r1_p5",
+    "n:Q2_r1_p5:3:Q2_r1_p5",
+    "res:Q2_r1_p5:Q2_r1_p5",
+    "y:Q2_r1_p5:Q2_r5_p5",
+    "p:Q2_r1_p5:2:Q2_r5_p5",
+    "n:Q2_r1_p5:2:Q2_r5_p5",
+    "p:Q2_r1_p5:3:Q2_r5_p5",
+    "n:Q2_r1_p5:3:Q2_r5_p5",
+    "res:Q2_r1_p5:Q2_r5_p5",
+    "y:Q2_r1_p5:Q2_r7_p5",
+    "p:Q2_r1_p5:2:Q2_r7_p5",
+    "n:Q2_r1_p5:2:Q2_r7_p5",
+    "p:Q2_r1_p5:3:Q2_r7_p5",
+    "n:Q2_r1_p5:3:Q2_r7_p5",
+    "res:Q2_r1_p5:Q2_r7_p5",
+    "y:Q2_r1_p5:Q2_r11_p5",
+    "p:Q2_r1_p5:2:Q2_r11_p5",
+    "n:Q2_r1_p5:2:Q2_r11_p5",
+    "p:Q2_r1_p5:3:Q2_r11_p5",
+    "n:Q2_r1_p5:3:Q2_r11_p5",
+    "res:Q2_r1_p5:Q2_r11_p5",
+    "y:Q2_r1_p5:Q4+_r3_p3",
+    "p:Q2_r1_p5:2:Q4+_r3_p3",
+    "n:Q2_r1_p5:2:Q4+_r3_p3",
+    "p:Q2_r1_p5:3:Q4+_r3_p3",
+    "n:Q2_r1_p5:3:Q4+_r3_p3",
+    "res:Q2_r1_p5:Q4+_r3_p3",
+    "y:Q2_r1_p5:Q4+_r1_p5",
+    "p:Q2_r1_p5:2:Q4+_r1_p5",
+    "n:Q2_r1_p5:2:Q4+_r1_p5",
+    "p:Q2_r1_p5:3:Q4+_r1_p5",
+    "n:Q2_r1_p5:3:Q4+_r1_p5",
+    "res:Q2_r1_p5:Q4+_r1_p5",
+    "y:Q2_r1_p5:Q4+_r5_p5",
+    "p:Q2_r1_p5:2:Q4+_r5_p5",
+    "n:Q2_r1_p5:2:Q4+_r5_p5",
+    "p:Q2_r1_p5:3:Q4+_r5_p5",
+    "n:Q2_r1_p5:3:Q4+_r5_p5",
+    "res:Q2_r1_p5:Q4+_r5_p5",
+    "y:Q2_r1_p5:Q4+_r7_p5",
+    "p:Q2_r1_p5:2:Q4+_r7_p5",
+    "n:Q2_r1_p5:2:Q4+_r7_p5",
+    "p:Q2_r1_p5:3:Q4+_r7_p5",
+    "n:Q2_r1_p5:3:Q4+_r7_p5",
+    "res:Q2_r1_p5:Q4+_r7_p5",
+    "y:Q2_r1_p5:Q4+_r11_p5",
+    "p:Q2_r1_p5:2:Q4+_r11_p5",
+    "n:Q2_r1_p5:2:Q4+_r11_p5",
+    "p:Q2_r1_p5:3:Q4+_r11_p5",
+    "n:Q2_r1_p5:3:Q4+_r11_p5",
+    "res:Q2_r1_p5:Q4+_r11_p5",
+    "y:Q2_r1_p5:E1+_r1_p5",
+    "p:Q2_r1_p5:2:E1+_r1_p5",
+    "n:Q2_r1_p5:2:E1+_r1_p5",
+    "p:Q2_r1_p5:3:E1+_r1_p5",
+    "n:Q2_r1_p5:3:E1+_r1_p5",
+    "res:Q2_r1_p5:E1+_r1_p5",
+    "y:Q2_r1_p5:E1+_r5_p5",
+    "p:Q2_r1_p5:2:E1+_r5_p5",
+    "n:Q2_r1_p5:2:E1+_r5_p5",
+    "p:Q2_r1_p5:3:E1+_r5_p5",
+    "n:Q2_r1_p5:3:E1+_r5_p5",
+    "res:Q2_r1_p5:E1+_r5_p5",
+    "y:Q2_r5_p5:Q2_r3_p3",
+    "p:Q2_r5_p5:2:Q2_r3_p3",
+    "n:Q2_r5_p5:2:Q2_r3_p3",
+    "p:Q2_r5_p5:3:Q2_r3_p3",
+    "n:Q2_r5_p5:3:Q2_r3_p3",
+    "res:Q2_r5_p5:Q2_r3_p3",
+    "y:Q2_r5_p5:Q2_r1_p5",
+    "p:Q2_r5_p5:2:Q2_r1_p5",
+    "n:Q2_r5_p5:2:Q2_r1_p5",
+    "p:Q2_r5_p5:3:Q2_r1_p5",
+    "n:Q2_r5_p5:3:Q2_r1_p5",
+    "res:Q2_r5_p5:Q2_r1_p5",
+    "y:Q2_r5_p5:Q2_r5_p5",
+    "p:Q2_r5_p5:2:Q2_r5_p5",
+    "n:Q2_r5_p5:2:Q2_r5_p5",
+    "p:Q2_r5_p5:3:Q2_r5_p5",
+    "n:Q2_r5_p5:3:Q2_r5_p5",
+    "res:Q2_r5_p5:Q2_r5_p5",
+    "y:Q2_r5_p5:Q2_r7_p5",
+    "p:Q2_r5_p5:2:Q2_r7_p5",
+    "n:Q2_r5_p5:2:Q2_r7_p5",
+    "p:Q2_r5_p5:3:Q2_r7_p5",
+    "n:Q2_r5_p5:3:Q2_r7_p5",
+    "res:Q2_r5_p5:Q2_r7_p5",
+    "y:Q2_r5_p5:Q2_r11_p5",
+    "p:Q2_r5_p5:2:Q2_r11_p5",
+    "n:Q2_r5_p5:2:Q2_r11_p5",
+    "p:Q2_r5_p5:3:Q2_r11_p5",
+    "n:Q2_r5_p5:3:Q2_r11_p5",
+    "res:Q2_r5_p5:Q2_r11_p5",
+    "y:Q2_r5_p5:Q4+_r3_p3",
+    "p:Q2_r5_p5:2:Q4+_r3_p3",
+    "n:Q2_r5_p5:2:Q4+_r3_p3",
+    "p:Q2_r5_p5:3:Q4+_r3_p3",
+    "n:Q2_r5_p5:3:Q4+_r3_p3",
+    "res:Q2_r5_p5:Q4+_r3_p3",
+    "y:Q2_r5_p5:Q4+_r1_p5",
+    "p:Q2_r5_p5:2:Q4+_r1_p5",
+    "n:Q2_r5_p5:2:Q4+_r1_p5",
+    "p:Q2_r5_p5:3:Q4+_r1_p5",
+    "n:Q2_r5_p5:3:Q4+_r1_p5",
+    "res:Q2_r5_p5:Q4+_r1_p5",
+    "y:Q2_r5_p5:Q4+_r5_p5",
+    "p:Q2_r5_p5:2:Q4+_r5_p5",
+    "n:Q2_r5_p5:2:Q4+_r5_p5",
+    "p:Q2_r5_p5:3:Q4+_r5_p5",
+    "n:Q2_r5_p5:3:Q4+_r5_p5",
+    "res:Q2_r5_p5:Q4+_r5_p5",
+    "y:Q2_r5_p5:Q4+_r7_p5",
+    "p:Q2_r5_p5:2:Q4+_r7_p5",
+    "n:Q2_r5_p5:2:Q4+_r7_p5",
+    "p:Q2_r5_p5:3:Q4+_r7_p5",
+    "n:Q2_r5_p5:3:Q4+_r7_p5",
+    "res:Q2_r5_p5:Q4+_r7_p5",
+    "y:Q2_r5_p5:Q4+_r11_p5",
+    "p:Q2_r5_p5:2:Q4+_r11_p5",
+    "n:Q2_r5_p5:2:Q4+_r11_p5",
+    "p:Q2_r5_p5:3:Q4+_r11_p5",
+    "n:Q2_r5_p5:3:Q4+_r11_p5",
+    "res:Q2_r5_p5:Q4+_r11_p5",
+    "y:Q2_r5_p5:E1+_r1_p5",
+    "p:Q2_r5_p5:2:E1+_r1_p5",
+    "n:Q2_r5_p5:2:E1+_r1_p5",
+    "p:Q2_r5_p5:3:E1+_r1_p5",
+    "n:Q2_r5_p5:3:E1+_r1_p5",
+    "res:Q2_r5_p5:E1+_r1_p5",
+    "y:Q2_r5_p5:E1+_r5_p5",
+    "p:Q2_r5_p5:2:E1+_r5_p5",
+    "n:Q2_r5_p5:2:E1+_r5_p5",
+    "p:Q2_r5_p5:3:E1+_r5_p5",
+    "n:Q2_r5_p5:3:E1+_r5_p5",
+    "res:Q2_r5_p5:E1+_r5_p5",
+    "y:Q2_r7_p5:Q2_r3_p3",
+    "p:Q2_r7_p5:2:Q2_r3_p3",
+    "n:Q2_r7_p5:2:Q2_r3_p3",
+    "p:Q2_r7_p5:3:Q2_r3_p3",
+    "n:Q2_r7_p5:3:Q2_r3_p3",
+    "res:Q2_r7_p5:Q2_r3_p3",
+    "y:Q2_r7_p5:Q2_r1_p5",
+    "p:Q2_r7_p5:2:Q2_r1_p5",
+    "n:Q2_r7_p5:2:Q2_r1_p5",
+    "p:Q2_r7_p5:3:Q2_r1_p5",
+    "n:Q2_r7_p5:3:Q2_r1_p5",
+    "res:Q2_r7_p5:Q2_r1_p5",
+    "y:Q2_r7_p5:Q2_r5_p5",
+    "p:Q2_r7_p5:2:Q2_r5_p5",
+    "n:Q2_r7_p5:2:Q2_r5_p5",
+    "p:Q2_r7_p5:3:Q2_r5_p5",
+    "n:Q2_r7_p5:3:Q2_r5_p5",
+    "res:Q2_r7_p5:Q2_r5_p5",
+    "y:Q2_r7_p5:Q2_r7_p5",
+    "p:Q2_r7_p5:2:Q2_r7_p5",
+    "n:Q2_r7_p5:2:Q2_r7_p5",
+    "p:Q2_r7_p5:3:Q2_r7_p5",
+    "n:Q2_r7_p5:3:Q2_r7_p5",
+    "res:Q2_r7_p5:Q2_r7_p5",
+    "y:Q2_r7_p5:Q2_r11_p5",
+    "p:Q2_r7_p5:2:Q2_r11_p5",
+    "n:Q2_r7_p5:2:Q2_r11_p5",
+    "p:Q2_r7_p5:3:Q2_r11_p5",
+    "n:Q2_r7_p5:3:Q2_r11_p5",
+    "res:Q2_r7_p5:Q2_r11_p5",
+    "y:Q2_r7_p5:Q4+_r3_p3",
+    "p:Q2_r7_p5:2:Q4+_r3_p3",
+    "n:Q2_r7_p5:2:Q4+_r3_p3",
+    "p:Q2_r7_p5:3:Q4+_r3_p3",
+    "n:Q2_r7_p5:3:Q4+_r3_p3",
+    "res:Q2_r7_p5:Q4+_r3_p3",
+    "y:Q2_r7_p5:Q4+_r1_p5",
+    "p:Q2_r7_p5:2:Q4+_r1_p5",
+    "n:Q2_r7_p5:2:Q4+_r1_p5",
+    "p:Q2_r7_p5:3:Q4+_r1_p5",
+    "n:Q2_r7_p5:3:Q4+_r1_p5",
+    "res:Q2_r7_p5:Q4+_r1_p5",
+    "y:Q2_r7_p5:Q4+_r5_p5",
+    "p:Q2_r7_p5:2:Q4+_r5_p5",
+    "n:Q2_r7_p5:2:Q4+_r5_p5",
+    "p:Q2_r7_p5:3:Q4+_r5_p5",
+    "n:Q2_r7_p5:3:Q4+_r5_p5",
+    "res:Q2_r7_p5:Q4+_r5_p5",
+    "y:Q2_r7_p5:Q4+_r7_p5",
+    "p:Q2_r7_p5:2:Q4+_r7_p5",
+    "n:Q2_r7_p5:2:Q4+_r7_p5",
+    "p:Q2_r7_p5:3:Q4+_r7_p5",
+    "n:Q2_r7_p5:3:Q4+_r7_p5",
+    "res:Q2_r7_p5:Q4+_r7_p5",
+    "y:Q2_r7_p5:Q4+_r11_p5",
+    "p:Q2_r7_p5:2:Q4+_r11_p5",
+    "n:Q2_r7_p5:2:Q4+_r11_p5",
+    "p:Q2_r7_p5:3:Q4+_r11_p5",
+    "n:Q2_r7_p5:3:Q4+_r11_p5",
+    "res:Q2_r7_p5:Q4+_r11_p5",
+    "y:Q2_r7_p5:E1+_r1_p5",
+    "p:Q2_r7_p5:2:E1+_r1_p5",
+    "n:Q2_r7_p5:2:E1+_r1_p5",
+    "p:Q2_r7_p5:3:E1+_r1_p5",
+    "n:Q2_r7_p5:3:E1+_r1_p5",
+    "res:Q2_r7_p5:E1+_r1_p5",
+    "y:Q2_r7_p5:E1+_r5_p5",
+    "p:Q2_r7_p5:2:E1+_r5_p5",
+    "n:Q2_r7_p5:2:E1+_r5_p5",
+    "p:Q2_r7_p5:3:E1+_r5_p5",
+    "n:Q2_r7_p5:3:E1+_r5_p5",
+    "res:Q2_r7_p5:E1+_r5_p5",
+    "y:Q2_r11_p5:Q2_r3_p3",
+    "p:Q2_r11_p5:2:Q2_r3_p3",
+    "n:Q2_r11_p5:2:Q2_r3_p3",
+    "p:Q2_r11_p5:3:Q2_r3_p3",
+    "n:Q2_r11_p5:3:Q2_r3_p3",
+    "res:Q2_r11_p5:Q2_r3_p3",
+    "y:Q2_r11_p5:Q2_r1_p5",
+    "p:Q2_r11_p5:2:Q2_r1_p5",
+    "n:Q2_r11_p5:2:Q2_r1_p5",
+    "p:Q2_r11_p5:3:Q2_r1_p5",
+    "n:Q2_r11_p5:3:Q2_r1_p5",
+    "res:Q2_r11_p5:Q2_r1_p5",
+    "y:Q2_r11_p5:Q2_r5_p5",
+    "p:Q2_r11_p5:2:Q2_r5_p5",
+    "n:Q2_r11_p5:2:Q2_r5_p5",
+    "p:Q2_r11_p5:3:Q2_r5_p5",
+    "n:Q2_r11_p5:3:Q2_r5_p5",
+    "res:Q2_r11_p5:Q2_r5_p5",
+    "y:Q2_r11_p5:Q2_r7_p5",
+    "p:Q2_r11_p5:2:Q2_r7_p5",
+    "n:Q2_r11_p5:2:Q2_r7_p5",
+    "p:Q2_r11_p5:3:Q2_r7_p5",
+    "n:Q2_r11_p5:3:Q2_r7_p5",
+    "res:Q2_r11_p5:Q2_r7_p5",
+    "y:Q2_r11_p5:Q2_r11_p5",
+    "p:Q2_r11_p5:2:Q2_r11_p5",
+    "n:Q2_r11_p5:2:Q2_r11_p5",
+    "p:Q2_r11_p5:3:Q2_r11_p5",
+    "n:Q2_r11_p5:3:Q2_r11_p5",
+    "res:Q2_r11_p5:Q2_r11_p5",
+    "y:Q2_r11_p5:Q4+_r3_p3",
+    "p:Q2_r11_p5:2:Q4+_r3_p3",
+    "n:Q2_r11_p5:2:Q4+_r3_p3",
+    "p:Q2_r11_p5:3:Q4+_r3_p3",
+    "n:Q2_r11_p5:3:Q4+_r3_p3",
+    "res:Q2_r11_p5:Q4+_r3_p3",
+    "y:Q2_r11_p5:Q4+_r1_p5",
+    "p:Q2_r11_p5:2:Q4+_r1_p5",
+    "n:Q2_r11_p5:2:Q4+_r1_p5",
+    "p:Q2_r11_p5:3:Q4+_r1_p5",
+    "n:Q2_r11_p5:3:Q4+_r1_p5",
+    "res:Q2_r11_p5:Q4+_r1_p5",
+    "y:Q2_r11_p5:Q4+_r5_p5",
+    "p:Q2_r11_p5:2:Q4+_r5_p5",
+    "n:Q2_r11_p5:2:Q4+_r5_p5",
+    "p:Q2_r11_p5:3:Q4+_r5_p5",
+    "n:Q2_r11_p5:3:Q4+_r5_p5",
+    "res:Q2_r11_p5:Q4+_r5_p5",
+    "y:Q2_r11_p5:Q4+_r7_p5",
+    "p:Q2_r11_p5:2:Q4+_r7_p5",
+    "n:Q2_r11_p5:2:Q4+_r7_p5",
+    "p:Q2_r11_p5:3:Q4+_r7_p5",
+    "n:Q2_r11_p5:3:Q4+_r7_p5",
+    "res:Q2_r11_p5:Q4+_r7_p5",
+    "y:Q2_r11_p5:Q4+_r11_p5",
+    "p:Q2_r11_p5:2:Q4+_r11_p5",
+    "n:Q2_r11_p5:2:Q4+_r11_p5",
+    "p:Q2_r11_p5:3:Q4+_r11_p5",
+    "n:Q2_r11_p5:3:Q4+_r11_p5",
+    "res:Q2_r11_p5:Q4+_r11_p5",
+    "y:Q2_r11_p5:E1+_r1_p5",
+    "p:Q2_r11_p5:2:E1+_r1_p5",
+    "n:Q2_r11_p5:2:E1+_r1_p5",
+    "p:Q2_r11_p5:3:E1+_r1_p5",
+    "n:Q2_r11_p5:3:E1+_r1_p5",
+    "res:Q2_r11_p5:E1+_r1_p5",
+    "y:Q2_r11_p5:E1+_r5_p5",
+    "p:Q2_r11_p5:2:E1+_r5_p5",
+    "n:Q2_r11_p5:2:E1+_r5_p5",
+    "p:Q2_r11_p5:3:E1+_r5_p5",
+    "n:Q2_r11_p5:3:E1+_r5_p5",
+    "res:Q2_r11_p5:E1+_r5_p5",
+    "y:Q4+_r3_p3:Q2_r3_p3",
+    "p:Q4+_r3_p3:2:Q2_r3_p3",
+    "n:Q4+_r3_p3:2:Q2_r3_p3",
+    "p:Q4+_r3_p3:3:Q2_r3_p3",
+    "n:Q4+_r3_p3:3:Q2_r3_p3",
+    "res:Q4+_r3_p3:Q2_r3_p3",
+    "y:Q4+_r3_p3:Q2_r1_p5",
+    "p:Q4+_r3_p3:2:Q2_r1_p5",
+    "n:Q4+_r3_p3:2:Q2_r1_p5",
+    "p:Q4+_r3_p3:3:Q2_r1_p5",
+    "n:Q4+_r3_p3:3:Q2_r1_p5",
+    "res:Q4+_r3_p3:Q2_r1_p5",
+    "y:Q4+_r3_p3:Q2_r5_p5",
+    "p:Q4+_r3_p3:2:Q2_r5_p5",
+    "n:Q4+_r3_p3:2:Q2_r5_p5",
+    "p:Q4+_r3_p3:3:Q2_r5_p5",
+    "n:Q4+_r3_p3:3:Q2_r5_p5",
+    "res:Q4+_r3_p3:Q2_r5_p5",
+    "y:Q4+_r3_p3:Q2_r7_p5",
+    "p:Q4+_r3_p3:2:Q2_r7_p5",
+    "n:Q4+_r3_p3:2:Q2_r7_p5",
+    "p:Q4+_r3_p3:3:Q2_r7_p5",
+    "n:Q4+_r3_p3:3:Q2_r7_p5",
+    "res:Q4+_r3_p3:Q2_r7_p5",
+    "y:Q4+_r3_p3:Q2_r11_p5",
+    "p:Q4+_r3_p3:2:Q2_r11_p5",
+    "n:Q4+_r3_p3:2:Q2_r11_p5",
+    "p:Q4+_r3_p3:3:Q2_r11_p5",
+    "n:Q4+_r3_p3:3:Q2_r11_p5",
+    "res:Q4+_r3_p3:Q2_r11_p5",
+    "y:Q4+_r3_p3:Q4+_r3_p3",
+    "p:Q4+_r3_p3:2:Q4+_r3_p3",
+    "n:Q4+_r3_p3:2:Q4+_r3_p3",
+    "p:Q4+_r3_p3:3:Q4+_r3_p3",
+    "n:Q4+_r3_p3:3:Q4+_r3_p3",
+    "res:Q4+_r3_p3:Q4+_r3_p3",
+    "y:Q4+_r3_p3:Q4+_r1_p5",
+    "p:Q4+_r3_p3:2:Q4+_r1_p5",
+    "n:Q4+_r3_p3:2:Q4+_r1_p5",
+    "p:Q4+_r3_p3:3:Q4+_r1_p5",
+    "n:Q4+_r3_p3:3:Q4+_r1_p5",
+    "res:Q4+_r3_p3:Q4+_r1_p5",
+    "y:Q4+_r3_p3:Q4+_r5_p5",
+    "p:Q4+_r3_p3:2:Q4+_r5_p5",
+    "n:Q4+_r3_p3:2:Q4+_r5_p5",
+    "p:Q4+_r3_p3:3:Q4+_r5_p5",
+    "n:Q4+_r3_p3:3:Q4+_r5_p5",
+    "res:Q4+_r3_p3:Q4+_r5_p5",
+    "y:Q4+_r3_p3:Q4+_r7_p5",
+    "p:Q4+_r3_p3:2:Q4+_r7_p5",
+    "n:Q4+_r3_p3:2:Q4+_r7_p5",
+    "p:Q4+_r3_p3:3:Q4+_r7_p5",
+    "n:Q4+_r3_p3:3:Q4+_r7_p5",
+    "res:Q4+_r3_p3:Q4+_r7_p5",
+    "y:Q4+_r3_p3:Q4+_r11_p5",
+    "p:Q4+_r3_p3:2:Q4+_r11_p5",
+    "n:Q4+_r3_p3:2:Q4+_r11_p5",
+    "p:Q4+_r3_p3:3:Q4+_r11_p5",
+    "n:Q4+_r3_p3:3:Q4+_r11_p5",
+    "res:Q4+_r3_p3:Q4+_r11_p5",
+    "y:Q4+_r3_p3:E1+_r1_p5",
+    "p:Q4+_r3_p3:2:E1+_r1_p5",
+    "n:Q4+_r3_p3:2:E1+_r1_p5",
+    "p:Q4+_r3_p3:3:E1+_r1_p5",
+    "n:Q4+_r3_p3:3:E1+_r1_p5",
+    "res:Q4+_r3_p3:E1+_r1_p5",
+    "y:Q4+_r3_p3:E1+_r5_p5",
+    "p:Q4+_r3_p3:2:E1+_r5_p5",
+    "n:Q4+_r3_p3:2:E1+_r5_p5",
+    "p:Q4+_r3_p3:3:E1+_r5_p5",
+    "n:Q4+_r3_p3:3:E1+_r5_p5",
+    "res:Q4+_r3_p3:E1+_r5_p5",
+    "y:Q4+_r1_p5:Q2_r3_p3",
+    "p:Q4+_r1_p5:2:Q2_r3_p3",
+    "n:Q4+_r1_p5:2:Q2_r3_p3",
+    "p:Q4+_r1_p5:3:Q2_r3_p3",
+    "n:Q4+_r1_p5:3:Q2_r3_p3",
+    "res:Q4+_r1_p5:Q2_r3_p3",
+    "y:Q4+_r1_p5:Q2_r1_p5",
+    "p:Q4+_r1_p5:2:Q2_r1_p5",
+    "n:Q4+_r1_p5:2:Q2_r1_p5",
+    "p:Q4+_r1_p5:3:Q2_r1_p5",
+    "n:Q4+_r1_p5:3:Q2_r1_p5",
+    "res:Q4+_r1_p5:Q2_r1_p5",
+    "y:Q4+_r1_p5:Q2_r5_p5",
+    "p:Q4+_r1_p5:2:Q2_r5_p5",
+    "n:Q4+_r1_p5:2:Q2_r5_p5",
+    "p:Q4+_r1_p5:3:Q2_r5_p5",
+    "n:Q4+_r1_p5:3:Q2_r5_p5",
+    "res:Q4+_r1_p5:Q2_r5_p5",
+    "y:Q4+_r1_p5:Q2_r7_p5",
+    "p:Q4+_r1_p5:2:Q2_r7_p5",
+    "n:Q4+_r1_p5:2:Q2_r7_p5",
+    "p:Q4+_r1_p5:3:Q2_r7_p5",
+    "n:Q4+_r1_p5:3:Q2_r7_p5",
+    "res:Q4+_r1_p5:Q2_r7_p5",
+    "y:Q4+_r1_p5:Q2_r11_p5",
+    "p:Q4+_r1_p5:2:Q2_r11_p5",
+    "n:Q4+_r1_p5:2:Q2_r11_p5",
+    "p:Q4+_r1_p5:3:Q2_r11_p5",
+    "n:Q4+_r1_p5:3:Q2_r11_p5",
+    "res:Q4+_r1_p5:Q2_r11_p5",
+    "y:Q4+_r1_p5:Q4+_r3_p3",
+    "p:Q4+_r1_p5:2:Q4+_r3_p3",
+    "n:Q4+_r1_p5:2:Q4+_r3_p3",
+    "p:Q4+_r1_p5:3:Q4+_r3_p3",
+    "n:Q4+_r1_p5:3:Q4+_r3_p3",
+    "res:Q4+_r1_p5:Q4+_r3_p3",
+    "y:Q4+_r1_p5:Q4+_r1_p5",
+    "p:Q4+_r1_p5:2:Q4+_r1_p5",
+    "n:Q4+_r1_p5:2:Q4+_r1_p5",
+    "p:Q4+_r1_p5:3:Q4+_r1_p5",
+    "n:Q4+_r1_p5:3:Q4+_r1_p5",
+    "res:Q4+_r1_p5:Q4+_r1_p5",
+    "y:Q4+_r1_p5:Q4+_r5_p5",
+    "p:Q4+_r1_p5:2:Q4+_r5_p5",
+    "n:Q4+_r1_p5:2:Q4+_r5_p5",
+    "p:Q4+_r1_p5:3:Q4+_r5_p5",
+    "n:Q4+_r1_p5:3:Q4+_r5_p5",
+    "res:Q4+_r1_p5:Q4+_r5_p5",
+    "y:Q4+_r1_p5:Q4+_r7_p5",
+    "p:Q4+_r1_p5:2:Q4+_r7_p5",
+    "n:Q4+_r1_p5:2:Q4+_r7_p5",
+    "p:Q4+_r1_p5:3:Q4+_r7_p5",
+    "n:Q4+_r1_p5:3:Q4+_r7_p5",
+    "res:Q4+_r1_p5:Q4+_r7_p5",
+    "y:Q4+_r1_p5:Q4+_r11_p5",
+    "p:Q4+_r1_p5:2:Q4+_r11_p5",
+    "n:Q4+_r1_p5:2:Q4+_r11_p5",
+    "p:Q4+_r1_p5:3:Q4+_r11_p5",
+    "n:Q4+_r1_p5:3:Q4+_r11_p5",
+    "res:Q4+_r1_p5:Q4+_r11_p5",
+    "y:Q4+_r1_p5:E1+_r1_p5",
+    "p:Q4+_r1_p5:2:E1+_r1_p5",
+    "n:Q4+_r1_p5:2:E1+_r1_p5",
+    "p:Q4+_r1_p5:3:E1+_r1_p5",
+    "n:Q4+_r1_p5:3:E1+_r1_p5",
+    "res:Q4+_r1_p5:E1+_r1_p5",
+    "y:Q4+_r1_p5:E1+_r5_p5",
+    "p:Q4+_r1_p5:2:E1+_r5_p5",
+    "n:Q4+_r1_p5:2:E1+_r5_p5",
+    "p:Q4+_r1_p5:3:E1+_r5_p5",
+    "n:Q4+_r1_p5:3:E1+_r5_p5",
+    "res:Q4+_r1_p5:E1+_r5_p5",
+    "y:Q4+_r5_p5:Q2_r3_p3",
+    "p:Q4+_r5_p5:2:Q2_r3_p3",
+    "n:Q4+_r5_p5:2:Q2_r3_p3",
+    "p:Q4+_r5_p5:3:Q2_r3_p3",
+    "n:Q4+_r5_p5:3:Q2_r3_p3",
+    "res:Q4+_r5_p5:Q2_r3_p3",
+    "y:Q4+_r5_p5:Q2_r1_p5",
+    "p:Q4+_r5_p5:2:Q2_r1_p5",
+    "n:Q4+_r5_p5:2:Q2_r1_p5",
+    "p:Q4+_r5_p5:3:Q2_r1_p5",
+    "n:Q4+_r5_p5:3:Q2_r1_p5",
+    "res:Q4+_r5_p5:Q2_r1_p5",
+    "y:Q4+_r5_p5:Q2_r5_p5",
+    "p:Q4+_r5_p5:2:Q2_r5_p5",
+    "n:Q4+_r5_p5:2:Q2_r5_p5",
+    "p:Q4+_r5_p5:3:Q2_r5_p5",
+    "n:Q4+_r5_p5:3:Q2_r5_p5",
+    "res:Q4+_r5_p5:Q2_r5_p5",
+    "y:Q4+_r5_p5:Q2_r7_p5",
+    "p:Q4+_r5_p5:2:Q2_r7_p5",
+    "n:Q4+_r5_p5:2:Q2_r7_p5",
+    "p:Q4+_r5_p5:3:Q2_r7_p5",
+    "n:Q4+_r5_p5:3:Q2_r7_p5",
+    "res:Q4+_r5_p5:Q2_r7_p5",
+    "y:Q4+_r5_p5:Q2_r11_p5",
+    "p:Q4+_r5_p5:2:Q2_r11_p5",
+    "n:Q4+_r5_p5:2:Q2_r11_p5",
+    "p:Q4+_r5_p5:3:Q2_r11_p5",
+    "n:Q4+_r5_p5:3:Q2_r11_p5",
+    "res:Q4+_r5_p5:Q2_r11_p5",
+    "y:Q4+_r5_p5:Q4+_r3_p3",
+    "p:Q4+_r5_p5:2:Q4+_r3_p3",
+    "n:Q4+_r5_p5:2:Q4+_r3_p3",
+    "p:Q4+_r5_p5:3:Q4+_r3_p3",
+    "n:Q4+_r5_p5:3:Q4+_r3_p3",
+    "res:Q4+_r5_p5:Q4+_r3_p3",
+    "y:Q4+_r5_p5:Q4+_r1_p5",
+    "p:Q4+_r5_p5:2:Q4+_r1_p5",
+    "n:Q4+_r5_p5:2:Q4+_r1_p5",
+    "p:Q4+_r5_p5:3:Q4+_r1_p5",
+    "n:Q4+_r5_p5:3:Q4+_r1_p5",
+    "res:Q4+_r5_p5:Q4+_r1_p5",
+    "y:Q4+_r5_p5:Q4+_r5_p5",
+    "p:Q4+_r5_p5:2:Q4+_r5_p5",
+    "n:Q4+_r5_p5:2:Q4+_r5_p5",
+    "p:Q4+_r5_p5:3:Q4+_r5_p5",
+    "n:Q4+_r5_p5:3:Q4+_r5_p5",
+    "res:Q4+_r5_p5:Q4+_r5_p5",
+    "y:Q4+_r5_p5:Q4+_r7_p5",
+    "p:Q4+_r5_p5:2:Q4+_r7_p5",
+    "n:Q4+_r5_p5:2:Q4+_r7_p5",
+    "p:Q4+_r5_p5:3:Q4+_r7_p5",
+    "n:Q4+_r5_p5:3:Q4+_r7_p5",
+    "res:Q4+_r5_p5:Q4+_r7_p5",
+    "y:Q4+_r5_p5:Q4+_r11_p5",
+    "p:Q4+_r5_p5:2:Q4+_r11_p5",
+    "n:Q4+_r5_p5:2:Q4+_r11_p5",
+    "p:Q4+_r5_p5:3:Q4+_r11_p5",
+    "n:Q4+_r5_p5:3:Q4+_r11_p5",
+    "res:Q4+_r5_p5:Q4+_r11_p5",
+    "y:Q4+_r5_p5:E1+_r1_p5",
+    "p:Q4+_r5_p5:2:E1+_r1_p5",
+    "n:Q4+_r5_p5:2:E1+_r1_p5",
+    "p:Q4+_r5_p5:3:E1+_r1_p5",
+    "n:Q4+_r5_p5:3:E1+_r1_p5",
+    "res:Q4+_r5_p5:E1+_r1_p5",
+    "y:Q4+_r5_p5:E1+_r5_p5",
+    "p:Q4+_r5_p5:2:E1+_r5_p5",
+    "n:Q4+_r5_p5:2:E1+_r5_p5",
+    "p:Q4+_r5_p5:3:E1+_r5_p5",
+    "n:Q4+_r5_p5:3:E1+_r5_p5",
+    "res:Q4+_r5_p5:E1+_r5_p5",
+    "y:Q4+_r7_p5:Q2_r3_p3",
+    "p:Q4+_r7_p5:2:Q2_r3_p3",
+    "n:Q4+_r7_p5:2:Q2_r3_p3",
+    "p:Q4+_r7_p5:3:Q2_r3_p3",
+    "n:Q4+_r7_p5:3:Q2_r3_p3",
+    "res:Q4+_r7_p5:Q2_r3_p3",
+    "y:Q4+_r7_p5:Q2_r1_p5",
+    "p:Q4+_r7_p5:2:Q2_r1_p5",
+    "n:Q4+_r7_p5:2:Q2_r1_p5",
+    "p:Q4+_r7_p5:3:Q2_r1_p5",
+    "n:Q4+_r7_p5:3:Q2_r1_p5",
+    "res:Q4+_r7_p5:Q2_r1_p5",
+    "y:Q4+_r7_p5:Q2_r5_p5",
+    "p:Q4+_r7_p5:2:Q2_r5_p5",
+    "n:Q4+_r7_p5:2:Q2_r5_p5",
+    "p:Q4+_r7_p5:3:Q2_r5_p5",
+    "n:Q4+_r7_p5:3:Q2_r5_p5",
+    "res:Q4+_r7_p5:Q2_r5_p5",
+    "y:Q4+_r7_p5:Q2_r7_p5",
+    "p:Q4+_r7_p5:2:Q2_r7_p5",
+    "n:Q4+_r7_p5:2:Q2_r7_p5",
+    "p:Q4+_r7_p5:3:Q2_r7_p5",
+    "n:Q4+_r7_p5:3:Q2_r7_p5",
+    "res:Q4+_r7_p5:Q2_r7_p5",
+    "y:Q4+_r7_p5:Q2_r11_p5",
+    "p:Q4+_r7_p5:2:Q2_r11_p5",
+    "n:Q4+_r7_p5:2:Q2_r11_p5",
+    "p:Q4+_r7_p5:3:Q2_r11_p5",
+    "n:Q4+_r7_p5:3:Q2_r11_p5",
+    "res:Q4+_r7_p5:Q2_r11_p5",
+    "y:Q4+_r7_p5:Q4+_r3_p3",
+    "p:Q4+_r7_p5:2:Q4+_r3_p3",
+    "n:Q4+_r7_p5:2:Q4+_r3_p3",
+    "p:Q4+_r7_p5:3:Q4+_r3_p3",
+    "n:Q4+_r7_p5:3:Q4+_r3_p3",
+    "res:Q4+_r7_p5:Q4+_r3_p3",
+    "y:Q4+_r7_p5:Q4+_r1_p5",
+    "p:Q4+_r7_p5:2:Q4+_r1_p5",
+    "n:Q4+_r7_p5:2:Q4+_r1_p5",
+    "p:Q4+_r7_p5:3:Q4+_r1_p5",
+    "n:Q4+_r7_p5:3:Q4+_r1_p5",
+    "res:Q4+_r7_p5:Q4+_r1_p5",
+    "y:Q4+_r7_p5:Q4+_r5_p5",
+    "p:Q4+_r7_p5:2:Q4+_r5_p5",
+    "n:Q4+_r7_p5:2:Q4+_r5_p5",
+    "p:Q4+_r7_p5:3:Q4+_r5_p5",
+    "n:Q4+_r7_p5:3:Q4+_r5_p5",
+    "res:Q4+_r7_p5:Q4+_r5_p5",
+    "y:Q4+_r7_p5:Q4+_r7_p5",
+    "p:Q4+_r7_p5:2:Q4+_r7_p5",
+    "n:Q4+_r7_p5:2:Q4+_r7_p5",
+    "p:Q4+_r7_p5:3:Q4+_r7_p5",
+    "n:Q4+_r7_p5:3:Q4+_r7_p5",
+    "res:Q4+_r7_p5:Q4+_r7_p5",
+    "y:Q4+_r7_p5:Q4+_r11_p5",
+    "p:Q4+_r7_p5:2:Q4+_r11_p5",
+    "n:Q4+_r7_p5:2:Q4+_r11_p5",
+    "p:Q4+_r7_p5:3:Q4+_r11_p5",
+    "n:Q4+_r7_p5:3:Q4+_r11_p5",
+    "res:Q4+_r7_p5:Q4+_r11_p5",
+    "y:Q4+_r7_p5:E1+_r1_p5",
+    "p:Q4+_r7_p5:2:E1+_r1_p5",
+    "n:Q4+_r7_p5:2:E1+_r1_p5",
+    "p:Q4+_r7_p5:3:E1+_r1_p5",
+    "n:Q4+_r7_p5:3:E1+_r1_p5",
+    "res:Q4+_r7_p5:E1+_r1_p5",
+    "y:Q4+_r7_p5:E1+_r5_p5",
+    "p:Q4+_r7_p5:2:E1+_r5_p5",
+    "n:Q4+_r7_p5:2:E1+_r5_p5",
+    "p:Q4+_r7_p5:3:E1+_r5_p5",
+    "n:Q4+_r7_p5:3:E1+_r5_p5",
+    "res:Q4+_r7_p5:E1+_r5_p5",
+    "y:Q4+_r11_p5:Q2_r3_p3",
+    "p:Q4+_r11_p5:2:Q2_r3_p3",
+    "n:Q4+_r11_p5:2:Q2_r3_p3",
+    "p:Q4+_r11_p5:3:Q2_r3_p3",
+    "n:Q4+_r11_p5:3:Q2_r3_p3",
+    "res:Q4+_r11_p5:Q2_r3_p3",
+    "y:Q4+_r11_p5:Q2_r1_p5",
+    "p:Q4+_r11_p5:2:Q2_r1_p5",
+    "n:Q4+_r11_p5:2:Q2_r1_p5",
+    "p:Q4+_r11_p5:3:Q2_r1_p5",
+    "n:Q4+_r11_p5:3:Q2_r1_p5",
+    "res:Q4+_r11_p5:Q2_r1_p5",
+    "y:Q4+_r11_p5:Q2_r5_p5",
+    "p:Q4+_r11_p5:2:Q2_r5_p5",
+    "n:Q4+_r11_p5:2:Q2_r5_p5",
+    "p:Q4+_r11_p5:3:Q2_r5_p5",
+    "n:Q4+_r11_p5:3:Q2_r5_p5",
+    "res:Q4+_r11_p5:Q2_r5_p5",
+    "y:Q4+_r11_p5:Q2_r7_p5",
+    "p:Q4+_r11_p5:2:Q2_r7_p5",
+    "n:Q4+_r11_p5:2:Q2_r7_p5",
+    "p:Q4+_r11_p5:3:Q2_r7_p5",
+    "n:Q4+_r11_p5:3:Q2_r7_p5",
+    "res:Q4+_r11_p5:Q2_r7_p5",
+    "y:Q4+_r11_p5:Q2_r11_p5",
+    "p:Q4+_r11_p5:2:Q2_r11_p5",
+    "n:Q4+_r11_p5:2:Q2_r11_p5",
+    "p:Q4+_r11_p5:3:Q2_r11_p5",
+    "n:Q4+_r11_p5:3:Q2_r11_p5",
+    "res:Q4+_r11_p5:Q2_r11_p5",
+    "y:Q4+_r11_p5:Q4+_r3_p3",
+    "p:Q4+_r11_p5:2:Q4+_r3_p3",
+    "n:Q4+_r11_p5:2:Q4+_r3_p3",
+    "p:Q4+_r11_p5:3:Q4+_r3_p3",
+    "n:Q4+_r11_p5:3:Q4+_r3_p3",
+    "res:Q4+_r11_p5:Q4+_r3_p3",
+    "y:Q4+_r11_p5:Q4+_r1_p5",
+    "p:Q4+_r11_p5:2:Q4+_r1_p5",
+    "n:Q4+_r11_p5:2:Q4+_r1_p5",
+    "p:Q4+_r11_p5:3:Q4+_r1_p5",
+    "n:Q4+_r11_p5:3:Q4+_r1_p5",
+    "res:Q4+_r11_p5:Q4+_r1_p5",
+    "y:Q4+_r11_p5:Q4+_r5_p5",
+    "p:Q4+_r11_p5:2:Q4+_r5_p5",
+    "n:Q4+_r11_p5:2:Q4+_r5_p5",
+    "p:Q4+_r11_p5:3:Q4+_r5_p5",
+    "n:Q4+_r11_p5:3:Q4+_r5_p5",
+    "res:Q4+_r11_p5:Q4+_r5_p5",
+    "y:Q4+_r11_p5:Q4+_r7_p5",
+    "p:Q4+_r11_p5:2:Q4+_r7_p5",
+    "n:Q4+_r11_p5:2:Q4+_r7_p5",
+    "p:Q4+_r11_p5:3:Q4+_r7_p5",
+    "n:Q4+_r11_p5:3:Q4+_r7_p5",
+    "res:Q4+_r11_p5:Q4+_r7_p5",
+    "y:Q4+_r11_p5:Q4+_r11_p5",
+    "p:Q4+_r11_p5:2:Q4+_r11_p5",
+    "n:Q4+_r11_p5:2:Q4+_r11_p5",
+    "p:Q4+_r11_p5:3:Q4+_r11_p5",
+    "n:Q4+_r11_p5:3:Q4+_r11_p5",
+    "res:Q4+_r11_p5:Q4+_r11_p5",
+    "y:Q4+_r11_p5:E1+_r1_p5",
+    "p:Q4+_r11_p5:2:E1+_r1_p5",
+    "n:Q4+_r11_p5:2:E1+_r1_p5",
+    "p:Q4+_r11_p5:3:E1+_r1_p5",
+    "n:Q4+_r11_p5:3:E1+_r1_p5",
+    "res:Q4+_r11_p5:E1+_r1_p5",
+    "y:Q4+_r11_p5:E1+_r5_p5",
+    "p:Q4+_r11_p5:2:E1+_r5_p5",
+    "n:Q4+_r11_p5:2:E1+_r5_p5",
+    "p:Q4+_r11_p5:3:E1+_r5_p5",
+    "n:Q4+_r11_p5:3:E1+_r5_p5",
+    "res:Q4+_r11_p5:E1+_r5_p5",
+    "y:E1+_r1_p5:Q2_r3_p3",
+    "p:E1+_r1_p5:2:Q2_r3_p3",
+    "n:E1+_r1_p5:2:Q2_r3_p3",
+    "p:E1+_r1_p5:3:Q2_r3_p3",
+    "n:E1+_r1_p5:3:Q2_r3_p3",
+    "res:E1+_r1_p5:Q2_r3_p3",
+    "y:E1+_r1_p5:Q2_r1_p5",
+    "p:E1+_r1_p5:2:Q2_r1_p5",
+    "n:E1+_r1_p5:2:Q2_r1_p5",
+    "p:E1+_r1_p5:3:Q2_r1_p5",
+    "n:E1+_r1_p5:3:Q2_r1_p5",
+    "res:E1+_r1_p5:Q2_r1_p5",
+    "y:E1+_r1_p5:Q2_r5_p5",
+    "p:E1+_r1_p5:2:Q2_r5_p5",
+    "n:E1+_r1_p5:2:Q2_r5_p5",
+    "p:E1+_r1_p5:3:Q2_r5_p5",
+    "n:E1+_r1_p5:3:Q2_r5_p5",
+    "res:E1+_r1_p5:Q2_r5_p5",
+    "y:E1+_r1_p5:Q2_r7_p5",
+    "p:E1+_r1_p5:2:Q2_r7_p5",
+    "n:E1+_r1_p5:2:Q2_r7_p5",
+    "p:E1+_r1_p5:3:Q2_r7_p5",
+    "n:E1+_r1_p5:3:Q2_r7_p5",
+    "res:E1+_r1_p5:Q2_r7_p5",
+    "y:E1+_r1_p5:Q2_r11_p5",
+    "p:E1+_r1_p5:2:Q2_r11_p5",
+    "n:E1+_r1_p5:2:Q2_r11_p5",
+    "p:E1+_r1_p5:3:Q2_r11_p5",
+    "n:E1+_r1_p5:3:Q2_r11_p5",
+    "res:E1+_r1_p5:Q2_r11_p5",
+    "y:E1+_r1_p5:Q4+_r3_p3",
+    "p:E1+_r1_p5:2:Q4+_r3_p3",
+    "n:E1+_r1_p5:2:Q4+_r3_p3",
+    "p:E1+_r1_p5:3:Q4+_r3_p3",
+    "n:E1+_r1_p5:3:Q4+_r3_p3",
+    "res:E1+_r1_p5:Q4+_r3_p3",
+    "y:E1+_r1_p5:Q4+_r1_p5",
+    "p:E1+_r1_p5:2:Q4+_r1_p5",
+    "n:E1+_r1_p5:2:Q4+_r1_p5",
+    "p:E1+_r1_p5:3:Q4+_r1_p5",
+    "n:E1+_r1_p5:3:Q4+_r1_p5",
+    "res:E1+_r1_p5:Q4+_r1_p5",
+    "y:E1+_r1_p5:Q4+_r5_p5",
+    "p:E1+_r1_p5:2:Q4+_r5_p5",
+    "n:E1+_r1_p5:2:Q4+_r5_p5",
+    "p:E1+_r1_p5:3:Q4+_r5_p5",
+    "n:E1+_r1_p5:3:Q4+_r5_p5",
+    "res:E1+_r1_p5:Q4+_r5_p5",
+    "y:E1+_r1_p5:Q4+_r7_p5",
+    "p:E1+_r1_p5:2:Q4+_r7_p5",
+    "n:E1+_r1_p5:2:Q4+_r7_p5",
+    "p:E1+_r1_p5:3:Q4+_r7_p5",
+    "n:E1+_r1_p5:3:Q4+_r7_p5",
+    "res:E1+_r1_p5:Q4+_r7_p5",
+    "y:E1+_r1_p5:Q4+_r11_p5",
+    "p:E1+_r1_p5:2:Q4+_r11_p5",
+    "n:E1+_r1_p5:2:Q4+_r11_p5",
+    "p:E1+_r1_p5:3:Q4+_r11_p5",
+    "n:E1+_r1_p5:3:Q4+_r11_p5",
+    "res:E1+_r1_p5:Q4+_r11_p5",
+    "y:E1+_r1_p5:E1+_r1_p5",
+    "p:E1+_r1_p5:2:E1+_r1_p5",
+    "n:E1+_r1_p5:2:E1+_r1_p5",
+    "p:E1+_r1_p5:3:E1+_r1_p5",
+    "n:E1+_r1_p5:3:E1+_r1_p5",
+    "res:E1+_r1_p5:E1+_r1_p5",
+    "y:E1+_r1_p5:E1+_r5_p5",
+    "p:E1+_r1_p5:2:E1+_r5_p5",
+    "n:E1+_r1_p5:2:E1+_r5_p5",
+    "p:E1+_r1_p5:3:E1+_r5_p5",
+    "n:E1+_r1_p5:3:E1+_r5_p5",
+    "res:E1+_r1_p5:E1+_r5_p5",
+    "y:E1+_r5_p5:Q2_r3_p3",
+    "p:E1+_r5_p5:2:Q2_r3_p3",
+    "n:E1+_r5_p5:2:Q2_r3_p3",
+    "p:E1+_r5_p5:3:Q2_r3_p3",
+    "n:E1+_r5_p5:3:Q2_r3_p3",
+    "res:E1+_r5_p5:Q2_r3_p3",
+    "y:E1+_r5_p5:Q2_r1_p5",
+    "p:E1+_r5_p5:2:Q2_r1_p5",
+    "n:E1+_r5_p5:2:Q2_r1_p5",
+    "p:E1+_r5_p5:3:Q2_r1_p5",
+    "n:E1+_r5_p5:3:Q2_r1_p5",
+    "res:E1+_r5_p5:Q2_r1_p5",
+    "y:E1+_r5_p5:Q2_r5_p5",
+    "p:E1+_r5_p5:2:Q2_r5_p5",
+    "n:E1+_r5_p5:2:Q2_r5_p5",
+    "p:E1+_r5_p5:3:Q2_r5_p5",
+    "n:E1+_r5_p5:3:Q2_r5_p5",
+    "res:E1+_r5_p5:Q2_r5_p5",
+    "y:E1+_r5_p5:Q2_r7_p5",
+    "p:E1+_r5_p5:2:Q2_r7_p5",
+    "n:E1+_r5_p5:2:Q2_r7_p5",
+    "p:E1+_r5_p5:3:Q2_r7_p5",
+    "n:E1+_r5_p5:3:Q2_r7_p5",
+    "res:E1+_r5_p5:Q2_r7_p5",
+    "y:E1+_r5_p5:Q2_r11_p5",
+    "p:E1+_r5_p5:2:Q2_r11_p5",
+    "n:E1+_r5_p5:2:Q2_r11_p5",
+    "p:E1+_r5_p5:3:Q2_r11_p5",
+    "n:E1+_r5_p5:3:Q2_r11_p5",
+    "res:E1+_r5_p5:Q2_r11_p5",
+    "y:E1+_r5_p5:Q4+_r3_p3",
+    "p:E1+_r5_p5:2:Q4+_r3_p3",
+    "n:E1+_r5_p5:2:Q4+_r3_p3",
+    "p:E1+_r5_p5:3:Q4+_r3_p3",
+    "n:E1+_r5_p5:3:Q4+_r3_p3",
+    "res:E1+_r5_p5:Q4+_r3_p3",
+    "y:E1+_r5_p5:Q4+_r1_p5",
+    "p:E1+_r5_p5:2:Q4+_r1_p5",
+    "n:E1+_r5_p5:2:Q4+_r1_p5",
+    "p:E1+_r5_p5:3:Q4+_r1_p5",
+    "n:E1+_r5_p5:3:Q4+_r1_p5",
+    "res:E1+_r5_p5:Q4+_r1_p5",
+    "y:E1+_r5_p5:Q4+_r5_p5",
+    "p:E1+_r5_p5:2:Q4+_r5_p5",
+    "n:E1+_r5_p5:2:Q4+_r5_p5",
+    "p:E1+_r5_p5:3:Q4+_r5_p5",
+    "n:E1+_r5_p5:3:Q4+_r5_p5",
+    "res:E1+_r5_p5:Q4+_r5_p5",
+    "y:E1+_r5_p5:Q4+_r7_p5",
+    "p:E1+_r5_p5:2:Q4+_r7_p5",
+    "n:E1+_r5_p5:2:Q4+_r7_p5",
+    "p:E1+_r5_p5:3:Q4+_r7_p5",
+    "n:E1+_r5_p5:3:Q4+_r7_p5",
+    "res:E1+_r5_p5:Q4+_r7_p5",
+    "y:E1+_r5_p5:Q4+_r11_p5",
+    "p:E1+_r5_p5:2:Q4+_r11_p5",
+    "n:E1+_r5_p5:2:Q4+_r11_p5",
+    "p:E1+_r5_p5:3:Q4+_r11_p5",
+    "n:E1+_r5_p5:3:Q4+_r11_p5",
+    "res:E1+_r5_p5:Q4+_r11_p5",
+    "y:E1+_r5_p5:E1+_r1_p5",
+    "p:E1+_r5_p5:2:E1+_r1_p5",
+    "n:E1+_r5_p5:2:E1+_r1_p5",
+    "p:E1+_r5_p5:3:E1+_r1_p5",
+    "n:E1+_r5_p5:3:E1+_r1_p5",
+    "res:E1+_r5_p5:E1+_r1_p5",
+    "y:E1+_r5_p5:E1+_r5_p5",
+    "p:E1+_r5_p5:2:E1+_r5_p5",
+    "n:E1+_r5_p5:2:E1+_r5_p5",
+    "p:E1+_r5_p5:3:E1+_r5_p5",
+    "n:E1+_r5_p5:3:E1+_r5_p5",
+    "res:E1+_r5_p5:E1+_r5_p5"
+  ],
+  "rows": [
+    {
+      "identifier": "nn:x:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          10,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:A:Q4+_r5_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          15,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:A:Q4+_r11_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          19,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:A:E1+_r5_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          23,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          24,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          30,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          42,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          54,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          60,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          72,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r3_p3:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          84,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r5_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          168,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r5_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          198,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r11_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          312,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q2_r11_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          342,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          384,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          390,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          402,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          414,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          420,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          432,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r3_p3:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          444,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          456,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          462,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          474,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          486,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          492,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          504,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r1_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          516,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          528,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          534,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          546,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          558,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          564,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          576,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r5_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          588,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          600,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          606,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          618,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          630,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          636,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          648,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r7_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          660,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          672,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          678,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          690,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          702,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          708,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          720,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:Q4+_r11_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          732,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          744,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          750,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          762,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          774,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          780,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          792,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r1_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          804,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          816,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          822,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          834,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          846,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          852,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          864,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "nn:y:E1+_r5_p5:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "counts and valuations of prime-power support"
+      ],
+      "justification": "counts, exponent sums and valuation sums are nonnegative",
+      "dimension": 888,
+      "coefficients": [
+        [
+          876,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "euler_count",
+      "lemma": "D19:sec:notation",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "exactly one Euler prime",
+      "dimension": 888,
+      "coefficients": [
+        [
+          20,
+          "1"
+        ],
+        [
+          22,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "1"
+    },
+    {
+      "identifier": "mass:Q2_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          0,
+          "-2"
+        ],
+        [
+          1,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q2_r3_p3",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          1,
+          "1"
+        ],
+        [
+          24,
+          "-1"
+        ],
+        [
+          96,
+          "-1"
+        ],
+        [
+          168,
+          "-1"
+        ],
+        [
+          240,
+          "-1"
+        ],
+        [
+          312,
+          "-1"
+        ],
+        [
+          384,
+          "-1"
+        ],
+        [
+          456,
+          "-1"
+        ],
+        [
+          528,
+          "-1"
+        ],
+        [
+          600,
+          "-1"
+        ],
+        [
+          672,
+          "-1"
+        ],
+        [
+          744,
+          "-1"
+        ],
+        [
+          816,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q2_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          2,
+          "-2"
+        ],
+        [
+          3,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q2_r1_p5",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          3,
+          "1"
+        ],
+        [
+          30,
+          "-1"
+        ],
+        [
+          102,
+          "-1"
+        ],
+        [
+          174,
+          "-1"
+        ],
+        [
+          246,
+          "-1"
+        ],
+        [
+          318,
+          "-1"
+        ],
+        [
+          390,
+          "-1"
+        ],
+        [
+          462,
+          "-1"
+        ],
+        [
+          534,
+          "-1"
+        ],
+        [
+          606,
+          "-1"
+        ],
+        [
+          678,
+          "-1"
+        ],
+        [
+          750,
+          "-1"
+        ],
+        [
+          822,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q2_r5_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          4,
+          "-2"
+        ],
+        [
+          5,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q2_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          6,
+          "-2"
+        ],
+        [
+          7,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q2_r7_p5",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          7,
+          "1"
+        ],
+        [
+          42,
+          "-1"
+        ],
+        [
+          114,
+          "-1"
+        ],
+        [
+          186,
+          "-1"
+        ],
+        [
+          258,
+          "-1"
+        ],
+        [
+          330,
+          "-1"
+        ],
+        [
+          402,
+          "-1"
+        ],
+        [
+          474,
+          "-1"
+        ],
+        [
+          546,
+          "-1"
+        ],
+        [
+          618,
+          "-1"
+        ],
+        [
+          690,
+          "-1"
+        ],
+        [
+          762,
+          "-1"
+        ],
+        [
+          834,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q2_r11_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          8,
+          "-2"
+        ],
+        [
+          9,
+          "1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q4+_r3_p3",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          10,
+          "-4"
+        ],
+        [
+          11,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q4+_r3_p3",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          11,
+          "1"
+        ],
+        [
+          54,
+          "-1"
+        ],
+        [
+          126,
+          "-1"
+        ],
+        [
+          198,
+          "-1"
+        ],
+        [
+          270,
+          "-1"
+        ],
+        [
+          342,
+          "-1"
+        ],
+        [
+          414,
+          "-1"
+        ],
+        [
+          486,
+          "-1"
+        ],
+        [
+          558,
+          "-1"
+        ],
+        [
+          630,
+          "-1"
+        ],
+        [
+          702,
+          "-1"
+        ],
+        [
+          774,
+          "-1"
+        ],
+        [
+          846,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q4+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          12,
+          "-4"
+        ],
+        [
+          13,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q4+_r1_p5",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          13,
+          "1"
+        ],
+        [
+          60,
+          "-1"
+        ],
+        [
+          132,
+          "-1"
+        ],
+        [
+          204,
+          "-1"
+        ],
+        [
+          276,
+          "-1"
+        ],
+        [
+          348,
+          "-1"
+        ],
+        [
+          420,
+          "-1"
+        ],
+        [
+          492,
+          "-1"
+        ],
+        [
+          564,
+          "-1"
+        ],
+        [
+          636,
+          "-1"
+        ],
+        [
+          708,
+          "-1"
+        ],
+        [
+          780,
+          "-1"
+        ],
+        [
+          852,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q4+_r5_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          14,
+          "-4"
+        ],
+        [
+          15,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q4+_r7_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          16,
+          "-4"
+        ],
+        [
+          17,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:Q4+_r7_p5",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          17,
+          "1"
+        ],
+        [
+          72,
+          "-1"
+        ],
+        [
+          144,
+          "-1"
+        ],
+        [
+          216,
+          "-1"
+        ],
+        [
+          288,
+          "-1"
+        ],
+        [
+          360,
+          "-1"
+        ],
+        [
+          432,
+          "-1"
+        ],
+        [
+          504,
+          "-1"
+        ],
+        [
+          576,
+          "-1"
+        ],
+        [
+          648,
+          "-1"
+        ],
+        [
+          720,
+          "-1"
+        ],
+        [
+          792,
+          "-1"
+        ],
+        [
+          864,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:Q4+_r11_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          18,
+          "-4"
+        ],
+        [
+          19,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:E1+_r1_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          20,
+          "-1"
+        ],
+        [
+          21,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "in:E1+_r1_p5",
+      "lemma": "D19:cor:defect; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "incoming odd valuations sum to the exponent mass",
+      "dimension": 888,
+      "coefficients": [
+        [
+          21,
+          "1"
+        ],
+        [
+          84,
+          "-1"
+        ],
+        [
+          156,
+          "-1"
+        ],
+        [
+          228,
+          "-1"
+        ],
+        [
+          300,
+          "-1"
+        ],
+        [
+          372,
+          "-1"
+        ],
+        [
+          444,
+          "-1"
+        ],
+        [
+          516,
+          "-1"
+        ],
+        [
+          588,
+          "-1"
+        ],
+        [
+          660,
+          "-1"
+        ],
+        [
+          732,
+          "-1"
+        ],
+        [
+          804,
+          "-1"
+        ],
+        [
+          876,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "mass:E1+_r5_p5",
+      "lemma": "D19:sec:lp",
+      "scope": "general_integer_identity",
+      "hypotheses": [
+        "Euler-form odd integer",
+        "prime labels are distinct"
+      ],
+      "justification": "sum of exponents in the declared class; no upper bound on a tail",
+      "dimension": 888,
+      "coefficients": [
+        [
+          22,
+          "-1"
+        ],
+        [
+          23,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "singleton:3",
+      "lemma": "D19:sec:notation; D19:sec:lp",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "at most one vertex of a given prime across all exponent/status classes",
+      "dimension": 888,
+      "coefficients": [
+        [
+          0,
+          "-1"
+        ],
+        [
+          10,
+          "-1"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          22,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "ordinary3:Q2_r1_p5",
+      "lemma": "D19:sec:exceptional; D2:sec2:mod3-capacity",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "v_3(Phi_3(q)) is one iff q=1 mod 3; odd closure",
+      "dimension": 888,
+      "coefficients": [
+        [
+          2,
+          "1"
+        ],
+        [
+          96,
+          "-1"
+        ],
+        [
+          126,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "ordinary3:Q2_r7_p5",
+      "lemma": "D19:sec:exceptional; D2:sec2:mod3-capacity",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "odd closure"
+      ],
+      "justification": "v_3(Phi_3(q)) is one iff q=1 mod 3; odd closure",
+      "dimension": 888,
+      "coefficients": [
+        [
+          6,
+          "1"
+        ],
+        [
+          240,
+          "-1"
+        ],
+        [
+          270,
+          "-1"
+        ]
+      ],
+      "relation": "=",
+      "rhs": "0"
+    },
+    {
+      "identifier": "or:normalized-phi3-injectivity",
+      "lemma": "OR2014:sec3:lem3:eq8-lower",
+      "scope": "opn_necessary_condition",
+      "hypotheses": [
+        "N is an odd perfect number",
+        "distinct prime labels",
+        "odd closure",
+        "Euler-form exponents"
+      ],
+      "justification": "Normalized Phi_3(q) for distinct primes q>3 are distinct integers >1. A prime value uses a distinct target in E, H or C; every composite value contributes at least two valuations to residue-1 targets.",
+      "dimension": 888,
+      "coefficients": [
+        [
+          2,
+          "-1"
+        ],
+        [
+          4,
+          "-2"
+        ],
+        [
+          6,
+          "-1"
+        ],
+        [
+          8,
+          "-2"
+        ],
+        [
+          12,
+          "1"
+        ],
+        [
+          14,
+          "1"
+        ],
+        [
+          16,
+          "1"
+        ],
+        [
+          18,
+          "1"
+        ],
+        [
+          20,
+          "1"
+        ],
+        [
+          22,
+          "1"
+        ],
+        [
+          102,
+          "1"
+        ],
+        [
+          114,
+          "1"
+        ],
+        [
+          132,
+          "1"
+        ],
+        [
+          144,
+          "1"
+        ],
+        [
+          156,
+          "1"
+        ],
+        [
+          174,
+          "1"
+        ],
+        [
+          186,
+          "1"
+        ],
+        [
+          204,
+          "1"
+        ],
+        [
+          216,
+          "1"
+        ],
+        [
+          228,
+          "1"
+        ],
+        [
+          246,
+          "1"
+        ],
+        [
+          258,
+          "1"
+        ],
+        [
+          276,
+          "1"
+        ],
+        [
+          288,
+          "1"
+        ],
+        [
+          300,
+          "1"
+        ],
+        [
+          318,
+          "1"
+        ],
+        [
+          330,
+          "1"
+        ],
+        [
+          348,
+          "1"
+        ],
+        [
+          360,
+          "1"
+        ],
+        [
+          372,
+          "1"
+        ]
+      ],
+      "relation": ">=",
+      "rhs": "0"
+    }
+  ],
+  "objective": [
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "-18",
+    "7",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "bound": "-31",
+  "multipliers": {
+    "nn:x:Q4+_r3_p3": "2",
+    "nn:A:Q4+_r5_p5": "2",
+    "nn:A:Q4+_r11_p5": "2",
+    "nn:A:E1+_r5_p5": "2",
+    "nn:y:Q2_r3_p3:Q2_r3_p3": "6",
+    "nn:y:Q2_r3_p3:Q2_r1_p5": "2",
+    "nn:y:Q2_r3_p3:Q2_r7_p5": "2",
+    "nn:y:Q2_r3_p3:Q4+_r3_p3": "6",
+    "nn:y:Q2_r3_p3:Q4+_r1_p5": "2",
+    "nn:y:Q2_r3_p3:Q4+_r7_p5": "2",
+    "nn:y:Q2_r3_p3:E1+_r1_p5": "2",
+    "nn:y:Q2_r5_p5:Q2_r3_p3": "6",
+    "nn:y:Q2_r5_p5:Q4+_r3_p3": "6",
+    "nn:y:Q2_r11_p5:Q2_r3_p3": "6",
+    "nn:y:Q2_r11_p5:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r3_p3:Q2_r3_p3": "6",
+    "nn:y:Q4+_r3_p3:Q2_r1_p5": "2",
+    "nn:y:Q4+_r3_p3:Q2_r7_p5": "2",
+    "nn:y:Q4+_r3_p3:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r3_p3:Q4+_r1_p5": "2",
+    "nn:y:Q4+_r3_p3:Q4+_r7_p5": "2",
+    "nn:y:Q4+_r3_p3:E1+_r1_p5": "2",
+    "nn:y:Q4+_r1_p5:Q2_r3_p3": "6",
+    "nn:y:Q4+_r1_p5:Q2_r1_p5": "2",
+    "nn:y:Q4+_r1_p5:Q2_r7_p5": "2",
+    "nn:y:Q4+_r1_p5:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r1_p5:Q4+_r1_p5": "2",
+    "nn:y:Q4+_r1_p5:Q4+_r7_p5": "2",
+    "nn:y:Q4+_r1_p5:E1+_r1_p5": "2",
+    "nn:y:Q4+_r5_p5:Q2_r3_p3": "6",
+    "nn:y:Q4+_r5_p5:Q2_r1_p5": "2",
+    "nn:y:Q4+_r5_p5:Q2_r7_p5": "2",
+    "nn:y:Q4+_r5_p5:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r5_p5:Q4+_r1_p5": "2",
+    "nn:y:Q4+_r5_p5:Q4+_r7_p5": "2",
+    "nn:y:Q4+_r5_p5:E1+_r1_p5": "2",
+    "nn:y:Q4+_r7_p5:Q2_r3_p3": "6",
+    "nn:y:Q4+_r7_p5:Q2_r1_p5": "2",
+    "nn:y:Q4+_r7_p5:Q2_r7_p5": "2",
+    "nn:y:Q4+_r7_p5:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r7_p5:Q4+_r1_p5": "2",
+    "nn:y:Q4+_r7_p5:Q4+_r7_p5": "2",
+    "nn:y:Q4+_r7_p5:E1+_r1_p5": "2",
+    "nn:y:Q4+_r11_p5:Q2_r3_p3": "6",
+    "nn:y:Q4+_r11_p5:Q2_r1_p5": "2",
+    "nn:y:Q4+_r11_p5:Q2_r7_p5": "2",
+    "nn:y:Q4+_r11_p5:Q4+_r3_p3": "6",
+    "nn:y:Q4+_r11_p5:Q4+_r1_p5": "2",
+    "nn:y:Q4+_r11_p5:Q4+_r7_p5": "2",
+    "nn:y:Q4+_r11_p5:E1+_r1_p5": "2",
+    "nn:y:E1+_r1_p5:Q2_r3_p3": "6",
+    "nn:y:E1+_r1_p5:Q2_r1_p5": "2",
+    "nn:y:E1+_r1_p5:Q2_r7_p5": "2",
+    "nn:y:E1+_r1_p5:Q4+_r3_p3": "6",
+    "nn:y:E1+_r1_p5:Q4+_r1_p5": "2",
+    "nn:y:E1+_r1_p5:Q4+_r7_p5": "2",
+    "nn:y:E1+_r1_p5:E1+_r1_p5": "2",
+    "nn:y:E1+_r5_p5:Q2_r3_p3": "6",
+    "nn:y:E1+_r5_p5:Q2_r1_p5": "2",
+    "nn:y:E1+_r5_p5:Q2_r7_p5": "2",
+    "nn:y:E1+_r5_p5:Q4+_r3_p3": "6",
+    "nn:y:E1+_r5_p5:Q4+_r1_p5": "2",
+    "nn:y:E1+_r5_p5:Q4+_r7_p5": "2",
+    "nn:y:E1+_r5_p5:E1+_r1_p5": "2",
+    "euler_count": "-31",
+    "mass:Q2_r3_p3": "1",
+    "in:Q2_r3_p3": "6",
+    "mass:Q2_r1_p5": "5",
+    "in:Q2_r1_p5": "2",
+    "mass:Q2_r5_p5": "7",
+    "mass:Q2_r7_p5": "5",
+    "in:Q2_r7_p5": "2",
+    "mass:Q2_r11_p5": "7",
+    "mass:Q4+_r3_p3": "1",
+    "in:Q4+_r3_p3": "6",
+    "mass:Q4+_r1_p5": "5",
+    "in:Q4+_r1_p5": "2",
+    "mass:Q4+_r5_p5": "5",
+    "mass:Q4+_r7_p5": "5",
+    "in:Q4+_r7_p5": "2",
+    "mass:Q4+_r11_p5": "5",
+    "mass:E1+_r1_p5": "5",
+    "in:E1+_r1_p5": "2",
+    "mass:E1+_r5_p5": "5",
+    "singleton:3": "16",
+    "ordinary3:Q2_r1_p5": "-6",
+    "ordinary3:Q2_r7_p5": "-6",
+    "or:normalized-phi3-injectivity": "2"
+  },
+  "row_subset": "nonzero multipliers only"
+}
