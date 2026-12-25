@@ -28,7 +28,7 @@ The starter verifier in `sigmagraph/certificates.py` checks rational linear
 certificates independently of an LP solver. Try
 `python -c "from sigmagraph.certificates import toy_certificate; print(toy_certificate())"`.
 It does not validate the number-theoretic premises or establish a new OPN
-bound. The M1 cyclotomic layer representation is described below. The LP engine is not implemented.
+bound. The M1 cyclotomic layer representation is described below. The M3 typed LP relaxation is described below.
 
 ## The earlier notes in brief
 
@@ -228,7 +228,114 @@ Primality limitations are inherited from M1.
 The separate formal_abundancy API only multiplies formal local sums;
 a composite base is not a prime-adic vertex. Bases need not be coprime;
 the result in that case is still only a formal product. It is a diagnostic, not
-an OPN certificate. No typed LP or solver is implemented in M2.
+an OPN certificate. The separate typed LP model is implemented in M3.
+
+## Typed LP relaxation and exact provenance (M3)
+
+M3 models necessary conditions for a hypothetical OPN, not for arbitrary
+integers. A finite covering partition of its odd prime/exponent pairs is
+generated from residue classes modulo a multiple of 12, a separate class
+for 3 (unless explicitly excluded), Euler status, fixed exponent prefixes
+and unbounded tails, and optional half-open prime-size intervals with an
+unbounded final interval. A type is not a prime label.
+
+```python
+from sigmagraph.relaxation import build_model, toy_problem
+
+model, objective, bound, weights = toy_problem()
+assert model.verify(objective, bound, weights)
+# The exact implication is 5*Omega - 12*omega >= -9 for a 3-free OPN.
+# The target is not a premise. No LP optimizer is needed.
+print(len(model.types), len(model.variables), len(model.rows))
+
+import json
+record = model.certificate_record(objective, bound, weights, solver="none")
+print(json.dumps(record, indent=2))  # versioned sparse rational rows and proof
+```
+
+For a different affine slope or a homogeneous ratio objective:
+
+```python
+affine = build_model(three_free=True, levels=(2, 3, 5),
+                     nonspecial_fixed=4, special_fixed=5,
+                     prime_cuts=(100,))
+c = affine.affine_objective("12/5")  # Omega - (12/5)*omega
+ratio = build_model(normalization="ratio", min_omega=10)
+c_ratio = ratio.ratio_objective()  # normalized Omega, i.e. Omega/omega
+```
+
+The affine Euler count is one; the ratio model instead normalizes the total
+count to one and scales every other mass and count together. The scaled
+Euler count can approach zero in the LP closure. These are different
+models: a slope does not silently give an affine constant. Without a cap,
+the default 3-free ratio relaxation has numerical optimum 4/3; that is
+a weakness of the abstract model, not a sharp OPN bound. The optional
+`min_omega=W` in ratio mode explicitly assumes omega(N)>=W and caps
+the scaled Euler count at 1/W. No value of W is silently assumed.
+
+```python
+from fractions import Fraction
+from sigmagraph.relaxation import toy_ratio_problem
+
+m, c, b, w = toy_ratio_problem(10)
+assert b == Fraction(111, 50)
+assert m.verify(c, b, w)
+```
+
+This exact certificate derives Omega/omega >= 12/5 - 9/(5W) for
+3-free OPNs under the additional hypothesis omega>=W. The cap and
+hypothesis are recorded in the exported proof. The uncapped mode is
+retained for experiments; it does not enforce an unscaled Euler count.
+
+The variables have stable identifiers: `x:<type>`, `A:<type>`,
+`y:<source>:<target>`, `p:<source>:<level>:<target>` (primitive),
+`n:<source>:<level>:<target>` (nonprimitive), and
+`res:<source>:<target>` (untracked layers). The tracked total is represented
+by the sum of its two parts. All variables are nonnegative, and each edge
+is the sum of its tracked and residual parts. Constraint rows have unique
+IDs, rational coefficients and RHS, scope, hypotheses, and lemma citations.
+The index maps names to column numbers; rows expose sparse coefficients
+and a dense representation. All scalar input accepts integers,
+Fraction objects, or exact rational strings, not floats or booleans.
+
+An exact integer example of the difference between aggregation and OPN
+feasibility:
+
+```python
+from sigmagraph import CyclotomicBlowup
+from sigmagraph.relaxation import build_model, residual
+from sigmagraph.vertex_types import classify
+
+m = build_model(nonspecial_fixed=4)
+b = CyclotomicBlowup(5 * 3**4 * 11**2)
+point = m.aggregate_internal(b)
+s = classify(m.types, 3, 4, False)
+t = classify(m.types, 11, 2, False)
+assert point[m.index[residual(s, t)]] == 2  # Phi_5(3) = 11**2
+assert not m.is_feasible(point)  # not perfect
+```
+
+The diagnostic projection deliberately omits boundary primes; it rejects
+unresolved factorizations rather than claiming their known valuation sums
+are exact. LP residual layers mean *untracked levels*, not unresolved M1
+factorization cofactors. Phantom mass (`A_t > 0` with `x_t = 0`) in unbounded
+classes, including an inactive Euler subtype, is retained and reported by
+`model.phantom_sinks(point)`. No arbitrary upper bounds or unjustified
+edge exclusions are generated. A feasible abstract LP point, even an
+integral phantom-free one, does not demonstrate arithmetic realizability.
+The independent M0 verifier now has an exact sparse entry point,
+while its original dense API is unchanged. Sparse verification does not
+materialize a dense matrix. The type module is named
+`sigmagraph.vertex_types` to avoid shadowing Python's standard-library
+`types` when run from the package directory. The verifier certifies only
+linear algebra; arithmetic
+premises and exhaustive partition coverage still require review.
+
+See [M3 design and implementation report](notes/m3-design-report.md)
+for the derivations, certificate expansion, limitations, and referee
+checklist. No optimizer is required by M3; M4 is not implemented. SciPy is an
+optional test dependency used only for numerical cross-checks in the
+independent referee suite (skipped when unavailable).
 
 ## Tests
 

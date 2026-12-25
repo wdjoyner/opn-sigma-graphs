@@ -2,7 +2,8 @@
 
 import pytest
 from fractions import Fraction
-from sigmagraph.certificates import toy_certificate, verify_certificate
+from sigmagraph.certificates import (toy_certificate, verify_certificate,
+                                     verify_sparse_certificate)
 
 
 def test_companion_toy_certificate():
@@ -40,3 +41,27 @@ def test_malformed_shape():
 def test_nonexact_scalar_rejected(bad):
     with pytest.raises(TypeError):
         verify_certificate([((1,), 0)], [], (1,), 0, (bad,), ())
+
+
+def test_sparse_matches_dense_and_rejects_corruption():
+    rows = [(">=", [(0, 1), (1, 1)], 1), ("=", [(1, 1)], 2)]
+    c, b, w = ("1/2", 0), "-1/2", ("1/2", "-1/2")
+    assert verify_sparse_certificate(rows, c, b, w)
+    assert verify_sparse_certificate(rows, c, b, w) == verify_certificate(
+        [((1, 1), 1)], [((0, 1), 2)], c, b, w[:1], w[1:])
+    assert not verify_sparse_certificate(rows, c, 0, w)
+    assert not verify_sparse_certificate(rows, c, b, ("-1/2", "-1/2"))
+    with pytest.raises(ValueError):
+        verify_sparse_certificate(rows, c, b, (1,))
+    for entries in ([(2, 1)], [(-1, 1)], [(True, 1)], [(0, 1), (0, 0)]):
+        with pytest.raises(ValueError):
+            verify_sparse_certificate([("=", entries, 0)], c, b, (0,))
+    for bad in (True, 0.5):
+        with pytest.raises(TypeError):
+            verify_sparse_certificate([("=", [(0, bad)], 0)], c, b, (0,))
+        with pytest.raises(TypeError):
+            verify_sparse_certificate([("=", [], bad)], c, b, (0,))
+        with pytest.raises(TypeError):
+            verify_sparse_certificate(rows, c, b, (bad, 0))
+    with pytest.raises(ValueError):
+        verify_sparse_certificate([("<=", [], 0)], c, b, (0,))
