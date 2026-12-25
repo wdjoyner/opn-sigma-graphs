@@ -46,7 +46,7 @@ def _terms(expression):
 
 
 def _append_rows(model, *, typed):
-    variables = model.variables + tuple(_PREFIX + k for k in _KEYS)
+    variables = (model.variables if typed else ()) + tuple(_PREFIX + k for k in _KEYS)
     index = {k: j for j, k in enumerate(variables)}
     rows = [replace(row, dimension=len(variables)) for row in model.rows]
 
@@ -103,20 +103,81 @@ def build_count_model(*, three_free=False):
     LPModel's graph aggregation/objective methods are not meaningful here;
     use clayton_hansen_problem for the explicit objective.
     """
-    # LPModel requires at least one initial column; use the Euler count
-    # as a redundant fixed normalization coordinate.
+    # The temporary column satisfies LPModel's nonempty constructor;
+    # it is removed when the compact rows are assembled.
     model = LPModel((), (), three_free, "affine", ("ch:unit",), ())
     return _append_rows(model, typed=False)
 
 
-def build_clayton_hansen_model(**kwargs):
-    """Extend M4 by graph-linked counting coordinates, without changing its rows.
 
-    The inherited aggregate_internal projects only the M4 coordinates.
-    It does not compute the new pattern counts; do not interpret its
-    zero-filled extra coordinates as a complete M5 aggregation.
+def pattern_counts(blowup):
+    """Exact diagnostic CH statistics for an Euler-form integer.
+
+    All exponent-two non-3 sources must have complete local factorizations
+    and their targets must be in the support. Other sources may have
+    boundary primes: the result does not assert perfectness. Multiplicity
+    is retained even when two factors have the same label.
     """
-    return _append_rows(build_ochem_rao_model(**kwargs), typed=True)
+    if not blowup.complete:
+        raise ValueError("cannot count unresolved factors")
+    support = {p: a for p, a in blowup.a.items() if a}
+    E = {p for p, a in support.items() if a % 2}
+    if (len(E) != 1 or any(p < 3 or p % 2 == 0 for p in support)
+            or any(p % 4 != 1 or support[p] % 4 != 1 for p in E)):
+        raise ValueError("not Euler form")
+    S = {p for p,a in support.items() if p != 3 and a == 2}
+    T = set(support) - S - E - {3}
+    H = T | E
+    factors = {p: Counter() for p in S}
+    for lay in blowup.layers:
+        if lay.source in S:
+            for con in lay.contributions:
+                factors[lay.source][con.target] += con.valuation
+    if any(q not in support for fact in factors.values() for q in fact):
+        raise ValueError("CH pattern counts require closure of exponent-two non-3 sources")
+    out = Counter(dict(O=sum(support.values()), w=len(support),
+                       e=sum(support[p] for p in E), f=support.get(3,0),
+                       S=len(S), T=len(T), g=sum(support[p] for p in T)))
+    image = {next(iter(fact)) for fact in factors.values() if sum(fact.values()) == 1}
+    for p, fact in factors.items():
+        m = sum(fact.values())
+        if m < 1:
+            raise ValueError("missing local divisor factors")
+        group = ("A", "B", "C", "D")[min(m,4)-1]
+        out[group] += 1
+        if m >= 2:
+            out[group + str(p % 3)] += 1
+        if m == 1:
+            q = next(iter(fact))
+            out["AS" if q in S else "AT" if q in T else "AE"] += 1
+        if m == 3 and p % 3 == 1:
+            targets = [q for q in fact.elements() if q != 3]
+            ns = sum(q in S for q in targets)
+            out[("CHH", "CSH", "CSS")[ns]] += 1
+            if ns == 1:
+                out["CSfresh"] += any(q in S and q not in image for q in targets)
+                out["CHfresh"] += any(q in H and q not in image for q in targets)
+        if m == 3 and p % 3 == 2:
+            out["DSfresh"] += any(q in S and q not in image for q in fact)
+            out["DHfresh"] += any(q in H and q not in image for q in fact)
+    return {_PREFIX + k: out[k] for k in _KEYS}
+
+
+class ClaytonHansenModel(LPModel):
+    """Typed LP with the CH coordinates computed on exact diagnostics."""
+
+    def aggregate_internal(self, blowup):
+        base = super().aggregate_internal(blowup)
+        point = dict(zip(self.variables, base))
+        point.update(pattern_counts(blowup))
+        return self.vector(point)
+
+
+def build_clayton_hansen_model(**kwargs):
+    """Extend M4 by graph-linked counting coordinates, preserving its rows."""
+    m = _append_rows(build_ochem_rao_model(**kwargs), typed=True)
+    return ClaytonHansenModel(m.types, m.levels, m.three_free, m.normalization,
+                              m.variables, m.rows, m.min_omega)
 
 
 def clayton_hansen_problem(*, three_free=False, typed=True, **kwargs):
