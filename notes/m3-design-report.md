@@ -75,8 +75,8 @@ two units of primitive valuation, not two distinct targets.
 
 All rows are immutable sparse exact rational data with a unique row ID,
 dimension, lemma, scope, explicit hypotheses, justification, relation and
-RHS. The variable tuple fixes column order. Dense conversion is available
-for the independent checker. Integers, Fractions and exact rational
+RHS. The variable tuple fixes column order. Dense conversion is available for compatibility; the independent
+checker also accepts sparse indexed rows without allocating a matrix. Integers, Fractions and exact rational
 strings are accepted; floats and bools are rejected. The row scope enum
 distinguishes general arithmetic identities/definition-based inequalities,
 OPN necessary conditions, model normalization, and conjectural premises.
@@ -174,9 +174,10 @@ A-X>=0 as an input row.
    5*Omega-12*omega >= -9, exactly the companion Draft 2 bound.
 
 The toy_multipliers function constructs this expansion directly using
-row IDs, including signed equality multipliers. The existing M0
-verify_certificate function checks the resulting exact combination,
-without a solver or numerical tolerances. The versioned JSON record
+row IDs, including signed equality multipliers. The M0 module checks the exact combination without a solver or
+numerical tolerances. After review, LPModel.verify uses the new
+verify_sparse_certificate entry point; verify_certificate remains
+unchanged and independently checks exported records in the tests. The versioned JSON record
 includes all rows, complete type metadata, tracked levels, ordered
 variable names, assumptions, normalization,
 objective, bound, row multipliers and optional caller-supplied commit
@@ -189,8 +190,8 @@ rows; it is not a substitute for referee checking of arithmetic premises.
 Affine objectives minimize Omega-c*omega with exactly one Euler
 vertex. For a ratio objective divide every variable by omega and impose
 sum x=1; the Euler count becomes 1/omega, not 1. Its limit can be zero.
-All other rows are homogeneous except the normalization, including
-the singleton cap relative to the Euler count. This is a relaxation of
+All other rows are homogeneous except the normalization and an optional
+conditional Euler cap; the singleton cap remains relative to the Euler count. This is a relaxation of
 the normalized arithmetic configurations, not a means of recovering an
 affine additive constant without a separate argument.
 
@@ -253,7 +254,7 @@ relaxation.
 
 Review these changed M3 files in full:
 
-- sigmagraph/types.py
+- sigmagraph/vertex_types.py
 - sigmagraph/relaxation.py
 - tests/test_relaxation.py
 - README.md
@@ -278,3 +279,76 @@ modulus; check all universal zero predicates against actual layer
 arithmetic; test scaled singleton/Euler counts; verify the inactive
 Euler phantom witness and the integral phantom-free nonrealizability
 example; and rerun the full test suite before merging.
+
+
+## 9. Revisions after Claude's independent referee report
+
+Claude recommended acceptance with minor revisions and reported no
+mathematical errors, 742 passing tests at 41f8220, and independent
+arithmetic, sparse certificate and numerical LP checks.
+
+### Conditional ratio cap
+
+The uncapped 3-free ratio model is intentionally retained, but its
+numerical optimum is 4/3, not 12/5. Its scaled Euler count can be much
+too large for a plausible support size. With the explicit hypothesis
+omega>=W, Euler uniqueness gives scaled Euler count <=1/W. The
+ratio-only min_omega option adds this exact row; W is a positive
+integer, not a built-in theorem, and is recorded in assumptions and
+certificate metadata. The default None adds no cap.
+
+The common homogeneous part of the affine toy certificate proves
+5*scaled_Omega - 12*scaled_omega + 9*scaled_Euler >= 0. Add nine
+times the cap and twelve times the normalization equality, then
+divide by five. This gives the exact conditional bound
+Omega/omega >= 12/5 - 9/(5W). The helper toy_ratio_problem verifies
+this without SciPy. In particular W=10 and W=100 give 111/50 and
+1191/500. No new OPN theorem or assumed universal W is claimed.
+
+### Sparse checking and public type validation
+
+The original dense M0 interface is unchanged. Its module now also
+contains an independent sparse checker: each row has a relation,
+indexed coefficients and RHS, and the checker validates all entries
+and multiplier signs. It uses O(n + nnz) arithmetic operations, apart
+from rational bit complexity, with O(n + m + max_row_nnz) working
+space for supplied rows; n is objective dimension and m is row count.
+LPModel.verify passes only nonzero-weight rows, and never calls
+ConstraintRow.dense. Tests compare the new and original checkers,
+corrupt indices/scalars/signs, and prohibit dense conversion on a
+model of >10,000 variables.
+
+The unmerged public module types.py was renamed vertex_types.py;
+no types.py compatibility shim is left because that would preserve
+standard-library shadowing. VertexType validates its fixed exponent
+or infinite progression, interval, residue, Euler status and key.
+Bounded multi-exponent ranges are rejected rather than silently
+misinterpreted. Public level predicates also reject invalid levels.
+
+### Stable provenance references
+
+Generated lemma fields now use existing Draft 19 LaTeX labels
+prefixed D19 (sec:lp, sec:notation, cor:defect, prop:layers,
+lem:order, rem:sylvester, thm:zsigmondy, sec:blowup, sec:exceptional).
+D2:sec2:mod3-capacity denotes the named modulo-3 capacity proposition
+in companion Draft 2 section 2. M3:nonprimitive-divides-level denotes
+the squarefree-polynomial proof in section 4 of this report: if a
+prime r does not divide d, X^d-1 has no repeated roots modulo r;
+hence a root of Phi_d has order exactly d. This is the precise
+reason for the nonprimitive exclusions, not the LTE formula alone.
+
+### Independent tests and remaining work
+
+The supplied test_relaxation_referee.py is incorporated with
+attribution and minimal adaptations: renamed module imports,
+updated ratio test using the public API and exact independent checker,
+and a corrected exclusion-harness guard (two non-singleton types
+both have singleton=None, which must not skip an ordinary edge).
+The repeated row index lookup is hoisted out of its inner loop.
+SciPy is installed by the optional test extra so CI exercises numerical
+LP cross-checks; it remains absent from the runtime dependency list.
+The exact proofs remain solver-independent.
+
+Minimal dual certificates, additional singleton detection, admitting-level
+count variables and a solver adapter remain optional future enhancements.
+None of M4 has been started.
