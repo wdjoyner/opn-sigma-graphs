@@ -150,7 +150,7 @@ not vertices. Condensation refuses incomplete inputs by default;
 `allow_partial=True` explicitly requests known-edge lower bounds, not
 a complete graph. A partial graph's vertex list and boundary list may
 omit unknown primes. The implementation uses SymPy isprime, which is
-deterministic below 2^64 but uses a probable-prime test above that
+deterministic below 2^64 but uses a BPSW probable-prime test above that
 threshold; completeness is relative to that backend, not a primality
 certificate for arbitrary large inputs. No OPN-specific assumptions are
 used, and huge exponents are not a supported computational regime.
@@ -184,8 +184,10 @@ The OPN predicates accept Euler-form inputs (one odd exponent, with
 the special prime and its exponent 1 mod 4, and all bases odd).
 For a nonempty proper subset of the internal odd support, the
 conditional OPN formula is h(M) = 2**epsilon * O/I, with epsilon=1
-when the Euler prime is inside the subset. Both equality and strict
-bounds 1 < 2**epsilon * O/I < 2 are checked with Fraction arithmetic.
+when the Euler prime is inside the subset. Equality and two separate bounds are checked with Fraction arithmetic:
+`abundancy_bounds` tests 1 < h(M) < 2 directly, and `ratio_bounds`
+tests 1 < 2**epsilon * O/I < 2. The legacy `inequalities` property
+combines them.
 The extended graph's defect correction is NOT silently assumed zero
 on a general input.
 
@@ -199,7 +201,19 @@ primitive-divisor obligation for each layer, retaining multiplicity in
 the underlying valuation balances. A pass of an individual necessary
 condition does not imply perfectness.
 
-Checks use four statuses: pass, fail, unresolved, not_applicable.
+Checks use the string-compatible `Status` enum: pass, fail, unresolved,
+not_applicable. `any_fail(checks)` detects a failed predicate. Non-Euler
+inputs fail the Euler-form predicate in all three OPN check collections;
+`opn_cut` raises ValueError for invalid cut requests (including non-Euler
+inputs), since no Euler cut result exists.
+Cut results identify their scope (`extended` or `internal_odd`) and
+store crossing products as sorted tuples of prime/exponent pairs.
+The `incoming` and `outgoing` properties materialize integers on demand;
+`exact` marks whether the products are exact. Exact abundancy and ratios
+can still require large integers. Condensation is cached per projection
+and returns defensive copies; graph data must not be mutated after
+construction.
+
 For an incomplete M1 factorization, crossing products are lower
 bounds individually, NOT bounds on their ratio. No recovered ratio
 is returned. Known excess incoming weight, known odd boundary
@@ -211,7 +225,8 @@ required; this is not yet a factor-chain search over unknown support.
 Primality limitations are inherited from M1.
 
 The separate formal_abundancy API only multiplies formal local sums;
-a composite base is not a prime-adic vertex. It is a diagnostic, not
+a composite base is not a prime-adic vertex. Bases need not be coprime;
+the result in that case is still only a formal product. It is a diagnostic, not
 an OPN certificate. No typed LP or solver is implemented in M2.
 
 ## Tests
