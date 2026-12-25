@@ -488,9 +488,9 @@ for free, expected in [(False, -186), (True, -45)]:
 
 These are one-unit improvements of the scaled M5 constants at the
 same slopes. No novelty or record-bound claim is made. Claude's
-referee report identifies a potentially superseding preprint by
-Mark Petrosian (reported DOI 10.5281/zenodo.24730894); its manuscript
-and metadata have not been independently retrieved. See the design
+referee report identified a superseding preprint by Mark Petrosian.
+The manuscript has since been supplied and its main argument and
+certificates reconstructed in M6.1 (see below). See the design
 report for the conditional comparison and the relation to Clayton–Hansen
 Section 6. Both M5 and M4 benchmarks remain unchanged. The default
 abstract LP optima are attained by integral points, not actual OPNs;
@@ -507,3 +507,38 @@ Exact version-1 compact certificates:
 `python -m sigmagraph.euler_capacity --typed --three-free` for a full
 typed record. See the [referee packet](notes/m6-referee-packet.md).
 M6 does not implement M7.
+
+
+## Petrosian combined-capacity benchmark (M6.1)
+
+The M6 referee's prior-work lead is confirmed by the supplied
+manuscript: Mark Petrosian, *A capacity refinement of the Clayton
+and Hansen bounds for odd perfect numbers*, 2 December 2026, 16 pp.
+His combined row K+ improves both slopes. We reproduce it and its
+exact duals in our compact and typed models, preserving M0–M6.
+
+```python
+from sigmagraph.petrosian import petrosian_problem
+for free, expected in [(False, -141), (True, -69)]:
+    m, c, b, w = petrosian_problem(three_free=free)
+    assert b == expected and m.verify(c, b, w)
+```
+
+The objectives are 28 Omega - 75 omega and 29 Omega - 78 omega.
+Use `typed=False, retain_m6=False` for the exact published compact
+model. The default retains the M6 rows and includes a residue-one
+capacity restriction. Exact recession directions and attaining
+points compare these relaxations in the
+[design report](notes/m6-1-design-report.md).
+
+[General certificate](notes/petrosian-unconditional-certificate.json),
+[3-free certificate](notes/petrosian-three-free-certificate.json),
+[referee packet](notes/m6-1-referee-packet.md).
+
+Section 15's conditional sensitivity is a separate experiment:
+`conditional_problem(Fraction(1,2), three_free=True)` uses a
+conjectural fresh-target average, not an established OPN condition.
+The normal verifier rejects its certificate unless explicitly
+called with `allow_conjectural=True`; the standard JSON exporter
+rejects it. No positive parameter is used in the main model.
+No novelty claim or M7 implementation.
