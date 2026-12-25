@@ -52,7 +52,11 @@ response, not a reconstruction of that file.
    [referee-suite CI](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51863013425)
    confirms 1039 passed, one skipped, zero failures on Python 3.10
    and 3.12. The additional 22 author tests are in
-   tests/test_certificate_records.py.
+   tests/test_certificate_records.py. The
+   [complete revised implementation CI](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51863134226)
+   confirms 1061 passed, one skipped, zero failures on both Python
+   3.10 and 3.12. This run includes the complete code and tests;
+   subsequent commits contain documentation only.
 
 ## Future directions (not additional premises)
 
