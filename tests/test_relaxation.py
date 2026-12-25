@@ -8,10 +8,10 @@ from sympy import primerange
 
 from sigmagraph import CyclotomicBlowup
 from sigmagraph.certificates import verify_certificate
-from sigmagraph.types import (partition, classify, edge_exclusion_reason,
+from sigmagraph.vertex_types import (partition, classify, edge_exclusion_reason,
                               require_edge_exclusion, primitive_exclusion)
 from sigmagraph.relaxation import (ConstraintRow, Scope, build_model, toy_problem,
-                                   toy_multipliers, x, mass, edge, layer, residual)
+                                   toy_multipliers, toy_ratio_problem, x, mass, edge, layer, residual)
 
 
 def pick(model, *, special=False, ordinary=False, residue=1, prime_min=5):
@@ -311,3 +311,72 @@ def test_general_rows_on_arithmetic_projections(n):
     point = m.aggregate_internal(CyclotomicBlowup(n))
     failed = m.violations(point)
     assert all(m.row_index[k].scope == Scope.OPN for k in failed)
+
+
+def test_vertex_type_validation():
+    t = partition()[0]
+    for kwargs in ({"exponent_max": t.exponent_min + 2}, {"exponent_min": 3},
+                   {"exponent_max": True}, {"special": 1}, {"modulus": 6},
+                   {"residue": -1}, {"prime_stop": t.prime_min}, {"key": "bad:key"}):
+        with pytest.raises((ValueError, TypeError)):
+            replace(t, **kwargs)
+    for d in (0, 1, True, 2.0):
+        with pytest.raises(ValueError):
+            t.level_possible(d)
+        with pytest.raises(ValueError):
+            t.level_required(d)
+
+
+@pytest.mark.parametrize("W", [1, 10, 100])
+def test_exact_conditional_ratio_certificate(W):
+    m, c, b, w = toy_ratio_problem(W)
+    assert b == Fraction(12, 5) - Fraction(9, 5*W)
+    assert m.verify(c, b, w)
+    assert not m.verify(c, b + Fraction(1, 10000), w)
+    assert m.row_index["euler_cap"].rhs == Fraction(-1, W)
+    assert f"omega(N) >= {W}" in m.assumptions
+    rec = m.certificate_record(c, b, w)
+    assert rec["min_omega"] == W
+    assert rec["bound"] == str(b)
+    cap = dict(m.row_index["euler_cap"].coefficients)
+    for t in m.types:
+        assert cap.get(m.index[x(t)], 0) == (-1 if t.special else 0)
+
+
+def test_min_omega_is_explicit_and_ratio_only():
+    for W in (0, -1, True, 2.0, "10"):
+        with pytest.raises(ValueError):
+            build_model(normalization="ratio", min_omega=W)
+    with pytest.raises(ValueError):
+        build_model(min_omega=10)
+    with pytest.raises(ValueError):
+        toy_ratio_problem(None)
+    uncapped = build_model(three_free=True, normalization="ratio")
+    capped = build_model(three_free=True, normalization="ratio", min_omega=10)
+    assert "euler_cap" not in uncapped.row_index
+    v = {k: Fraction(z, 2) for k, z in abstract_point(uncapped).items()}
+    assert uncapped.is_feasible(v)
+    assert capped.violations(v) == ("euler_cap",)
+
+
+def test_sparse_model_verification_never_materializes_dense_rows(monkeypatch):
+    m, c, b, w = toy_problem(prime_cuts=(6, 10, 100), special_fixed=5,
+                             nonspecial_fixed=4, levels=(2, 3, 5))
+    assert len(m.variables) > 10000
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("dense row materialization")
+
+    monkeypatch.setattr(ConstraintRow, "dense", forbidden)
+    assert m.verify(c, b, w)
+    assert not m.verify(c, b+1, w)
+
+
+def test_stable_provenance_identifiers():
+    m = build_model()
+    for row in m.rows:
+        assert row.lemma.startswith("D19:")
+    nonprimitive = [r for r in m.rows if r.identifier.startswith("zero:n:")
+                    and "nonprimitive prime divisor" in r.justification]
+    assert nonprimitive and all("M3:nonprimitive-divides-level" in r.lemma
+                                for r in nonprimitive)
