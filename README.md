@@ -15,7 +15,19 @@ how often.
 This package computes these graphs exactly and reproduces every numerical
 example in the notes as a test.
 
-## The notes in brief
+## Draft 15 and computational discharging
+
+- [Draft 15 (LaTeX)](notes/OPNs-and-sigma-graphs_AI-notes-draft15.tex): arithmetic-first revision; the Poisson and harmonic material is now in appendices. The PDF linked above is the earlier version, not a compiled Draft 15.
+- [Companion paper, Draft 1](notes/computational-discharging-draft1.tex): an initial mathematical specification and worked rational dual certificate.
+- [Research and programming roadmap](notes/computational-discharging-roadmap.md): milestones, model recommendations, and the next Codex task.
+
+The starter verifier in `sigmagraph/certificates.py` checks rational linear
+certificates independently of an LP solver. Try
+`python -c "from sigmagraph.certificates import toy_certificate; print(toy_certificate())"`.
+It does not validate the number-theoretic premises or establish a new OPN
+bound. The full cyclotomic layer/LP engine is planned, not implemented.
+
+## The earlier notes in brief
 
 The notes examine an AI-generated research program that attacks the odd perfect number problem through the σ-graph of a hypothetical odd perfect number. The program builds on a 2026 preprint of Rodgers, whose basic order criterion for edges is false; the notes give the corrected criterion. Their assessment: the arithmetic is correct, the small lemmas are mostly classical facts in graph language, and the two "breakthrough lemmas" restate the conjecture rather than reduce it. Along the way the notes prove a few small results: the σ-graph of an odd perfect number is strongly connected, most of its logarithmic flow travels around cycles, and no odd perfect or multiperfect number has a symmetric σ-graph. The central observation is that being an odd perfect number is equivalent to a Poisson equation on the σ-graph, with the vector of log-primes as potential. A final section sketches a more realistic program (discharging, linear-programming duality, undirected reformulations) and asks what harmonic morphisms and equitable partitions can do with that equation.
 
