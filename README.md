@@ -487,9 +487,19 @@ for free, expected in [(False, -186), (True, -45)]:
 ```
 
 These are one-unit improvements of the scaled M5 constants at the
-same slopes. No novelty or record-bound claim is made. Both M5 and M4
-benchmarks remain unchanged. The default abstract LP optima are attained
-by integral points; these do not correspond to actual OPNs.
+same slopes. No novelty or record-bound claim is made. Claude's
+referee report identifies a potentially superseding preprint by
+Mark Petrosian (reported DOI 10.5281/zenodo.24730894); its manuscript
+and metadata have not been independently retrieved. See the design
+report for the conditional comparison and the relation to Clayton–Hansen
+Section 6. Both M5 and M4 benchmarks remain unchanged. The default
+abstract LP optima are attained by integral points, not actual OPNs;
+the three typed-only rows do not change these optima.
+
+The [author response](notes/m6-referee-response.md) records the
+minor revisions. The independent suite is
+`tests/test_euler_capacity_referee.py`; it uses exact Fraction
+arithmetic for proof checking and optional SciPy for diagnostics only.
 
 Exact version-1 compact certificates:
 [unconditional](notes/m6-unconditional-certificate.json) and
