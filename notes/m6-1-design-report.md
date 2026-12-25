@@ -4,7 +4,8 @@ Base: merged PR #10, e63dd0d6de60948f86e04702c0c4214630b6a99d.
 [Post-merge CI](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51858254248):
 895 passed, one skipped, zero failures on Python 3.10 and 3.12.
 M6.1 is a reproduction and typed-model comparison, not a new OPN
-bound or the start of M7.
+bound or the start of M7. Revised on 25 December 2026 following Claude's
+independent recommendation of acceptance with minor revisions.
 
 ## 1. Source and provenance
 
@@ -12,9 +13,12 @@ Mark Petrosian, *A capacity refinement of the Clayton and Hansen bounds
 for odd perfect numbers*, preprint dated 2 December 2026, 16 pp.
 The editor supplied the manuscript (Petrosian_capacity.pdf) after
 the M6 review. The title, author, date, theorem and proof are now
-confirmed from that manuscript. The DOI 10.5281/zenodo.24730894 was
-reported by the M6 referee, but the DOI landing page was not
-independently accessible; the citation does not depend on it.
+confirmed from that manuscript. In the M6.1 independent review, Claude
+downloaded the 16-page PDF from the Zenodo record and verified that
+its MD5 matched the record's checksum. The referee thus confirmed
+[DOI 10.5281/zenodo.24730894](https://doi.org/10.5281/zenodo.24730894).
+The author's source was the editor-supplied PDF; the record/checksum
+verification is attributed to the independent referee.
 The companion program opn_capacity_check.py was not supplied.
 Our calculations are reconstructed from the paper, not from that code.
 The manuscript is not redistributed in this repository.
@@ -41,8 +45,9 @@ in our normalization. Petrosian's K+ is exactly
     L18 + L19 - AE - B >= 0.
 
 To reconstruct the proof, first reserve the full exponent capacity
-of the distinct image targets I. The minimum total reservation is
-2 AS+4 AT+AE (the true Euler reservation is e AE). Every reserved
+of the distinct image targets I. In particular, reserve the full
+Euler exponent e if AE=1, and zero if AE=0. The sharp minimum total
+reservation from these exponent data is 2 AS+4 AT+e AE. Every reserved
 target is 1 modulo 3.
 
 For each B source p select the largest factor of F(p)=p^2+p+1.
@@ -71,9 +76,16 @@ units is bounded by the available capacity
 
     2(B1+C1+D1) + g + e.
 
-Subtract the demand to obtain K+. Since all selected and reserved
-targets are 1 modulo 3, replacing g+e by the mass on residue-one
-types in H is also necessary. The typed model adds this stronger
+Subtracting the demand with the full Euler reservation gives the
+sharper (nonlinear in the aggregate coordinates) inequality
+
+    L18 + L19 - B - e AE >= 0.
+
+On AE=1 this is L18+L19 >= B+e; on AE=0 it is L18+L19 >= B.
+Since e>=1 and AE>=0, the linear consequence is precisely K+.
+We do not introduce a product variable or an exponent upper bound.
+Since all selected and reserved targets are 1 modulo 3, replacing
+g+e by the mass on residue-one types in H is also necessary. The typed model adds this stronger
 row without changing columns. It is not a complete incidence
 polytope; neither selected labels nor their distribution is inferred
 from aggregate feasibility.
@@ -121,7 +133,12 @@ the following unnormalized directions give exact recession rays:
 All homogeneous rows including M6 hold. Adding any nonnegative
 multiple of these directions to the base point preserves feasibility
 and the affine objective. This independently proves maximum slope
-and best intercept at that slope in both compact models.
+and best intercept at that slope in both compact models. More strongly,
+the exact minimum of O at each fixed real w is the corresponding
+Petrosian affine bound for every w>=3 (general) or w>=2 (3-free):
+normalize the direction by its w coordinate and take the multiple
+w-w(base point). This is a statement about the compact real LP,
+not about the existence of prime-labeled or integer OPN realizations.
 
 The default typed model also has explicit candidate integral
 families, constructed by multiplying the general direction by
@@ -141,6 +158,32 @@ alternative partitions or real OPNs.
 The general points have (w,O)=(3+56k,3+150k), the 3-free points
 (2+29k,3+78k). Thus retaining the separate M6 rows and restricting
 capacity to residue one does not improve the default benchmark.
+The typed rays establish attainment for every real w>=59 (general)
+or w>=31 (3-free), by interpolation/extrapolation along the ray from
+the k=1 point. This assertion does not claim typed attainment below
+those thresholds.
+
+### 3.1. Redundancy of the M6 aggregate capacity row
+
+In the 3-free compact model, f=0 and (5.14), with nonnegativity,
+force B1=C1=D1=0. The M6 Euler-image capacity row is then an exact
+linear consequence of CH+K+. Explicitly, add K+ once, (5.14) twice,
+(5.21) with coefficient -2, and nonnegativity of B, AS, CSS,
+CSfresh and DSfresh with coefficients 1,2,1,1,1, respectively. The
+result is g+e-4 AT-AE-CHH-CHfresh-DHfresh>=0. This proves redundancy
+of that aggregate row, also in the typed lift, not redundancy of
+every typed M6 row.
+
+In the general compact model this implication fails. An exact
+countermodel, with all unlisted coordinates zero, is
+
+    A=AE=C=C1=CHH=1, S=2, e=1, f=2, O=7, w=4.
+
+It satisfies all CH+K+ rows, with K+ slack 1, while the M6 row
+has slack -1. This is an abstract relaxation point, not a candidate
+OPN. The referee's numerical minimization of the M6 left side also
+found -1. The retained row cuts off such points without changing
+the affine optimum, as the exact extremal families already show.
 
 ## 4. Conditional sensitivity (physical interval)
 
@@ -150,7 +193,16 @@ DSfresh+DHfresh by (1+lambda) C2. This is valid under the unproved
 hypothesis that the total number of C2 valuation occurrences outside
 I is at least (1+lambda) times the number of C2 sources. The
 conditional row has Scope.CONJECTURAL for positive lambda. Ordinary
-verification and the unconditional certificate exporter reject it.
+verification and the unconditional certificate exporter reject a
+certificate with nonzero weight on it. The new
+verify_certificate_record entry point in sigmagraph/certificates.py
+also rejects nonzero conjectural multipliers in version-1 serialized
+records, before checking the exact arithmetic. It permits unused
+conjectural rows, validates their arithmetic, and rejects unknown
+scopes, row IDs and inconsistent dimensions. The lower-level sparse
+verifier remains a metadata-free rational implication checker.
+Neither verifier authenticates provenance or detects deliberately
+false scope labels.
 Lambda=0 returns the unconditional model, since the corresponding
 row follows from K+ and CH (5.12).
 
@@ -217,17 +269,53 @@ membership is not actual membership in an OPN. Five distinct C2
 sources listed by CH share largest prime 16963; the tests verify
 each factorization. The two fourth-power sources 24979 and 44491
 share largest Phi5 factor 363731, ruling out naive largest-target
-injectivity for fourth powers. We verify these explicit examples,
-not the manuscript's full bounded scans, smallest-prime transport
-calculations or all twelve regression formulations.
+injectivity for fourth powers. Claude's supplied independent tests
+also reproduce the manuscript's Table 4 scan for r<=200000: the counts
+of 0,1,2,3 potential image units are 2633,221,4,0. The four two-unit
+sources are 521, 67709, 119747 and 127373. The larger scan, smallest-prime
+transport calculations and all twelve regression formulations remain
+out of scope.
 
-A future arithmetic milestone could constrain joint image use,
-shared targets and the tail class D2, rather than assume a positive
-fresh-average parameter. This is not an M7 implementation.
+### 5.1. Referee's proposed arithmetic directions
+
+The independent referee reported the following numerical sensitivity
+experiments, each with a separate hypothetical strengthening of the
+compact model. These are not proved inequalities or exact certificates
+in the present project.
+
+| hypothetical extra condition | general slope | 3-free slope |
+|---|---:|---:|
+| none (Petrosian) | 75/28 | 78/29 |
+| three fresh units per C2 source (lambda=2) | 43/16 | 30/11 |
+| T image targets have exponent at least 6 | 35/13 | 11/4 |
+| both factors of every B2 source fresh | 75/28 | 27/10 |
+| more fresh units from D2 alone, even with lambda=2 | no further gain | no further gain |
+
+The most promising diagnostic concerns T targets with exponent
+exactly four: the extremal directions use image targets with minimum
+exponent mass. An image target q=F(a) can receive an additional
+Phi3 contribution from a distinct prime r only when r is a or a^2
+modulo q. Indeed a and a^2 are the two roots modulo q, both in
+[1,q-1]; the first is already the source a and the second is
+composite. Thus such a distinct prime r exceeds q. This statement
+concerns exponent-two (Phi3) contributions, not arbitrary higher
+exponent source edges. When q has exponent four, its own local
+output is Phi5(q). A promising next experiment is to track the
+joint use of these exact-four image slots and their Phi5 outputs.
+Do not assume that exponent four is impossible at such targets.
+
+The referee also suggests parametrizing joint C2 image occurrences
+using the Eisenstein-integer argument of M5, and coupling D2
+contributions with the T image capacity rather than treating D2
+alone. Merely refining types (fixed exponent four, level 5,
+modulus 60) left the numerical optima unchanged in the referee's
+diagnostic. New proved arithmetic constraints are needed.
+These suggestions are recorded for future work; none is added to
+the M6.1 model. No M7 implementation.
 
 ## 6. Reproducibility and limitations
 
-    python -m pytest tests/test_petrosian.py -q
+    python -m pytest tests/test_petrosian.py tests/test_petrosian_referee.py tests/test_certificate_records.py -q
     python -m pytest -q
     python -m sigmagraph.petrosian
     python -m sigmagraph.petrosian --three-free --typed
@@ -241,4 +329,8 @@ full-suite execution: [implementation CI](https://github.com/wdjoyner/opn-sigma-
 reports 954 passed, one skipped, zero failures on both Python 3.10
 and 3.12 (59 additional tests). The exact typed point and recession
 checks pass in both modes, with and without retained M6 rows.
-Independent referee review is requested.
+The referee independently verified the seven review points and
+recommended acceptance with minor revisions. The editor-supplied
+85 referee tests are included verbatim. See the
+[author response](m6-1-referee-response.md) for the disposition of
+the revisions, and the CI links there for the revised suite.
