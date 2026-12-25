@@ -135,9 +135,9 @@ For 3-free use q count 19k+1, h count 10k, E count/mass 1,
 q->E=1, q->h=40k, E->q=1, h->q=38k+1. Ordinary edges use level 3,
 nonprimitive at 3; E->q uses level 2; higher and 3 outputs use residual.
 The tests check two successive points, their homogeneous difference,
-phantom diagnostics and the scaled objective. This establishes
-optimality of the default typed relaxation if all these exact checks
-pass, not of arbitrary alternative partitions or real OPNs.
+phantom diagnostics and the scaled objective. These exact checks pass in CI and establish
+optimality of the default typed relaxation, not of arbitrary
+alternative partitions or real OPNs.
 The general points have (w,O)=(3+56k,3+150k), the 3-free points
 (2+29k,3+78k). Thus retaining the separate M6 rows and restricting
 capacity to residue one does not improve the default benchmark.
@@ -237,4 +237,8 @@ Compact certificate records pin 7a108182a291a06d398f9a4cccb5535a55b1092e.
 No numerical optimizer is used for the proofs or ray tests. Floating
 LP exploration helped identify parametric weights and directions;
 the committed checks use exact rationals. GitHub Actions supplies
-full-suite execution. Independent referee review is requested.
+full-suite execution: [implementation CI](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51858958093)
+reports 954 passed, one skipped, zero failures on both Python 3.10
+and 3.12 (59 additional tests). The exact typed point and recession
+checks pass in both modes, with and without retained M6 rows.
+Independent referee review is requested.
