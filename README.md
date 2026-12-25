@@ -333,7 +333,7 @@ premises and exhaustive partition coverage still require review.
 
 See [M3 design and implementation report](notes/m3-design-report.md)
 for the derivations, certificate expansion, limitations, and referee
-checklist. No optimizer is required by M3; M4 is not implemented. SciPy is an
+checklist. No optimizer is required by M3 or M4. SciPy is an
 optional test dependency used only for numerical cross-checks in the
 independent referee suite (skipped when unavailable).
 
@@ -368,3 +368,36 @@ statements are classical, which are new but elementary, and which are open.
 
 Code: MIT (see [`LICENSE`](LICENSE)). The notes in [`notes/`](notes/) are
 © David Joyner.
+
+
+## Ochem--Rao benchmark (M4)
+
+M4 reproduces Theorem 1 of [Ochem--Rao](https://www.lirmm.fr/~ochem/opn/opnf.pdf):
+`7*Omega - 18*omega >= -31` for hypothetical odd perfect numbers.
+The affine model adds exactly one OPN-specific counting row to M3:
+injectivity of normalized Phi_3 values at distinct prime labels limits
+the number of exponent-2 sources that can produce only one non-3 factor.
+No target inequality is a premise; no optimizer or exponent cap is used.
+
+```python
+from sigmagraph.ochem_rao import ochem_rao_problem
+model, objective, bound, weights = ochem_rao_problem()
+assert bound == -31
+assert model.verify(objective, bound, weights)
+```
+
+The [design report](notes/m4-design-report.md) contains the reconstructed
+proof, premise inventory, row provenance, exact multiplier expansion,
+and abstract extremal and phantom-mass analysis. The
+[committed selected-row certificate](notes/ochem-rao-certificate.json)
+uses the version-1 record format with nonzero-weight rows only, and the
+full column order. To regenerate the full model record:
+
+```sh
+python -m sigmagraph.ochem_rao > ochem-rao-full.json
+python -m pytest tests/test_ochem_rao.py
+```
+
+The default relaxation has an abstract feasible point of value -29
+(and the report explains the matching LP lower bound). It is not an
+arithmetically realizable OPN. M4 does not implement M5 or later work.
