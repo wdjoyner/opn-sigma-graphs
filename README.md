@@ -155,6 +155,65 @@ threshold; completeness is relative to that backend, not a primality
 certificate for arbitrary large inputs. No OPN-specific assumptions are
 used, and huge exponents are not a supported computational regime.
 
+## Exact cuts and capacity checks (M2)
+
+For a subset A of the extended prime vertices, let I and O be the
+products of target prime powers on incoming and outgoing crossing edges,
+and let D be the product of r**(incoming_degree(r)-a[r]) for r in A.
+For every integer, h(M) = D * O/I, where M is the product of the input
+prime powers indexed by A. Boundary vertices carry exponent zero.
+This follows by cancelling internal edge products; it does not require
+perfectness.
+
+```python
+from sigmagraph import (CyclotomicBlowup, extended_cut, opn_cut,
+                        valuation_balance, opn_balance, opn_capacity,
+                        opn_layer_capacity, formal_abundancy, DESCARTES_SPOOF)
+
+b = CyclotomicBlowup(45)  # Euler form, but not perfect
+c = extended_cut(b, {3})
+assert c.abundancy == c.recovered_abundancy  # 13/9
+c = opn_cut(b, {3})
+assert c.equality.status == "fail"
+assert c.predicted_abundancy * c.cut.incoming == c.cut.outgoing
+assert all(x.status == "pass" for x in valuation_balance(CyclotomicBlowup(120), 3))
+assert formal_abundancy(DESCARTES_SPOOF) == 2  # NOT genuine abundancy
+```
+
+The OPN predicates accept Euler-form inputs (one odd exponent, with
+the special prime and its exponent 1 mod 4, and all bases odd).
+For a nonempty proper subset of the internal odd support, the
+conditional OPN formula is h(M) = 2**epsilon * O/I, with epsilon=1
+when the Euler prime is inside the subset. Both equality and strict
+bounds 1 < 2**epsilon * O/I < 2 are checked with Fraction arithmetic.
+The extended graph's defect correction is NOT silently assumed zero
+on a general input.
+
+`valuation_balance(b,k)` checks incoming valuations against a+v(k)
+on the union of the extended vertices and prime factors of k.
+`opn_balance` checks Euler form, odd closure and k=2 balance.
+`opn_capacity` checks the companion Draft 2 modulo-3 exceptional
+supply equality, the ordinary 1-mod-3 demand on 3, and (when 3 does not
+divide n) the toy inequality A >= X. `opn_layer_capacity` checks the
+primitive-divisor obligation for each layer, retaining multiplicity in
+the underlying valuation balances. A pass of an individual necessary
+condition does not imply perfectness.
+
+Checks use four statuses: pass, fail, unresolved, not_applicable.
+For an incomplete M1 factorization, crossing products are lower
+bounds individually, NOT bounds on their ratio. No recovered ratio
+is returned. Known excess incoming weight, known odd boundary
+primes, and violations of arithmetic inequalities independent of
+factorization can still fail; otherwise incomplete balances and
+cuts stay unresolved. A known internal primitive target suffices for
+its individual layer obligation. Fixed labels and exponents are
+required; this is not yet a factor-chain search over unknown support.
+Primality limitations are inherited from M1.
+
+The separate formal_abundancy API only multiplies formal local sums;
+a composite base is not a prime-adic vertex. It is a diagnostic, not
+an OPN certificate. No typed LP or solver is implemented in M2.
+
 ## Tests
 
 ```bash
