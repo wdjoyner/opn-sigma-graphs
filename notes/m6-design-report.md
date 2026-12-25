@@ -56,6 +56,17 @@ M6 witnesses and strict inequality for larger omega. M6 is an exact
 benchmark of the refinement workflow, not a claim of a new or record
 bound. No Petrosian premise is used in the model or certificates.
 
+
+**M6.1 addendum.** The editor subsequently supplied the 16-page manuscript,
+Mark Petrosian, *A capacity refinement of the Clayton and Hansen bounds for
+odd perfect numbers*, 2 December 2026. Its main proof and exact duals were
+independently reconstructed in the [M6.1 report](m6-1-design-report.md).
+The prior-work lead is confirmed; Petrosian's K+ reserves the Euler slot
+and additionally counts a fresh contribution from every B source in the
+combined capacity region. It implies both M6 affine bounds on the OPN
+domain. The DOI itself remains unverified. The preceding paragraph
+records the state of knowledge during the original M6 review.
+
 ## 2. Notation and the missing capacity
 
 Use the notation of M5: E is the unique Euler prime, e its exponent,
