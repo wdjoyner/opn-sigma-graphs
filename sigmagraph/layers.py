@@ -42,6 +42,9 @@ class CyclotomicBlowup:
     Source factorization is always unrestricted. Composite residuals are
     recorded as integers, never as prime vertices. Incomplete graphs contain
     only verified prime contributions (conditional on SymPy primality).
+    isprime is deterministic below 2**64 and uses a BPSW probable-prime
+    test above that threshold. Instances represent fixed factorizations;
+    do not mutate their graph data after construction.
     """
 
     def __init__(self, n: int, *, limit: int | None = None):
@@ -50,6 +53,8 @@ class CyclotomicBlowup:
         if limit is not None and (type(limit) is not int or limit < 2):
             raise ValueError("limit must be an integer >= 2")
         self.n = n
+        self.limit = limit
+        self._condensed = {}
         self.a = factor(n)
         if any(not isprime(p) for p in self.a) or prod(
             p**a for p, a in self.a.items()
@@ -110,6 +115,9 @@ class CyclotomicBlowup:
         """
         if not self.complete and not allow_partial:
             raise ValueError("unresolved layer cofactors")
+        key = (extended, odd_only)
+        if key in self._condensed:
+            return dict(self._condensed[key])
         first = {}
         second = []
         for u, v, weight in self.edges(extended=extended, odd_only=odd_only):
@@ -121,4 +129,5 @@ class CyclotomicBlowup:
         for u, r, weight in second:
             s, unit = first[u]
             result[s, r] += unit * weight
+        self._condensed[key] = dict(result)
         return dict(result)
