@@ -6,7 +6,7 @@ checked by the existing independent dense rational verifier.
 """
 from collections import Counter
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from enum import Enum
 from fractions import Fraction
 
@@ -204,7 +204,9 @@ class LPModel:
             raise ValueError("invalid certificate")
         return dict(schema_version=1, assumptions=list(self.assumptions),
                     normalization=self.normalization, commit_sha=commit_sha,
-                    solver=solver, variables=list(self.variables),
+                    solver=solver, levels=list(self.levels),
+                    types=[asdict(t) for t in self.types],
+                    variables=list(self.variables),
                     rows=[dict(identifier=r.identifier, lemma=r.lemma,
                                scope=r.scope.value, hypotheses=list(r.hypotheses),
                                justification=r.justification, dimension=r.dimension,
