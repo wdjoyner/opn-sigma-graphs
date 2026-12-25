@@ -2,7 +2,7 @@
 
 No solver is required.  The model contains necessary conditions, not an
 arithmetic realization theorem.  Rows are sparse and certificates are
-checked by the existing independent dense rational verifier.
+checked by the independent rational verifier using sparse rows.
 """
 from collections import Counter
 from collections.abc import Mapping
@@ -10,8 +10,8 @@ from dataclasses import asdict, dataclass
 from enum import Enum
 from fractions import Fraction
 
-from .certificates import _rational, verify_certificate
-from .types import (partition, classify, edge_exclusion_reason,
+from .certificates import _rational, verify_sparse_certificate
+from .vertex_types import (partition, classify, edge_exclusion_reason,
                     primitive_exclusion, nonprimitive_exclusion)
 
 
@@ -96,12 +96,14 @@ class LPModel:
     normalization: str
     variables: tuple[str, ...]
     rows: tuple[ConstraintRow, ...]
+    min_omega: int | None = None
 
     def __post_init__(self):
         for name in ("types", "levels", "variables", "rows"):
             object.__setattr__(self, name, tuple(getattr(self, name)))
         if self.normalization not in ("affine", "ratio"):
             raise ValueError("unknown normalization")
+        _validate_min_omega(self.normalization, self.min_omega)
         if not self.variables or len(set(self.variables)) != len(self.variables):
             raise ValueError("unique variable identifiers required")
         if len({r.identifier for r in self.rows}) != len(self.rows):
@@ -120,7 +122,8 @@ class LPModel:
     @property
     def assumptions(self):
         return ("N is an odd perfect number",) + (
-            ("3 does not divide N",) if self.three_free else ())
+            ("3 does not divide N",) if self.three_free else ()) + (
+            (f"omega(N) >= {self.min_omega}",) if self.min_omega is not None else ())
 
     def vector(self, values):
         """Exact sparse named or dense point/objective; unknown names rejected."""
@@ -179,7 +182,7 @@ class LPModel:
         """
         c = self.vector(objective)
         lookup = self.row_index
-        ge, eq, u, v = [], [], [], []
+        rows, multipliers = [], []
         for identifier, value in weights.items():
             if identifier not in lookup:
                 raise ValueError(f"unknown row: {identifier}")
@@ -189,13 +192,9 @@ class LPModel:
                 continue
             if row.scope == Scope.CONJECTURAL and not allow_conjectural:
                 raise ValueError("conjectural premise in certificate")
-            if row.relation == ">=":
-                ge.append((row.dense(), row.rhs))
-                u.append(w)
-            else:
-                eq.append((row.dense(), row.rhs))
-                v.append(w)
-        return verify_certificate(ge, eq, c, bound, u, v)
+            rows.append((row.relation, row.coefficients, row.rhs))
+            multipliers.append(w)
+        return verify_sparse_certificate(rows, c, bound, multipliers)
 
     def certificate_record(self, objective, bound, weights, *, commit_sha=None,
                            solver=None):
@@ -203,7 +202,8 @@ class LPModel:
         if not self.verify(objective, bound, weights):
             raise ValueError("invalid certificate")
         return dict(schema_version=1, assumptions=list(self.assumptions),
-                    normalization=self.normalization, commit_sha=commit_sha,
+                    normalization=self.normalization, min_omega=self.min_omega,
+                    commit_sha=commit_sha,
                     solver=solver, levels=list(self.levels),
                     types=[asdict(t) for t in self.types],
                     variables=list(self.variables),
@@ -251,11 +251,24 @@ class LPModel:
         return self.vector({k: Fraction(v, scale) for k, v in point.items()})
 
 
+def _validate_min_omega(normalization, min_omega):
+    if min_omega is not None and (
+            normalization != "ratio" or type(min_omega) is not int or min_omega < 1):
+        raise ValueError("min_omega must be a positive integer and is ratio-only")
+
+
 def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
-                modulus=12, nonspecial_fixed=2, special_fixed=0, prime_cuts=()):
-    """Build a covering relaxation; no arbitrary user-supplied zero edges."""
+                modulus=12, nonspecial_fixed=2, special_fixed=0, prime_cuts=(),
+                min_omega=None):
+    """Build a covering relaxation; no arbitrary user-supplied zero edges.
+
+    In ratio mode min_omega=W is an explicit additional hypothesis
+    omega(N)>=W, yielding a cap of 1/W on scaled Euler count.
+    None preserves the weaker uncapped ratio model.
+    """
     if normalization not in ("affine", "ratio"):
         raise ValueError("normalization must be affine or ratio")
+    _validate_min_omega(normalization, min_omega)
     levels = tuple(levels)
     if any(type(d) is not int or d < 2 for d in levels) or len(set(levels)) != len(levels):
         raise ValueError("tracked levels must be distinct integers >= 2")
@@ -282,31 +295,37 @@ def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
                                   len(variables), tuple(c.items()), relation, rhs))
 
     for k in variables:
-        add("nn:"+k, "companion D2 sec. 4: nonnegative domain", identity, general,
+        add("nn:"+k, "D19:sec:lp", identity, general,
             "counts, exponent sums and valuation sums are nonnegative", [(k, 1)])
     E = [t for t in T if t.special]
     special_count = [(x(t), 1) for t in E]
     if normalization == "affine":
-        add("euler_count", "Euler form; companion D2 sec. 1", opn, perfect,
+        add("euler_count", "D19:sec:notation", opn, perfect,
             "exactly one Euler prime", special_count, "=", 1)
     else:
-        add("normalize", "companion D2 sec. 4: ratio", norm,
+        add("normalize", "D19:sec:lp", norm,
             ("divide all counts and masses by positive omega",),
             "sum of scaled vertex counts equals one", [(x(t), 1) for t in T], "=", 1)
+        if min_omega is not None:
+            add("euler_cap", "D19:sec:notation; D19:sec:lp", norm,
+                ("N is an odd perfect number", f"omega(N) >= {min_omega}",
+                 "divide all counts and masses by positive omega"),
+                "unique Euler count becomes 1/omega, at most 1/min_omega",
+                [(k, -1) for k, _ in special_count], rhs=Fraction(-1, min_omega))
 
     for t in T:
         fixed = t.exponent_max is not None
-        add("mass:"+t.key, "companion D2 sec. 4: exponent classes", identity, euler,
+        add("mass:"+t.key, "D19:sec:lp", identity, euler,
             "sum of exponents in the declared class; no upper bound on a tail",
             [(mass(t), 1), (x(t), -t.exponent_min)], "=" if fixed else ">=")
-        add("in:"+t.key, "companion D2 sec. 1: valuation balance", opn, assumptions,
+        add("in:"+t.key, "D19:cor:defect; D19:sec:lp", opn, assumptions,
             "incoming odd valuations sum to the exponent mass",
             [(mass(t), 1)] + [(edge(s, t), -1) for s in T], "=")
 
     for p in sorted({t.singleton for t in T if t.singleton is not None}):
         # In normalized coordinates the unique-prime cap is scaled by
         # the same factor as the unique Euler count.
-        add(f"singleton:{p}", "distinct primes; Euler form", opn, perfect,
+        add(f"singleton:{p}", "D19:sec:notation; D19:sec:lp", opn, perfect,
             "at most one vertex of a given prime across all exponent/status classes",
             special_count + [(x(t), -1) for t in T if t.singleton == p])
 
@@ -315,12 +334,12 @@ def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
         omitted = None if fixed_levels is None else fixed_levels.difference(levels)
         for t in T:
             y = edge(s, t)
-            add("agg:"+y, "companion D2 sec. 2 and 4: cyclotomic factorization",
+            add("agg:"+y, "D19:prop:layers; D19:sec:lp",
                 identity, general, "sum of tracked and residual layer valuations",
                 [(y, 1)] + [(k, -1) for k in _parts(s, t, levels)], "=")
             reason = edge_exclusion_reason(s, t)
             if reason:
-                add("zero:"+y, "companion D2 sec. 2 and 4: universal edge exclusion",
+                add("zero:"+y, "D19:sec:lp; D19:sec:exceptional",
                     opn if s.special and t.special else identity,
                     euler if s.special and t.special else general,
                     reason, [(y, 1)], "=")
@@ -329,16 +348,18 @@ def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
                     reason = test(s, d, t)
                     if reason:
                         k = layer(s, d, t, p)
-                        add("zero:"+k, "cyclotomic prime divisor criterion; Draft 19 order/LTE",
-                            identity, general, reason, [(k, 1)], "=")
+                        lemma = ("D19:prop:layers" if not s.level_possible(d)
+                                 else "D19:lem:order" if p
+                                 else "D19:rem:sylvester; M3:nonprimitive-divides-level")
+                        add("zero:"+k, lemma, identity, general, reason, [(k, 1)], "=")
             if omitted == set():
                 k = residual(s, t)
-                add("zero:"+k, "cyclotomic factorization; fixed exponent", identity,
+                add("zero:"+k, "D19:prop:layers", identity,
                     general, "all divisors greater than one of a+1 are tracked", [(k, 1)], "=")
 
         for d in levels:
             if s.level_required(d):
-                add(f"primitive:{s.key}:{d}", "companion D2 sec. 2: Zsigmondy",
+                add(f"primitive:{s.key}:{d}", "D19:thm:zsigmondy; D19:sec:blowup",
                     opn, assumptions, "one odd primitive divisor per admitted layer; "
                     "Euler form removes both Zsigmondy exceptions",
                     [(layer(s, d, t, True), 1) for t in T] + [(x(s), -1)])
@@ -348,10 +369,10 @@ def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
         required_residual = (len(omitted) if omitted is not None else
                              int(s.special and 2 not in levels))
         if required_residual:
-            add("res_obligation:"+s.key, "companion D2 sec. 2: Zsigmondy",
+            add("res_obligation:"+s.key, "D19:thm:zsigmondy; D19:sec:blowup",
                 opn, assumptions, "each guaranteed untracked layer contributes at least one unit",
                 [(residual(s, t), 1) for t in T] + [(x(s), -required_residual)])
-        add("out:"+s.key, "companion D2 sec. 2: Zsigmondy", opn, assumptions,
+        add("out:"+s.key, "D19:thm:zsigmondy; D19:sec:blowup", opn, assumptions,
             "a positive exponent has at least one layer and an odd primitive divisor",
             [(edge(s, t), 1) for t in T] + [(x(s), -1)])
 
@@ -361,21 +382,17 @@ def build_model(*, three_free=False, normalization="affine", levels=(2, 3),
             terms = [(x(s), 1)] if s.residue % 3 == 1 else []
             terms += [(edge(s, t), -1) for t in T if t.singleton == 3]
             if terms:
-                add("ordinary3:"+s.key, "companion D2 sec. 2: modulo-3 capacity",
+                add("ordinary3:"+s.key, "D19:sec:exceptional; D2:sec2:mod3-capacity",
                     opn, assumptions, "v_3(Phi_3(q)) is one iff q=1 mod 3; odd closure",
                     terms, "=")
 
-    return LPModel(T, levels, three_free, normalization, variables, tuple(rows))
+    return LPModel(T, levels, three_free, normalization, variables, tuple(rows), min_omega)
 
 
-def toy_multipliers(model):
-    """Derive 5*Omega - 12*omega >= -9 from individual typed rows.
-
-    No aggregate A-X premise or desired inequality is inserted in the model.
-    Requires affine, 3-free scope and tracked level 3.
-    """
-    if not model.three_free or model.normalization != "affine" or 3 not in model.levels:
-        raise ValueError("toy certificate needs affine 3-free model with level 3")
+def _toy_core_multipliers(model):
+    """Common homogeneous part: 5*A_total - 12*x_total + 9*x_E >= 0."""
+    if not model.three_free or 3 not in model.levels:
+        raise ValueError("toy certificate needs 3-free model with level 3")
     O = [t for t in model.types if t.ordinary]
     E = [t for t in model.types if not t.ordinary]
     w = Counter()
@@ -419,8 +436,36 @@ def toy_multipliers(model):
             w["nn:"+x(t)] += 3*(t.exponent_min-base)
     for t in O:
         w["mass:"+t.key] += 5
+    return w
+
+
+def toy_multipliers(model):
+    """Derive 5*Omega - 12*omega >= -9 from individual affine typed rows."""
+    if model.normalization != "affine":
+        raise ValueError("toy affine certificate needs affine normalization")
+    w = _toy_core_multipliers(model)
     w["euler_count"] -= 9
     return {k: v for k, v in w.items() if v}
+
+
+def toy_ratio_problem(min_omega, **kwargs):
+    """Exact conditional ratio certificate for the 3-free toy model.
+
+    The homogeneous core proves
+    5*scaled_Omega - 12*scaled_omega + 9*scaled_Euler >= 0.
+    Add nine times the Euler cap and twelve times the normalization,
+    then divide by five. No optimizer or target premise is used.
+    """
+    if min_omega is None:
+        raise ValueError("toy ratio certificate needs a positive min_omega")
+    model = build_model(three_free=True, normalization="ratio",
+                        min_omega=min_omega, **kwargs)
+    w = _toy_core_multipliers(model)
+    w["euler_cap"] += 9
+    w["normalize"] += 12
+    bound = Fraction(12, 5) - Fraction(9, 5*min_omega)
+    return (model, model.ratio_objective(), bound,
+            {k: Fraction(v, 5) for k, v in w.items() if v})
 
 
 def toy_problem(**kwargs):
