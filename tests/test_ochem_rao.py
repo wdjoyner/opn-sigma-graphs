@@ -115,3 +115,18 @@ def test_serialized_certificate():
 def test_affine_only():
     with pytest.raises(ValueError):
         build_ochem_rao_model(normalization="ratio")
+
+
+def test_committed_selected_row_record():
+    m,c,b,w = ochem_rao_problem()
+    expected = m.certificate_record(c,b,w,solver="none")
+    expected["rows"] = [r for r in expected["rows"]
+                        if Fraction(expected["multipliers"].get(r["identifier"],"0"))]
+    expected["row_subset"] = "nonzero multipliers only"
+    path = Path(__file__).resolve().parents[1] / "notes" / "ochem-rao-certificate.json"
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    assert stored == expected
+    assert verify_sparse_certificate(
+        [(r["relation"],r["coefficients"],r["rhs"]) for r in stored["rows"]],
+        stored["objective"],stored["bound"],
+        [stored["multipliers"][r["identifier"]] for r in stored["rows"]])
