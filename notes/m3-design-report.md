@@ -177,7 +177,8 @@ The toy_multipliers function constructs this expansion directly using
 row IDs, including signed equality multipliers. The existing M0
 verify_certificate function checks the resulting exact combination,
 without a solver or numerical tolerances. The versioned JSON record
-includes all rows, ordered variable names, assumptions, normalization,
+includes all rows, complete type metadata, tracked levels, ordered
+variable names, assumptions, normalization,
 objective, bound, row multipliers and optional caller-supplied commit
 and solver metadata. Missing commit/solver fields are null rather than
 invented. A certificate proves only the implication of the encoded
@@ -229,8 +230,14 @@ on Python 3.10 and 3.12). New tests cover exact scalar rejection,
 dimensions, provenance, covering partition samples, invalid zero edges,
 primitive and residual mass, Euler uniqueness, normalization, phantom
 mass, diagnostic aggregation, the complete typed toy certificate,
-corruption and conjectural scope, and nonrealizable feasible points.
+corruption and conjectural scope, and nonrealizable feasible points. The saved JSON record is reconstructed
+into dense rows and independently checked using M0 directly; general
+arithmetic rows are also exercised on complete labeled projections.
 Existing independent M2 referee tests remain in the test suite.
+The first full M3 code/test commit (60d524e0f6dd9e1826d2c8f774164738a3867c68)
+passed on Python 3.12 and 3.10: 736 passed, 1 skipped on each (run
+51813404987). The final review commit includes additional record and
+arithmetic tests; see its CI status for the final result.
 
 No solver integration or optimization is needed for this milestone.
 No M4 premises, factor-chain search, H=1 theorem, Eisenstein norm
