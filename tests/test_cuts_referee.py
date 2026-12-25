@@ -91,6 +91,8 @@ def _snapshot(b):
                 r = opn_cut(b, set(A))
                 out[f"cut{A}_eq"] = r.equality.status
                 out[f"cut{A}_bd"] = r.inequalities.status
+                out[f"cut{A}_direct"] = r.abundancy_bounds.status
+                out[f"cut{A}_ratio"] = r.ratio_bounds.status
     return out
 
 
@@ -155,7 +157,7 @@ def test_epsilon_one_local_pass_is_not_perfectness():
     b = CyclotomicBlowup(5733)
     r = opn_cut(b, {13})
     assert r.epsilon == 1 and r.predicted_abundancy == r.cut.abundancy == Fraction(14, 13)
-    assert r.equality.status == r.inequalities.status == "pass"
+    assert r.equality.status == r.abundancy_bounds.status == r.ratio_bounds.status == "pass"
     assert abundancy(5733) != 2
     assert any(c.status == "fail" for c in opn_balance(b))
 
