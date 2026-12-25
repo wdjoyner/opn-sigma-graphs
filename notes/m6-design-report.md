@@ -1,6 +1,7 @@
 # M6 design report: Euler-image capacity
 
-Status: submitted for independent review. No M7 work. Base: merged PR #9,
+Status: revised following Claude's independent referee recommendation of
+minor revisions (25 December 2026). No M7 work. Base: merged PR #9,
 5f0b91dceb3b577c993071500faf4b7e2430cb96. [Post-merge CI](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51837791850)
 reports 838 passed, one skipped, zero failures on both Python 3.10 and 3.12.
 The local git remote was not reachable (DNS resolution); GitHub connector
@@ -20,11 +21,40 @@ the prime factors of an odd perfect number*, Integers 23 (2023), A79,
 [original paper](https://math.colgate.edu/~integers/x79/x79.pdf),
 especially (5.13), (5.18), (5.19), Tables 2–3, and Section 6.
 See the independent reconstruction and exact certificates in the M5
-design report. CH Section 6 also records stronger constants suggested by
-Ochem and Rao in certain Euler-prime cases; those conditional improvements
-are not being reimplemented here. A limited literature search did not
-establish priority for the precise constants below. We make no novelty
-or record-bound claim.
+design report. CH Section 6, p. 19, credits Ochem and Rao with the
+unconditional-slope constant -75/37 when e >= 5 and -124/37 when e = 1
+and E is 2 modulo 3. The remaining case in their discussion is e = 1
+and E is 1 modulo 3. Since A_E = 1 forces E = 1 modulo 3, the M6
+capacity refinement addresses the extremal slice relevant to that case;
+it does not resolve all arithmetic in the case. The M5 compact model
+also reproduces the first of the cited constants (see Section 5).
+
+**Prior-work alert (referee, 25 December 2026).** Claude identified a
+reported preprint by Mark Petrosian, dated 2 December 2026,
+[Zenodo DOI 10.5281/zenodo.24730894](https://doi.org/10.5281/zenodo.24730894).
+According to the referee's account of the record page, it reserves
+capacity at the special prime in the CH counting system and claims
+
+    28 Omega >= 75 omega - 141,
+    29 Omega >= 78 omega - 69  (3 does not divide N).
+
+The referee could not obtain the PDF. The author also could not retrieve
+the record, DOI landing page, or PDF and could not independently confirm
+the bibliographic metadata or proof. This is a provisional citation to
+a lead supplied by the referee, not a verified reference. Do not cite
+the claimed result as an established theorem or claim equivalence of
+its capacity inequality with the M6 row until the manuscript is read.
+If valid, the reported bounds imply both M6 bounds: the differences
+between the reported and M6 lower bounds on Omega are, respectively,
+
+    3(omega - 3)/1036,
+    3(omega - 2)/551.
+
+Thus the reported bounds dominate on the OPN domain (indeed for
+omega >= 3 and omega >= 2, respectively), with equality at the compact
+M6 witnesses and strict inequality for larger omega. M6 is an exact
+benchmark of the refinement workflow, not a claim of a new or record
+bound. No Petrosian premise is used in the model or certificates.
 
 ## 2. Notation and the missing capacity
 
@@ -41,14 +71,24 @@ The existing CH (5.19) row is g+e >= 4 A_T+J. It reserves at least four
 units of capacity for each image label in T, but reserves no capacity
 for E even when E is an image label.
 
-**Lemma (Euler-image capacity).** For an OPN,
+**Lemma (Euler-image capacity).** For an OPN the sharper form is
+
+    g+e >= 4 A_T + e A_E + J.
+
+Since e >= 1 and A_E >= 0, this implies the committed linear row
 
     g+e >= 4 A_T + A_E + J.
 
+In particular, on the slice A_E = 1 the sharper form reads
+g >= 4 A_T + J; on A_E = 0 it is the original CH (5.19) inequality.
+The product e A_E is not a linear variable in the current model,
+and we impose no upper bound on e. The code retains only the stated
+linear consequence.
+
 **Proof.** Each target in I intersect T has exponent at least four,
 and there are exactly A_T such distinct labels. If E belongs to I,
-its exponent is at least one, and exactly one A source maps to it.
-Reserve the full exponent mass at those labels (at least 4 A_T+A_E).
+its exponent is e, and exactly one A source maps to it.
+Reserve the full exponent mass at those labels (at least 4 A_T+e A_E).
 The sources counted by CHH, CHfresh, and DHfresh supply at least J
 incoming valuation units to labels in H outside I, by the CH linking
 and fresh-factor lemmas reconstructed in M5. The three source classes
@@ -108,9 +148,13 @@ are unchanged. Thus the exact consequences are
 
 The slopes are unchanged. The normalized constant improvements are
 1/37 and 1/19, respectively. No integer rounding is required, and no
-target row is inserted. The extra typed rows have zero multipliers in
-this particular dual; they are useful for excluding unrealistic
-configurations. The M4 and M5 certificates remain available unchanged.
+target row is inserted. The three extra typed rows have zero multipliers in
+this dual. Removing them leaves both default optima unchanged: the
+capacity-only certificate supplies the same lower bound, and the
+matching witnesses in Section 5 remain feasible after row deletion.
+Their role is to exclude unrealistic configurations, not to improve
+these objective values. The M4 and M5 certificates remain available
+unchanged.
 
 ## 5. Exact extremal comparison
 
@@ -171,6 +215,45 @@ does not repair the residue-one deficit. Phantom mass itself is not
 globally removed by M6. It remains a relaxation artifact, reported
 by the existing diagnostic.
 
+### 5.1. Referee case-split diagnostics
+
+Claude independently checked all four extremals and their exact
+slacks. The full one-unit improvement in the minimum is on the
+A_E = 1 slice: the M5 compact optimum on A_E = 0 is already four
+units above its original constant (-183 and -42, respectively).
+The new global optimum is attained at A_E = 1, e = 1, where the
+sharper capacity inequality coincides with the committed one.
+The numerical checks using the sharper inequality on that slice
+and the additional condition omega >= 10 show no further improvement
+in the compact model. These are solver diagnostics, not premises.
+For the e >= 5 slice of the unconditional compact model the referee
+also obtains -75 (M5, matching the case reported in CH Section 6)
+and -74 (M6). The lower bounds follow exactly by adding 4 times
+the e-row multiplier (28) to the original respective constants;
+numerical solves check attainability. The e = 1, E = 1 modulo 3
+case remains the motivating arithmetic case, rather than a solved
+classification.
+
+### 5.2. Integer content of the refinement
+
+Euler form implies Omega is odd. Because the scaled objectives are
+integers, increasing the RHS by one removes precisely the odd-Omega
+lattice points on the old CH lines. The equations give
+
+    unconditional: (omega, Omega) = (6+74k, 11+198k),
+    3-free:        (omega, Omega) = (5+38k, 11+102k),
+
+for integers k >= 0 and positive omega. Indeed, divisibility by 37
+or 19 fixes omega modulo that denominator, and oddness selects the
+indicated class modulo twice the denominator. Ochem and Rao's
+independent bound Omega >= 2 omega + 51, as listed on
+[Ochem's project page](https://www.lirmm.fr/~ochem/opn/), rules out
+the first two points of each progression. The first additional pairs
+excluded by M6 **relative to CH and that Ochem--Rao bound** are therefore
+(154, 407) and (81, 215), respectively. They are not assertions of
+arithmetic realizability or of new exclusions relative to every other
+known condition, including the reported Petrosian bounds.
+
 ## 6. Implementation, reproducibility and review
 
 sigmagraph/euler_capacity.py appends one row to the compact model and
@@ -183,7 +266,7 @@ JSON records use the existing version-1 schema and pin source revision
 without a solver; pass --typed to export full typed certificates.
 
     python -m pytest -q
-    python -m pytest tests/test_euler_capacity.py -q
+    python -m pytest tests/test_euler_capacity.py tests/test_euler_capacity_referee.py -q
     python -m sigmagraph.euler_capacity
     python -m sigmagraph.euler_capacity --three-free
     python -m sigmagraph.euler_capacity --typed
@@ -194,6 +277,13 @@ proofs, reject stronger unsupported targets and invalid weights, check
 the old/new extremals, verify the residue lemma on actual prime pairs
 and a nonperfect closed-S diagnostic, and isolate the residue capacity
 from off-residue phantom mass. Finite prime sampling is not proof.
-Referee review should independently confirm the disjoint-label
-reservation, source multiplicity, congruence proof, exact multiplier
-change, default witness feasibility, and tests. No M7 implementation.
+Claude's independent referee review confirmed the arithmetic,
+certificate expansion, all four witnesses and phantom analysis and
+recommended minor documentation revisions. The supplied 40-test
+referee suite is incorporated verbatim as
+tests/test_euler_capacity_referee.py. It checks dual sums and witnesses
+with independent Fraction arithmetic, verifies the JSON records,
+and uses optional SciPy solves only as diagnostics. Claude reported
+895 passed, one skipped locally on Python 3.13 with the additional
+tests. See [author response](m6-referee-response.md) for the disposition
+of the referee requests. No M7 implementation.
