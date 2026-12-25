@@ -253,7 +253,7 @@ def opn_layer_capacity(b: CyclotomicBlowup) -> tuple[Check, ...]:
     obligations individually for later typed/Hall bookkeeping.
     """
     if _euler_prime(b) is None:
-        return (Check("euler_form", "not_applicable", "not Euler form"),)
+        return (Check("euler_form", "fail", "not Euler form"),)
     S = _support(b)
     checks = []
     for layer in b.layers:
