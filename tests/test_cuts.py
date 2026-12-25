@@ -93,7 +93,8 @@ def test_scope():
     with pytest.raises(ValueError):
         opn_cut(b, {2})
     assert opn_balance(b)[0].status == "fail"
-    assert opn_capacity(b)[0].status == "not_applicable"
+    assert opn_capacity(b)[0].status == "fail"
+    assert opn_layer_capacity(b)[0].status == "fail"
     b = CyclotomicBlowup(45)
     for A in [set(), {3,5}, {13}]:
         with pytest.raises(ValueError):
@@ -144,3 +145,25 @@ def test_primitive_capacity(monkeypatch):
     b = CyclotomicBlowup(5 * 3**2 * 13**2)
     checks = {x.name: x.status for x in opn_layer_capacity(b)}
     assert checks["primitive_13_3"] == "unresolved"
+
+
+def test_cut_metadata_and_independent_bounds():
+    from sigmagraph import Status, any_fail
+    b = CyclotomicBlowup(45)
+    c = extended_cut(b, {3})
+    assert c.scope == "extended" and c.exact
+    assert c.incoming_factors == ((3, 1),)
+    assert c.outgoing_factors == ((13, 1),)
+    r = opn_cut(b, {3})
+    assert r.cut.scope == "internal_odd"
+    assert r.abundancy_bounds.status is Status.PASS
+    assert r.ratio_bounds.status is Status.FAIL
+    assert any_fail((r.equality, r.abundancy_bounds, r.ratio_bounds))
+
+
+def test_condensation_cache_defensive_copy():
+    b = CyclotomicBlowup(45)
+    w = b.condense()
+    w.clear()
+    assert b.condense() == SigmaGraph(45).W
+    assert b.condense(extended=False, odd_only=True) == {(5, 3): 1}
