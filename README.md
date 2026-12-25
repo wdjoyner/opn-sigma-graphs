@@ -513,8 +513,9 @@ M6 does not implement M7.
 
 The M6 referee's prior-work lead is confirmed by the supplied
 manuscript: Mark Petrosian, *A capacity refinement of the Clayton
-and Hansen bounds for odd perfect numbers*, 2 December 2026, 16 pp.
-His combined row K+ improves both slopes. We reproduce it and its
+and Hansen bounds for odd perfect numbers*, 2 December 2026, 16 pp.,
+[DOI 10.5281/zenodo.24730894](https://doi.org/10.5281/zenodo.24730894)
+(confirmed by the independent referee). His combined row K+ improves both slopes. We reproduce it and its
 exact duals in our compact and typed models, preserving M0–M6.
 
 ```python
@@ -542,3 +543,22 @@ The normal verifier rejects its certificate unless explicitly
 called with `allow_conjectural=True`; the standard JSON exporter
 rejects it. No positive parameter is used in the main model.
 No novelty claim or M7 implementation.
+
+For serialized version-1 certificates, use the scope-aware verifier:
+
+```python
+import json
+from pathlib import Path
+from sigmagraph.certificates import verify_certificate_record
+
+record = json.loads(Path("notes/petrosian-unconditional-certificate.json").read_text())
+assert verify_certificate_record(record)
+```
+
+It rejects nonzero multipliers on declared conjectural rows and validates
+record dimensions and identifiers. It is not a provenance/authenticity
+checker; verify the mathematical premises independently. The lower-level
+`verify_sparse_certificate` checks only linear arithmetic.
+
+See the [M6.1 author response](notes/m6-1-referee-response.md) for
+independent review, the 85 referee tests, and future research directions.
