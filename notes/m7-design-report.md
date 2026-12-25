@@ -31,8 +31,8 @@ and does not implement M7b, M7c, or M8.
 
 Use companion-paper notation: p is the Euler prime, exponent e=1 mod 4;
 X counts nonspecial primes of exact exponent 2; H counts nonspecial
-primes of exponent >=4; A is the sum of exceptional nonspecial exponents.
-Thus omega = X+H+1 and Omega = 2X+A+e. In the H=1 slice let n be the
+primes of exponent >=4; A is the sum of all exceptional exponents, including the Euler exponent.
+Thus omega = X+H+1 and Omega = 2X+A; in the H=1 slice A=q+e. In the H=1 slice let n be the
 exceptional prime and q its even exponent. In the CH/Petrosian
 implementation, ch:A is a different statistic, ch:S excludes 3, and
 ch:T counts nonspecial high-exponent primes other than 3. In particular,
@@ -202,7 +202,7 @@ Phi3/Phi5 interactions, joint use of single-factor targets and
 higher-multiplicity source classes, with the explicit unbounded
 direction as a regression challenge. No assertion that exponent
 four is impossible is made. No unproved premise is installed.
-A uniform inequality remains open in this project.
+A uniform inequality remains open in this project. The companion toy LP already has the direction delta X=delta A=1, delta H=0; the four-type construction above exhibits a corresponding obstruction after the M6.1 refinements.
 
 ## 6. Reproduction and review
 
