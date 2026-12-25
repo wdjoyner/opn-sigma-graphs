@@ -400,7 +400,7 @@ python -m pytest tests/test_ochem_rao.py
 
 The default relaxation has an abstract feasible point of value -29
 (and the report explains the matching LP lower bound). It is not an
-arithmetically realizable OPN. M4 does not implement M5 or later work.
+arithmetically realizable OPN. The M4 benchmark itself remains unchanged.
 
 
 After Claude's independent review, the matching lower bounds can also
@@ -420,3 +420,50 @@ The original -31 certificate and interface remain unchanged.
 The independent referee suite tests the arithmetic, exact certificates
 and row mutations, using SciPy only for exploratory LP solves followed
 by exact dual checks.
+
+
+## Clayton–Hansen benchmarks (M5)
+
+M5 reconstructs the two inequalities of [Clayton and Hansen,
+Integers 23 (2023), A79](https://math.colgate.edu/~integers/x79/x79.pdf):
+
+- 37*Omega - 99*omega >= -187 for every hypothetical OPN;
+- 19*Omega - 51*omega >= -46 under the additional hypothesis that 3 does not divide N.
+
+The new module extends M4 by auxiliary source-pattern and target-incidence
+counts and their justified inequalities. It leaves the typed partition,
+unbounded residual classes and all M4 constraints unchanged (apart from
+extending their column dimension). No target inequality is a premise,
+and no LP solver or integer rounding is needed.
+
+```python
+from sigmagraph.clayton_hansen import clayton_hansen_problem
+
+for free, expected in [(False, -187), (True, -46)]:
+    model, objective, bound, weights = clayton_hansen_problem(three_free=free)
+    assert bound == expected
+    assert model.verify(objective, bound, weights)
+```
+
+Pass `typed=False` for the small published counting relaxation. The
+[design report](notes/m5-design-report.md) gives the arithmetic
+reconstruction, premise inventory, exact multipliers, and limitations
+of the abstract extremal witnesses. The independent
+[referee packet](notes/m5-referee-packet.md) describes the review scope.
+
+Version-1 compact certificates:
+[unconditional](notes/clayton-hansen-unconditional-certificate.json) and
+[3-free](notes/clayton-hansen-three-free-certificate.json).
+Generate full records (add `--typed` for the typed lift):
+
+```sh
+python -m sigmagraph.clayton_hansen
+python -m sigmagraph.clayton_hansen --three-free
+python -m pytest tests/test_clayton_hansen.py -q
+```
+
+The aggregate statistics admit abstract points that need not correspond
+to actual distinct prime labels. The diagnostic projection requires
+complete factorization and closure of exponent-two non-3 sources;
+it does not establish perfectness. This milestone reproduces existing
+literature bounds; it makes no novelty claim and does not begin M6.
