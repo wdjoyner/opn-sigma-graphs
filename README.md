@@ -401,3 +401,22 @@ python -m pytest tests/test_ochem_rao.py
 The default relaxation has an abstract feasible point of value -29
 (and the report explains the matching LP lower bound). It is not an
 arithmetically realizable OPN. M4 does not implement M5 or later work.
+
+
+After Claude's independent review, the matching lower bounds can also
+be checked without a solver:
+
+```python
+from sigmagraph.ochem_rao import sharpened_ochem_rao_problem
+for options, expected in [({}, -29), ({"three_free": True}, -15)]:
+    model, objective, bound, weights = sharpened_ochem_rao_problem(**options)
+    assert bound == expected and model.verify(objective, bound, weights)
+```
+
+Both constants are exact optima of their default abstract LPs. The
+unconditional -29 and conditional -15 inequalities follow from the
+combined M3/M4 premises, but are not claimed as new literature bounds.
+The original -31 certificate and interface remain unchanged.
+The independent referee suite tests the arithmetic, exact certificates
+and row mutations, using SciPy only for exploratory LP solves followed
+by exact dual checks.
