@@ -50,6 +50,41 @@ def verify_certificate(
     return tuple(lhs) == c and rhs >= d
 
 
+def verify_sparse_certificate(rows, objective, bound, weights):
+    """Check exact sparse rows independently of LP models and optimizers.
+
+    A row is (relation, indexed_coefficients, rhs), with relation ">="
+    or "=" and distinct (zero-based column index, exact scalar) pairs.
+    The objective fixes the dimension. One exact weight per row is
+    required. Even zero-weight rows are validated. No dense matrix is
+    constructed; time is linear in columns and supplied entries.
+    """
+    c = tuple(map(_rational, objective))
+    d = _rational(bound)
+    rows = tuple(rows)
+    weights = tuple(map(_rational, weights))
+    if len(rows) != len(weights):
+        raise ValueError("one multiplier is required per row")
+    lhs = [Fraction(0)] * len(c)
+    rhs = Fraction(0)
+    valid_signs = True
+    for (relation, entries, constant), w in zip(rows, weights):
+        if relation not in (">=", "="):
+            raise ValueError("row relation must be >= or =")
+        if relation == ">=" and w < 0:
+            valid_signs = False
+        seen = set()
+        for j, value in entries:
+            if type(j) is not int or not 0 <= j < len(c) or j in seen:
+                raise ValueError("invalid or duplicate coefficient index")
+            seen.add(j)
+            coefficient = _rational(value)
+            if w and coefficient:
+                lhs[j] += w * coefficient
+        rhs += w * _rational(constant)
+    return valid_signs and tuple(lhs) == c and rhs >= d
+
+
 def toy_certificate():
     """Check the example from companion Draft 1, variables (X, H, A).
 
