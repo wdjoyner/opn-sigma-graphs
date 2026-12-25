@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 from math import prod
 
-from .arith import local_sigma, spoof_sigma
+from .arith import factor, local_sigma, spoof_sigma
 from .layers import CyclotomicBlowup
 
 
@@ -125,6 +125,27 @@ def opn_cut(b: CyclotomicBlowup, subset) -> OPNCutResult:
     return OPNCutResult(cut, p, eps, ratio, eq, bounds)
 
 
+def valuation_balance(b: CyclotomicBlowup, k: int = 2) -> tuple[Check, ...]:
+    """General extended k-perfect valuation test, including primes of k.
+
+    A pass for every prime is equivalent to k-perfectness on a complete
+    graph. On incomplete graphs a known excess still proves failure.
+    """
+    if type(k) is not int or k < 2:
+        raise ValueError("k must be an integer >= 2")
+    fk = factor(k)
+    W = b.condense(allow_partial=True)
+    checks = []
+    for r in sorted(set(b.vertices) | set(fk)):
+        demand = b.a.get(r, 0) + fk.get(r, 0)
+        known = sum(e for (s, t), e in W.items() if t == r)
+        status = ("fail" if known > demand or (b.complete and known != demand)
+                  else "pass" if b.complete else "unresolved")
+        checks.append(Check(f"incoming_{r}", status,
+                            f"known incoming={known}; demand={demand}"))
+    return tuple(checks)
+
+
 def opn_balance(b: CyclotomicBlowup) -> tuple[Check, ...]:
     """Euler form, odd closure, and exact incoming capacity checks (L1).
 
@@ -133,21 +154,12 @@ def opn_balance(b: CyclotomicBlowup) -> tuple[Check, ...]:
     """
     if _euler_prime(b) is None:
         return (Check("euler_form", "fail", "not Euler form"),)
-    S = _support(b)
-    W = b.condense(allow_partial=True)
     boundary = sorted(r for r in b.boundary() if r != 2)
     checks = [Check("euler_form", "pass", "Euler form only")]
     checks.append(Check("odd_closure",
                         "fail" if boundary else "pass" if b.complete else "unresolved",
                         f"known odd boundary primes: {boundary}"))
-    # Euler form already gives exactly one factor of 2.
-    for r in sorted(S | {2}):
-        demand = 1 if r == 2 else b.a[r]
-        known = sum(e for (s, t), e in W.items() if t == r)
-        status = ("fail" if known > demand or (b.complete and known != demand)
-                  else "pass" if b.complete else "unresolved")
-        checks.append(Check(f"incoming_{r}", status,
-                            f"known incoming={known}; demand={demand}"))
+    checks.extend(valuation_balance(b, 2))
     return tuple(checks)
 
 
@@ -180,6 +192,26 @@ def opn_capacity(b: CyclotomicBlowup) -> tuple[Check, ...]:
         checks.append(_check("toy_capacity", A >= X, f"A={A}; X={X}"))
     else:
         checks.append(Check("toy_capacity", "not_applicable", "3 divides n"))
+    return tuple(checks)
+
+
+def opn_layer_capacity(b: CyclotomicBlowup) -> tuple[Check, ...]:
+    """Primitive-divisor obligations from companion Draft 2, Section 2.
+
+    Zsigmondy's exceptions do not occur for Euler-form inputs. Each layer
+    must have an odd primitive target in the support. Unknown cofactors
+    leave the obligation unresolved unless a known internal target suffices.
+    """
+    if _euler_prime(b) is None:
+        return (Check("euler_form", "not_applicable", "not Euler form"),)
+    S = _support(b)
+    checks = []
+    for layer in b.layers:
+        targets = [c.target for c in layer.contributions
+                   if c.primitive and c.target in S]
+        status = "pass" if targets else "fail" if layer.complete else "unresolved"
+        checks.append(Check(f"primitive_{layer.source}_{layer.level}", status,
+                            f"known internal primitive targets: {targets}"))
     return tuple(checks)
 
 
