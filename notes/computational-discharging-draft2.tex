@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\DeclareMathOperator{\ord}{ord}
+\title{Computational Discharging on $\sigma$-Graphs\\
+\large Towards automated structural bounds for odd perfect numbers}
+\author{David Joyner\\{\small Working notes prepared with ChatGPT; for independent review}}
+\date{December 25, 2026 --- Draft 2}
+\begin{document}
+\maketitle
+\begin{abstract}
+We specify a proof-producing computational program for studying odd perfect
+numbers through their weighted divisor-sum graphs. The main ingredients are
+cyclotomic layer obligations, exact valuation capacities, rational linear
+programming, and arithmetic exclusion of abstract extremizers. A small
+worked example illustrates how a rational dual certificate becomes a
+discharging proof. We distinguish a completed finite computation from an
+unbounded mathematical argument. No new record bound or proof of
+nonexistence is claimed.
+\end{abstract}
+
+
+\section{Purpose and notation}
+These notes accompany Draft 15 of \emph{Odd Perfect Numbers as Edge-Weighted
+Digraphs} \cite{notes}. An odd perfect number (OPN) is an odd positive integer $N$ satisfying
+$\sigma(N)=2N$, where $\sigma(n)$ is the sum of the positive divisors of
+$n$. The conjecture asserts that no such number exists; it is open.
+Our immediate purpose is more modest: to develop a reproducible computational
+method for discovering and proving necessary structural inequalities.
+
+Write a hypothetical odd perfect number in Euler form
+\[
+N=p^\alpha\prod_{q\in Q}q^{a_q},\qquad
+p\equiv\alpha\equiv1\pmod{4},\qquad a_q\in 2\mathbb Z_{>0}.
+\]
+All primes are distinct and odd. Let $S=\{p\}\cup Q$, $a_p=\alpha$,
+$\omega=|S|$, and $\Omega=\sum_{s\in S}a_s$.
+The odd local divisor sum is $\Sigma_p=\sigma(p^\alpha)/2$ at the Euler
+prime and $\Sigma_q=\sigma(q^{a_q})$ otherwise. Since $p\equiv\alpha
+\equiv1\pmod{4}$, the sum $1+p+\cdots+p^\alpha$ is $2$ modulo $4$.
+At a nonspecial prime the sum has an odd number of odd terms.
+Thus every $\Sigma_s$ is odd and multiplicativity gives
+$\prod_{s\in S}\Sigma_s=N$. All prime factors of each $\Sigma_s$ lie in $S$.
+For a prime $r$, write $v_r(m)$ for the exponent of $r$ in a positive
+integer $m$. The internal $\sigma$-graph has vertex set $S$ and an
+edge $s\to r$ if the weight $w(s,r)$ is positive:
+\[
+w(s,r)=v_r(\Sigma_s)\quad(s,r\in S),\qquad w(s,s)=0.
+\]
+Indeed $\Sigma_s$ is not divisible by $s$. Taking valuations in the
+product identity yields the incoming capacity equations
+\[
+\sum_{s\in S}w(s,r)=a_r\quad(r\in S).
+\]
+An \emph{ordinary}
+vertex is a nonspecial prime with exponent two. The \emph{exceptional}
+set $T$ contains $p$ and every nonspecial prime with exponent at least four.
+Let $H=|T|-1$, $X=|S\setminus T|$, and $A=\sum_{s\in T}a_s$.
+Thus
+\[
+\omega=X+H+1,\quad \Omega=2X+A,\quad A\ge4H+1.
+\]
+The term exceptional describes an exponent type, not an exception to
+Euler's theorem.
+
+\section{Cyclotomic layers and capacities}
+Let $\Phi_d(x)$ denote the $d$th cyclotomic polynomial. For $s\in S$
+and $d>1$ dividing $a_s+1$, define the layer $(s,d)$ and its weight
+$z_{sdr}=v_r(\Phi_d(s))$ for $r\in S$. All odd primes outside $S$ have
+valuation zero in these layers. The omitted factor of two at the
+Euler prime is not counted by $z$. The factorization
+\[
+\sigma(s^{a_s})=\prod_{\substack{d\mid a_s+1\\d>1}}\Phi_d(s)
+\]
+and additivity of valuations give
+\[
+w(s,r)=\sum_{\substack{d\mid a_s+1\\d>1}}z_{sdr},\qquad
+\sum_{s\in S}\sum_{\substack{d\mid a_s+1\\d>1}}z_{sdr}=a_r
+\quad(r\in S).
+\]
+For every such layer, Zsigmondy's theorem~\cite{Zsigmondy} ensures a
+primitive prime divisor $r$ of $s^d-1$: it divides no $s^j-1$ for
+$1\le j<d$, equivalently $\ord_r(s)=d$, where $\ord_r(s)$ denotes
+multiplicative order modulo $r$. The exceptional case $(s,1,d)=(2,1,6)$
+is impossible since $s$ is odd. The other exception, $d=2$ with $s+1$
+a power of two, cannot occur: nonspecial levels are odd, while the
+Euler prime satisfies $p\ge5$ and $p+1\equiv2\pmod{4}$. The primitive
+prime is odd because $2\mid s-1$, and it divides $\Phi_d(s)$ because
+it divides no lower-level factor. Thus $r\in S$ and $z_{sdr}\ge1$.
+Every layer requires at least one unit of primitive target capacity.
+
+A target may serve several different source layers; it must not be
+counted as a new prime every time. Nonprimitive contributions and
+prime-power multiplicities must also be accounted for. For example,
+\[
+\Phi_3(13)=3\cdot61,\qquad \Phi_5(3)=11^2.
+\]
+The first has a nonprimitive factor and the second consumes two units
+of capacity at one target. These are isolated arithmetic examples,
+not factors claimed to occur in an OPN.
+
+\begin{proposition}[Modulo $3$ capacity and ordinary primes]
+Let $B=\{r\in S:r\equiv2\pmod{3}\}$, and let
+$U=\{q\in S\setminus T:q\equiv1\pmod{3}\}$. Then
+\[
+\sum_{r\in B}a_r=\sum_{s\in T,\ r\in B}w(s,r),\qquad
+|U|\le v_3(N).
+\]
+\end{proposition}
+\begin{proof}
+At an ordinary vertex $q$, the local sum is $q^2+q+1$. A prime divisor
+$r\ne3$ has $\ord_r(q)=3$: if $q\equiv1\pmod{r}$, the sum is congruent to $3$ modulo $r$,
+and $r=3$ would follow. Hence $r\equiv1\pmod{3}$. All incoming valuation
+at $B$ is supplied by $T$. If $q\equiv1\pmod{3}$, its local sum is divisible
+by $3$ exactly once: for $q=1+3k$, $q^2+q+1=3+9k(k+1)$. Thus
+\[
+v_3(N)=\sum_{s\in S}v_3(\Sigma_s)
+\ge\sum_{q\in U}v_3(\Sigma_q)=|U|.
+\]
+\end{proof}
+
+\section{A worked rational certificate}
+We demonstrate the method with a deliberately weak known-type bound,
+rather than claim a new record.
+
+\begin{proposition}\label{prop:toy}
+If $3\nmid N$, then $A\ge X$ and
+\[
+\Omega\ge\frac{12\omega-9}{5}.
+\]
+\end{proposition}
+\begin{proof}
+No ordinary prime can be congruent to $1$ modulo $3$, by the preceding
+proposition, and $3\notin S$. Each ordinary prime is congruent to $2$
+modulo $3$. Every outgoing edge from an ordinary source ends at a prime
+congruent to $1$ modulo $3$, which cannot be ordinary. Since
+$\Sigma_q=q^2+q+1>1$, each ordinary source has at least one outgoing
+unit, and the total incoming capacity at exceptional vertices is $A$.
+Therefore $A-X\ge0$. Also $A-4H-1\ge0$ by Euler form. Taking
+a nonnegative linear combination gives
+\[
+\begin{aligned}
+5\Omega-12\omega+9
+ &=5A-2X-12H-3\\
+ &=2(A-X)+3(A-4H-1)\ge0.
+\end{aligned}
+\]
+\end{proof}
+
+This is an example of \emph{discharging}, the graph-theoretic method
+of redistributing charges without changing their total. Give vertex
+$s$ initial charge $5a_s-12$ and keep a reserve of $9$. Every ordinary
+vertex starts at $-2$. Choose one outgoing unit of weight from each
+ordinary source. Its exceptional target transfers two units of charge
+back to that source, leaving the ordinary vertex with zero charge.
+At most $a_s$ incoming units can be selected at an exceptional vertex
+$s$. Its remaining charge is at least $3a_s-12$, nonnegative for a
+nonspecial exceptional vertex. The Euler vertex has remaining charge
+at least $3\alpha-12\ge-9$, so the reserve covers its possible deficit.
+The final total is nonnegative, proving the bound.
+
+Here is the same proof in linear programming (LP) language. The variables are $(X,H,A)$,
+with the Euler vertex count fixed at one. Minimize
+$5A-2X-12H$ subject to $A-X\ge0$, $A-4H\ge1$ and nonnegativity.
+The dual multipliers $(2,3)$ prove that the objective is at least $3$.
+The shift is $5\Omega-12\omega+9=(5A-2X-12H)-3$.
+The relaxed point $X=A=4H+1$ (for instance $H=1$) attains objective $3$,
+so the certificate is optimal for this LP, not necessarily for a
+realizable graph. The coefficient $2$ is the charge per selected edge;
+the remaining coefficient $3$ uses the minimum exceptional exponent.
+This is an exact rational certificate, and the proof remains valid
+without integrality of the variables. It is weaker than published bounds
+(in particular Clayton--Hansen \cite{CH2023}); it is a regression test,
+not a discovery claim.
+
+\section{Design of a stronger relaxation}
+Let $\mathcal T$ be a finite set of types partitioning allowed prime/exponent
+pairs, including Euler status, and let $\mathcal T_{\mathrm{special}}$
+be the Euler subtypes. For each type $t$, let $x_t$ count vertices and
+$A_t$ be their total exponent mass; let $y_{tt'}$ be the total valuation
+weight from type $t$ to type $t'$. Types may encode exponent class,
+residue data and prime-size intervals. They must cover the entire
+allowed domain, including unbounded tails.
+
+Actual count data are nonnegative integers; the LP relaxes them to
+nonnegative reals, with
+\[
+\begin{gathered}
+x_t,A_t,y_{tt'}\ge0,\qquad
+\sum_{t\in\mathcal T_{\mathrm{special}}}x_t=1,\\
+\sum_{t\in\mathcal T}y_{tt'}=A_{t'}\quad(t'\in\mathcal T),\\
+\omega=\sum_{t\in\mathcal T}x_t,\qquad \Omega=\sum_{t\in\mathcal T}A_t .
+\end{gathered}
+\]
+Set $y_{tt}=0$ for types that can contain at most one vertex in an
+actual OPN. Also set $y_{tt'}=0$ whenever both types are special,
+since the Euler vertex is unique and has no loop. For a multivertex
+type, $y_{tt}$ can aggregate edges between distinct primes of that type.
+
+For a fixed exponent $a$ impose $A_t=ax_t$; for a class with minimum
+$b_t$ impose $A_t\ge b_tx_t$. A proved finite maximum $B_t$ gives
+$A_t\le B_tx_t$. Without this last restriction, $A_t>0$ at $x_t=0$
+may be allowed. Such mass is a phantom sink: it absorbs incoming
+valuation without outgoing obligations tied to the vertex count,
+even for an unselected special subtype. Although extra mass increases
+the objective at fixed counts, it can permit cheaper types to grow
+and weaken the optimal lower bound. Every actual OPN remains represented.
+A bounded mixed-integer linear programming (MILP) model can enforce
+the existence/mass link with valid upper bounds; an invented big-M
+constant is not safe.
+
+Let $\mathcal D$ be a finite set of tracked cyclotomic levels. Define
+$z_{tdt'}$ as the total valuation contributed by level $d\in\mathcal D$
+from type $t$ to type $t'$, and $z^{\mathrm{res}}_{tt'}$ for all
+unlisted levels. All are nonnegative and
+\[
+y_{tt'}=\sum_{d\in\mathcal D}z_{tdt'}+z^{\mathrm{res}}_{tt'} .
+\]
+Split a tracked layer into primitive and nonprimitive parts according
+to whether $\ord_r(s)=d$. Include all multiplicities in the respective
+part, including repeated primitive factors such as $11^2$ in $\Phi_5(3)$.
+If every exponent in a source type admits level $d$, the sum of its
+primitive contributions over target types is at least $x_t$, by
+Section~2. Otherwise refine the type or introduce a count of vertices
+admitting that level before imposing the obligation.
+
+For distinct odd primes $s,r$, the lifting-the-exponent formula (LTE)
+gives, when $e=\ord_r(s)>1$ and $e\mid a_s+1$,
+\[
+v_r(\sigma(s^{a_s}))=v_r(s^e-1)+v_r((a_s+1)/e).
+\]
+The second term is the \emph{multiplier contribution}, extra valuation
+from the exponent multiplier, not the multiplicity of a primitive
+factor in its base layer. When $e=1$ the valuation is $v_r(a_s+1)$;
+when $e\nmid a_s+1$ it is zero. Multiplier data refine the same layer
+valuations and must not be counted twice. A residue modulo a fixed
+small integer does not determine order modulo a variable prime.
+Only proved universal exclusions justify a zero edge class.
+Every row must cite its derivation and hypotheses.
+
+For an affine target $\Omega\ge c\omega-C$ minimize
+$\sum_t(A_t-cx_t)$ with the Euler count fixed at one. A homogeneous
+ratio model normalized by $\sum_t x_t=1$ instead studies slopes and
+cannot silently recover finite additive constants.
+
+\subsection{Exact certificates}
+Use inequalities in the form $Mx\ge b$ and equalities $Ex=f$,
+with unrestricted real $x$ (nonnegativity is recorded as inequalities).
+To prove $c^\mathsf{T}x\ge d$, it suffices to exhibit rational vectors
+$u\ge0$ and $v$ unrestricted with
+\[
+M^\mathsf{T}u+E^\mathsf{T}v=c,\qquad b^\mathsf{T}u+f^\mathsf{T}v\ge d.
+\]
+The verification uses fractions, not numerical tolerances.
+A floating-point solution is useful for finding a certificate but
+must be reconstructed and checked exactly. An infeasibility certificate
+uses $c=0$, $d>0$. A checker verifies the algebra; human or formal review
+must still verify each arithmetic premise. A feasible abstract solution
+does not imply arithmetic realizability.
+
+These certificates prove bounds for the LP relaxation and hence for
+its integer points. A stronger bound obtained only by enforcing
+integrality in a MILP needs a complete branch-and-bound proof tree
+with justified branch coverage and certified bounds or infeasibility
+at its leaves, or a derivation using explicitly verified valid cutting
+planes. A numerical MILP status alone is not a certificate.
+
+\subsection{Arithmetic refinement}
+Given an extremal abstract configuration, extract an explicit question:
+for example whether $\Phi_3(q)$ can be supported on particular target
+classes with prescribed multiplicities. Prove a local exclusion using
+valuation formulas, congruences, known Diophantine results, or exhaustive
+finite search whose bounds are themselves proved. Then add its
+inequality, rerun the optimization, and record both the certificate and
+the mathematical justification. Unsolved equations cannot be treated
+as having only their known solutions.
+
+For a nonempty proper subset $C\subset S$ define incoming and outgoing
+cut products
+\[
+I_C=\prod_{\substack{s\notin C\\r\in C}}r^{w(s,r)},\qquad
+O_C=\prod_{\substack{s\in C\\r\notin C}}r^{w(s,r)} .
+\]
+Let $M_C=\prod_{s\in C}s^{a_s}$ and $\epsilon_C=1$ if $p\in C$ and
+$0$ otherwise. Cancelling internal valuations gives
+\[
+1<\frac{\sigma(M_C)}{M_C}=2^{\epsilon_C}\frac{O_C}{I_C}<2.
+\]
+The strict inequalities follow from multiplicativity of abundancy
+and the fact that both $M_C$ and $N/M_C$ exceed one.
+Thus if $p\notin C$ require $I_C<O_C<2I_C$; otherwise require
+$I_C<2O_C$ and $O_C<I_C$. These tests use exact integers. In partial
+factor chains use them when all crossing valuations and cut membership
+are determined, or when certified one-sided bounds already imply a
+contradiction. Unknown cofactors are not assumed prime, and partial
+edge sums are not complete edge sums. This is counterexample-guided
+refinement: an abstract candidate is either excluded with proof or
+remains unresolved.
+
+\section{Benchmarks and experimental design}
+The following are regression targets, not automatically available
+constraints when claiming to reproduce a theorem:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Source & Target\\
+\midrule
+Ochem--Rao \cite{OR2014} & $\Omega\ge(18\omega-31)/7$\\
+Clayton--Hansen \cite{CH2023} & $\Omega\ge(99\omega-187)/37$\\
+Clayton--Hansen, $3\nmid N$ & $\Omega\ge(51\omega-46)/19$\\
+Ochem project \cite{OchemWeb} & $\Omega\ge121,\quad \Omega\ge2\omega+55$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The project-reported computational extensions in the last row should
+be distinguished from the earlier published theorems.
+Do not use a target inequality, or a theorem that presupposes it,
+as an input when attempting independent reproduction.
+
+The first experiment is to reproduce Proposition~\ref{prop:toy}.
+Next encode the local premises of Ochem--Rao, including their arithmetic
+exclusions, and compare the dual certificate with the published proof.
+Only after that should we try the more refined Clayton--Hansen
+classification. Report missing premises, feasibility status, certificate
+verification, runtime, and software versions for each run.
+
+\section{Restricted exponent patterns}
+The parameter $H$ may reveal structure lost by an $\Omega/\omega$ bound.
+The case $H=0$ is impossible by Steuerwald's theorem~\cite{Steuerwald}. Ochem--Zelinsky
+\cite{OZ2026} report that $H=1$ forces
+$3^{23{,}000{,}000{,}000}\mid N$. Reproducing selected lemmas from this
+preprint is a later milestone; the result is not derived here.
+The case $H=2$ is a natural subsequent study. In particular, consider
+whether a uniform bound $X\le C_1H+C_0$ can be proved without bounding
+the exceptional exponents. Substituting the identities from Section~1
+into $\Omega\ge c\omega-C$ gives
+\[
+(c-2)X\le A-cH-c+C.
+\]
+For $c>2$ this bounds $X$ in terms of $A$ and $H$, not $H$ alone.
+The toy LP has an explicit unbounded direction at fixed $H$: increase
+$X$ and $A$ by the same amount from $X=A=4H+1$. Its constraints therefore
+cannot prove an upper bound on $X$ depending only on $H$.
+
+The problem persists even when phantom mass is excluded. Fix a prime
+$r\equiv1\pmod{3}$. There are two nontrivial cube roots of unity modulo
+$r$. By the Chinese remainder theorem and Dirichlet's theorem on primes
+in arithmetic progressions, infinitely many primes $q\equiv2\pmod{3}$
+belong to either class modulo $r$. Each satisfies $r\mid\Phi_3(q)$.
+Hence the order condition alone does not bound the number of ordinary
+sources incident to $r$. In a local flow relaxation an exceptional
+target with unbounded exponent can receive arbitrarily many such
+contributions. This is not a globally consistent OPN and does not
+prove every stronger LP unbounded: outgoing obligations, other prime
+factors of local sums, and abundance still matter. A uniform $H$-bound
+needs further restrictions controlling flows independently of the
+unbounded exponent mass, or another global arithmetic obstruction.
+Finding such restrictions is an explicit research objective.
+
+\section{A route to a finite proof, and its limitations}
+No amount of bounded graph enumeration is a proof unless a theorem
+bounds the remaining cases. An effective absolute bound on $\omega(N)$
+would combine with Nielsen's bound $N<2^{4^{\omega(N)}}$
+\cite{Nielsen2003} (strengthened in \cite{Nielsen2015}) to give a
+finite problem; the resulting search may
+still be impracticable. Other possibilities are an unavoidable
+arithmetic configuration with a proved reduction, or a descent
+argument with a well-founded decreasing measure.
+The quantitative and nonexistence programs must remain distinct.
+We have no proof of termination for iterative LP refinement, no global
+bound on $\omega$, and no proof of the conjecture.
+
+\section{Reproducibility and division of work}
+Extend the existing Python/SymPy package \texttt{sigmagraph}, rather
+than create a second graph library. The programming roadmap~\cite{roadmap} specifies
+the interfaces and acceptance tests. A small independent exact checker
+must validate certificates without invoking the search optimizer.
+The mathematical author proves the constraints, the programmer
+implements and tests them, and an independent referee checks both
+the premises and the certificate. Numerical results on actual integers
+and spoof factorizations (formal divisor sums treating a composite
+factor as if prime) are useful regression checks but are not evidence
+of universal validity. A spoof may satisfy formal multiplicative
+identities while legitimately failing primality-dependent constraints,
+such as order restrictions from Fermat's little theorem.
+
+\begin{thebibliography}{99}
+\bibitem{notes} D. Joyner, working notes prepared with Claude, Gemini and
+ChatGPT, Odd perfect numbers as edge-weighted digraphs, Draft 15,
+\url{https://github.com/wdjoyner/opn-sigma-graphs}.
+\bibitem{CH2023} G. Clayton and C. Hansen, On inequalities involving counts
+of the prime factors of an odd perfect number, \emph{Integers} 23 (2023),
+A79, \url{https://doi.org/10.5281/zenodo.10075859},
+\url{https://math.colgate.edu/~integers/x79/x79.pdf}.
+\bibitem{Nielsen2003} P. P. Nielsen, An upper bound for odd perfect
+numbers, \emph{Integers} 3 (2003), A14, 9 pp.,
+\url{https://mathdept.byu.edu/~pace/upper_bound_web.pdf}.
+\bibitem{Nielsen2015} P. P. Nielsen, Odd perfect numbers, Diophantine equations,
+and upper bounds, \emph{Math. Comp.} 84 (2015), 2549--2567,
+\url{https://doi.org/10.1090/S0025-5718-2015-02941-X}.
+\bibitem{OR2014} P. Ochem and M. Rao, On the number of prime factors of an
+odd perfect number, \emph{Math. Comp.} 83 (2014), 2435--2439,
+\url{https://doi.org/10.1090/S0025-5718-2013-02776-7}.
+\bibitem{OchemWeb} P. Ochem, Odd perfect numbers, computational project,
+\url{https://www.lirmm.fr/~ochem/opn/}, accessed December 25, 2026.
+\bibitem{OZ2026} P. Ochem and J. Zelinsky, On odd perfect numbers with
+exactly one even exponent greater than 2, preprint,
+\url{https://arxiv.org/abs/2607.19746} (2026).
+\bibitem{Steuerwald} R. Steuerwald, Versch\"arfung einer notwendigen
+Bedingung f\"ur die Existenz einer ungeraden vollkommenen Zahl,
+\emph{S.-B. Bayer. Akad. Wiss.} (1937), 69--72.
+\bibitem{Zsigmondy} K. Zsigmondy, Zur Theorie der Potenzreste,
+\emph{Monatsh. Math. Phys.} 3 (1892), 265--284.
+\bibitem{roadmap} D. Joyner, working notes prepared with ChatGPT,
+Computational discharging: research and programming roadmap,
+file \texttt{notes/computational-discharging-roadmap.md}
+in the repository cited in \cite{notes}.
+\end{thebibliography}
+\end{document}

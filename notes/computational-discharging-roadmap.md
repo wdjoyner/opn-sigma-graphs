@@ -1,0 +1,100 @@
+# Computational discharging — research and programming roadmap
+
+Status: Draft 2, 25 December 2026 (revised after Neon's referee report). This is a plan, not a claim of an OPN proof.
+The mathematical foundation is [Draft 16](OPNs-and-sigma-graphs_AI-notes-draft16.tex), revised after Neon's review of Draft 15;
+the focused companion paper is [Draft 2](computational-discharging-draft2.tex).
+
+## Roles and suggested models
+
+- Mathematical author: GPT-6.3 Astra Medium to start; Pro reasoning for
+  unusually difficult arithmetic arguments if available.
+- Implementation: GPT-6.3 Astra in Codex, with an actual Python environment,
+  repository checkout, and tests. Use Standard speed initially; choose the
+  highest available effort only for hard design/debugging tasks (Ultra in
+  Codex where available). Conventional programs, not LLM tokens, should
+  perform long factorization and optimization jobs.
+- Independent referee: Neon has reviewed the companion Draft 1. Neon, Claude Opus or Fable can independently
+  reconstruct the arithmetic argument, rather than just assess prose.
+- Editor: David Joyner. GPT-6.2 High is suitable for a further check or
+  educational exposition.
+- Model names/access can change. On the default ChatGPT slider, Astra Medium
+  is available on Plus and Astra Pro on Pro as of the date above; verify
+  the account's actual selector. See
+  https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt .
+  No subscription upgrade is required to begin the project.
+
+## Existing foundation
+
+Do not reimplement the existing package. The Python/SymPy implementation
+already has SigmaGraph, exact local divisor sums and valuations,
+cyclotomic_layers, primitive_prime_divisors, spoof_sigma, a graph CLI,
+multiperfect data, and tests. Keep the core dependency set small. SageMath
+is an optional experimental environment for exact LP, not a prerequisite
+for running the existing package.
+
+## Milestones and gates
+
+| ID | Deliverable | Acceptance test |
+|---|---|---|
+| M0 | Exact linear certificate verifier | Reproduce the companion toy certificate; reject wrong signs, dimensions, inexact numbers, and invalid bounds. Starter implementation included. |
+| M1 | Cyclotomic layer representation in sigmagraph | Aggregate all layer valuations to the existing extended graph for fully factored examples; include 2 and boundary primes explicitly; check the internal odd projection separately. |
+| M2 | Exact cuts, balance and capacity predicates | Compare the integer cut formula with exact abundancy for OPN-assumption inputs; distinguish general integers, hypothetical OPNs and spoof factorizations. |
+| M3 | Typed LP model and provenance | Every row has a lemma identifier and scope; include residual/unbounded types, special-subtype count and edge exclusions, layer aggregation and nonnegative domains. Test phantom-mass behavior. Reproduce the toy bound without injecting it. Verify certificates independently. |
+| M4 | Reproduce Ochem–Rao | Encode the published premises for the affine (18 omega - 31)/7 bound. Match a verified certificate, or document precisely which premises are missing. |
+| M5 | Reproduce Clayton–Hansen | Target (99 omega - 187)/37 and (51 omega - 46)/19 when 3 does not divide N. Separate record bound from project-reported numerical extensions. |
+| M6 | Arithmetic refinement | Extract an extremal type configuration, prove a local exclusion, add its row, and compare exact objectives. An abstract LP point is not an actual prime configuration. |
+| M7 | Restricted H | Reproduce selected restrained-case lemmas of Ochem–Zelinsky; study H=2. Do not enumerate the huge exceptional exponent or claim a uniform bound without proof. Test the toy LP's unbounded direction at fixed H and identify which additional arithmetic restrictions could rule it out. |
+| M8 | Nonexistence strategy | Seek a theorem handling the unbounded tail (absolute bound on omega, uniform reducibility, or well-founded descent). This is open; no timetable or guarantee. |
+
+M0 is a starter implementation, not the completed computational engine.
+M1–M8 are proposed work, subject to mathematical review.
+
+## Proposed interfaces
+
+- layers.py: represent (source, exponent, level, target, valuation,
+  factorization status). For each exact source use all divisors d>1 of a+1;
+  primitive status is order_r(source)==d where defined.
+- cuts.py: return exact crossing products and balance checks for complete
+  labeled inputs. For partial inputs return a separate unresolved status,
+  unless a valid one-sided bound proves a contradiction.
+- certificates.py: independent Fraction-based verifier, no solver required.
+- types.py / relaxation.py: finite type partitions, rational constraint rows,
+  source citations, scopes, and normalized or affine objectives. Include layer-to-edge identities and distinguish actual count data from relaxed variables. Use proved upper bounds only; record phantom sinks when unbounded types admit them.
+- Solver adapter: initially SageMath or an optional LP solver, producing
+  proposed rational certificates. An external optimizer is untrusted.
+- Factor-chain interface: PARI/GP or GMP-ECM may provide candidate factors;
+  retain unresolved cofactors and distinguish probable primes from proved
+  primes. Avoid constructing sigma(3^a) for a of order billions.
+
+## Certificate and experiment records
+
+Use a versioned JSON schema with ordered variable identifiers, rational
+coefficients as strings or integers, inequality/equality rows with lemma
+IDs, objective and bound, dual multipliers, assumptions, commit SHA, and
+solver versions. A search run must also record unresolved branches,
+timeouts, and the exact input configuration. A certificate checker validates
+linear combinations for LP bounds; an integer-only improvement requires independently verified branch coverage and leaf certificates or valid cutting planes. A referee verifies the arithmetic premises and that
+the type partition covers all cases. A finite exclusion must include its
+proved coverage and a checkable contradiction at each leaf.
+
+## Testing and review
+
+Run the existing test suite and new negative tests at each milestone.
+Known perfect and multiperfect numbers validate the general graph
+infrastructure, not the OPN-only constraints. Descartes' spoof tests that
+formal multiplicative identities do not substitute for primality. Check
+cyclotomic factorizations independently against local divisor sums.
+Use tiny exhaustive examples before optimizing. No numerical lower bound
+or solver timeout is a proof of nonexistence. Prefer small PRs and an
+independent mathematical referee before merging.
+
+## First Codex task (after review of this PR)
+
+Read the two drafts, README, sigmagraph/arith.py, sigmagraph/graph.py, and
+tests. Implement M1, retaining the public API and existing test suite.
+Provide an explicit layer data representation and exact aggregation tests
+on 6, 28, 120, 945, 13^2, 3^4, and an exponent with multiple cyclotomic
+layers. Include prime 2 and boundary primes. Distinguish the complete
+extended factorization from odd/internal projections. Do not start an LP
+solver or attempt to solve the OPN conjecture. Submit a separate PR with
+test output, limits, and an explanation of every modeling decision.
