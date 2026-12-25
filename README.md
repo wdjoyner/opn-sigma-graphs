@@ -562,3 +562,23 @@ checker; verify the mathematical premises independently. The lower-level
 
 See the [M6.1 author response](notes/m6-1-referee-response.md) for
 independent review, the 85 referee tests, and future research directions.
+
+
+## M7a — Restrained exponent configurations (proposed)
+
+In the conditional slice H=1 with exceptional prime 3, the typed
+M6.1 model now includes selected Ochem–Zelinsky restrictions and an exact
+certificate for X <= 2*v_3(N)+2. The large literature lower bound on
+v_3(N) is opt-in; no upper bound or huge-power enumeration is used.
+
+```python
+from sigmagraph.restricted import restrained_capacity_problem, abstract_point
+m, c, b, w = restrained_capacity_problem()
+assert m.verify(c, b, w)
+assert m.is_feasible(abstract_point(m, 10))  # abstract LP point only
+```
+
+See [the design report](notes/m7-design-report.md) and
+[referee packet](notes/m7-referee-packet.md). The explicit unbounded
+family shows that this relaxation alone cannot bound X by H. H=2 and
+additional capacity refinements are deferred to M7b and M7c.

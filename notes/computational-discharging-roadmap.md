@@ -98,3 +98,19 @@ layers. Include prime 2 and boundary primes. Distinguish the complete
 extended factorization from odd/internal projections. Do not start an LP
 solver or attempt to solve the OPN conjecture. Submit a separate PR with
 test output, limits, and an explanation of every modeling decision.
+
+
+### M7 subdivision (25 December 2026)
+
+- M7a: reproduce selected restrained-case arithmetic and conditional typed
+  restrictions; exact certificate and explicit unbounded family. Proposed
+  implementation: [design report](m7-design-report.md) and
+  [referee packet](m7-referee-packet.md). Full factor-chain threshold is an
+  imported optional literature result, not independently reproduced.
+- M7b: independently investigate H=2, splitting the three possible statuses
+  of prime 3; add only proved restrictions and exact certificates.
+- M7c: study exponent-four image targets, Phi3/Phi5 interactions, shared
+  image capacity, and recession directions. Seek uniform bounds without
+  assuming an exponent cap. No conjectural row in the proved model.
+
+Each stage requires independent review before proceeding. M8 is not begun.
