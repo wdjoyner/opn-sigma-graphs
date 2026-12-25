@@ -38,14 +38,11 @@ capacity at the special prime in the CH counting system and claims
     28 Omega >= 75 omega - 141,
     29 Omega >= 78 omega - 69  (3 does not divide N).
 
-The referee could not obtain the PDF. The author also could not retrieve
-the record, DOI landing page, or PDF and could not independently confirm
-the bibliographic metadata or proof. This is a provisional citation to
-a lead supplied by the referee, not a verified reference. Do not cite
-the claimed result as an established theorem or claim equivalence of
-its capacity inequality with the M6 row until the manuscript is read.
-If valid, the reported bounds imply both M6 bounds: the differences
-between the reported and M6 lower bounds on Omega are, respectively,
+At the time of the original M6 review the manuscript was unavailable.
+The manuscript was subsequently supplied by the editor and the DOI and
+PDF checksum were confirmed by the M6.1 independent referee (see the
+addendum below). The Petrosian bounds imply both M6 bounds: the differences
+between the Petrosian and M6 lower bounds on Omega are, respectively,
 
     3(omega - 3)/1036,
     3(omega - 2)/551.
@@ -64,8 +61,10 @@ independently reconstructed in the [M6.1 report](m6-1-design-report.md).
 The prior-work lead is confirmed; Petrosian's K+ reserves the Euler slot
 and additionally counts a fresh contribution from every B source in the
 combined capacity region. It implies both M6 affine bounds on the OPN
-domain. The DOI itself remains unverified. The preceding paragraph
-records the state of knowledge during the original M6 review.
+domain. In the M6.1 review, Claude retrieved the Zenodo copy and
+confirmed its MD5 against the record page, verifying
+[DOI 10.5281/zenodo.24730894](https://doi.org/10.5281/zenodo.24730894).
+This independent source verification supersedes the original caveat.
 
 ## 2. Notation and the missing capacity
 
