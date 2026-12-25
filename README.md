@@ -467,3 +467,43 @@ to actual distinct prime labels. The diagnostic projection requires
 complete factorization and closure of exponent-two non-3 sources;
 it does not establish perfectness. This milestone reproduces existing
 literature bounds; it makes no novelty claim and does not begin M6.
+
+
+## Euler-image capacity refinement (M6)
+
+The M5 extremal configurations motivate reserving the incoming exponent
+capacity of the Euler prime if it is the image of a single-factor
+exponent-two source. The [M6 design report](notes/m6-design-report.md)
+proves the strengthened capacity row and two endpoint residue restrictions,
+and gives exact before/after comparisons.
+
+```python
+from sigmagraph.euler_capacity import euler_capacity_problem
+
+for free, expected in [(False, -186), (True, -45)]:
+    model, objective, bound, weights = euler_capacity_problem(three_free=free)
+    assert bound == expected
+    assert model.verify(objective, bound, weights)
+```
+
+These are one-unit improvements of the scaled M5 constants at the
+same slopes. No novelty or record-bound claim is made. Claude's
+referee report identifies a potentially superseding preprint by
+Mark Petrosian (reported DOI 10.5281/zenodo.24730894); its manuscript
+and metadata have not been independently retrieved. See the design
+report for the conditional comparison and the relation to Clayton–Hansen
+Section 6. Both M5 and M4 benchmarks remain unchanged. The default
+abstract LP optima are attained by integral points, not actual OPNs;
+the three typed-only rows do not change these optima.
+
+The [author response](notes/m6-referee-response.md) records the
+minor revisions. The independent suite is
+`tests/test_euler_capacity_referee.py`; it uses exact Fraction
+arithmetic for proof checking and optional SciPy for diagnostics only.
+
+Exact version-1 compact certificates:
+[unconditional](notes/m6-unconditional-certificate.json) and
+[3-free](notes/m6-three-free-certificate.json). Use
+`python -m sigmagraph.euler_capacity --typed --three-free` for a full
+typed record. See the [referee packet](notes/m6-referee-packet.md).
+M6 does not implement M7.
