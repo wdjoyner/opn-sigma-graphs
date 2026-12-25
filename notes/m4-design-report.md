@@ -9,7 +9,9 @@ Local git checkout was unavailable (DNS), so new integration testing is via CI.
 ## Source and reconstructed proof
 
 P. Ochem and M. Rao, *On the number of prime factors of an odd perfect
-number*, Theorem 1, Section 3, equations (1)--(8), Lemma 3,
+number*, Math. Comp. **83** (2014), no. 289, 2435--2439,
+DOI [10.1090/S0025-5718-2013-02776-7](https://doi.org/10.1090/S0025-5718-2013-02776-7).
+Theorem 1, Section 3, equations (1)--(8), Lemma 3,
 [authors' manuscript](https://www.lirmm.fr/~ochem/opn/opnf.pdf), pp. 2--4.
 Only Theorem 1 is used; no factor-chain computations from Section 4,
 no later improvements, no assumed lower bound on omega.
@@ -68,7 +70,8 @@ contradiction, gives the result:
       + 2(1+e+3c+h+f4-2b).
 
 All terms on the right are nonnegative. This is an exact identity after
-substituting the partition formula for F. It establishes the target on
+substituting BOTH partition equalities F=e+f3+2b+f4 and w=1+d+b+h
+(or equivalently imposing them as equality premises). It establishes the target on
 the real relaxation as well, without rounding or an integer-only step.
 The original contradiction assumption (7) is NOT an LP row.
 
@@ -126,6 +129,10 @@ euler_count. Coefficient collection gives 7 sum A - 18 sum x,
 right-hand side -31. Negative weights occur only on equalities.
 This is the lifted dual, not an asserted target inequality.
 
+The committed proof's commit_sha identifies 77a22a7fed97cb37c6b6232a8e59aaec2a39b1c6,
+the source revision at which its coefficients were independently reproduced
+and verified. The full exporter accepts an explicit commit_sha parameter;
+it does not infer a git revision for an arbitrary model.
 The default full version-1 JSON proof is generated with
 `python -m sigmagraph.ochem_rao > ochem-rao-full.json`.
 The record includes all model rows, rational strings, types, assumptions,
@@ -167,9 +174,8 @@ primitive edges are excluded, and all layer parts are nonnegative.
 Thus U>=d2 from incoming balance. The total slack is at least
 2d2+2dh+16(1-d)=16-14d>=2 by singleton:3. This explains
 the gap to the published certificate without adding another premise.
-The exact witness attains -29, subject to the tests. We do not
-advertise this as a new literature bound or extend the target;
-the milestone certificate remains -31.
+The exact witness attains -29, subject to the tests. The milestone certificate remains -31; the sharpened consequence is
+recorded explicitly below, without claiming novelty.
 
 ## Referee checklist
 
@@ -183,3 +189,54 @@ point, slack argument and phantom witness; attempt to falsify the new
 row on genuine arithmetic satisfying its hypotheses. Confirm scope
 metadata, absence of target rows, preservation of M3 and no M5 work.
 Run the full test suite. Finite sampling is not a proof of the lemma.
+
+
+## Revisions after Claude's independent review
+
+Claude recommended acceptance with minor revisions and found no mathematical
+or implementation errors. At 77a22a7 the independent full suite reported
+774 passed, 1 skipped; his additional 42 tests independently reconstruct
+the row and dual, test the arithmetic, compare exact and numerical bounds,
+and challenge the model by mutating the new row. They are incorporated
+as tests/test_ochem_rao_referee.py; the author tests now also cover primes
+below 3000 and the referee tests extend injectivity sampling to two million.
+Finite sampling is a regression, not an arithmetic proof. The collision
+a(35)=a(61)=1261 illustrates why actual primality of labels matters.
+The independent report found the M3 objective unbounded without the new row.
+
+### Solver-free sharper certificates
+
+The preceding slack proof has an equivalent implementation requiring
+no tracked levels. For each fixed exponent-2 type s at 3, the existing
+M3 outflow row supplies sum_t y[s,t] >= x[s]. The zero-edge rows eliminate
+every target outside R: the prime 3 cannot divide its own divisor sum,
+and residue-2 targets are impossible for Phi_3. Therefore
+sum_{t in R} y[s,t] >= x[s]. Replace the corresponding nonnegative
+flow terms in the -31 combination by twice this inequality. For each
+higher-exponent type at 3, remove 2*x[s] from the excess-minimum count
+correction in its mass row. These changes consume 2*d of slack.
+Reducing the singleton multiplier from 16 to 14 and increasing the
+Euler equality multiplier from -31 to -29 restores every objective
+coefficient. The right-hand side is -29. In the three-free partition,
+the original multipliers already sum to -15 on the right-hand side.
+
+The public constructor sharpened_ochem_rao_problem returns the same
+M4 model and objective with these exact weights and bound; the original
+ochem_rao_problem continues to return the published -31 benchmark.
+The author tests check the stronger duals with the exact verifier even
+without SciPy, including refined types and empty tracked-level sets.
+The default 3-free model also has a matching abstract point: one ordinary
+residue-5 vertex of mass 2, one Euler residue-1 vertex of mass 1,
+one unit of ordinary-to-Euler flow at level 3 and two units in reverse
+at level 2, all primitive. This yields 7*3-18*2=-15.
+
+Corollary (within the hypotheses of M4): every OPN satisfies
+7*Omega-18*omega >= -29, and if 3 does not divide N it satisfies
+7*Omega-18*omega >= -15. These are consequences of the combined
+published Ochem--Rao premises and existing M3 rows, not new record
+bounds. Later, stronger inequalities already appear in J. Zelinsky,
+*On the total number of prime factors of an odd perfect number*,
+Integers 21 (2021), A76, https://math.colgate.edu/~integers/v76/v76.pdf .
+We make no priority claim for the precise constants. M5 and later work
+remain out of scope. In particular, neither the optional ratio extension
+nor any new arithmetic constraint is introduced here.
