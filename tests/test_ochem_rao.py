@@ -20,7 +20,10 @@ from sigmagraph.vertex_types import classify
 def test_exact_typed_certificate(options):
     m, c, b, w = ochem_rao_problem(**options)
     assert b == -31 and m.verify(c, b, w)
-    assert not m.verify(c, b+1, w)
+    # In the 3-free submodel the same construction gives -15, not -31.
+    actual_bound = -15 if options.get("three_free") else -31
+    assert m.verify(c, actual_bound, w)
+    assert not m.verify(c, actual_bound+1, w)
     assert not m.verify(c, b, {**w, OR_ROW: -2})
     assert not m.verify(c, b, {**w, OR_ROW: 0})
     assert m.row_index[OR_ROW].scope == Scope.OPN
