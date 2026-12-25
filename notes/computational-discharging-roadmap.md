@@ -1,7 +1,7 @@
 # Computational discharging — research and programming roadmap
 
 Status: Draft 2, 25 December 2026 (revised after Neon's referee report). This is a plan, not a claim of an OPN proof.
-The mathematical foundation is [Draft 15](OPNs-and-sigma-graphs_AI-notes-draft15.tex);
+The mathematical foundation is [Draft 16](OPNs-and-sigma-graphs_AI-notes-draft16.tex), revised after Neon's review of Draft 15;
 the focused companion paper is [Draft 2](computational-discharging-draft2.tex).
 
 ## Roles and suggested models
