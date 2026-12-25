@@ -7,6 +7,7 @@ import pytest
 from sympy import primerange
 
 from sigmagraph import CyclotomicBlowup
+from sigmagraph.certificates import verify_certificate
 from sigmagraph.types import (partition, classify, edge_exclusion_reason,
                               require_edge_exclusion, primitive_exclusion)
 from sigmagraph.relaxation import (ConstraintRow, Scope, build_model, toy_problem,
@@ -235,11 +236,13 @@ def test_typed_toy_certificate(options):
     assert any(k.startswith("primitive:") for k in w)
     assert any(k.startswith("agg:") for k in w)
     assert any(k.startswith("in:") for k in w)
-    assert not any(row.dense() == c and row.rhs == bound for row in m.rows)
+    assert not any(row.rhs == bound and row.dense() == c for row in m.rows)
     record = json.loads(json.dumps(m.certificate_record(c, bound, w, solver="none")))
     assert record["schema_version"] == 1
     assert record["bound"] == "-9"
     assert record["variables"] == list(m.variables)
+    assert record["levels"] == list(m.levels)
+    assert len(record["types"]) == len(m.types)
 
 
 def test_corrupted_certificates():
@@ -276,3 +279,35 @@ def test_abstract_feasible_not_realizable():
         p = q*q+q+1
         assert (p+1) != 2*q*q
     assert not m.is_feasible(m.aggregate_internal(CyclotomicBlowup(5*11**2)))
+
+
+def test_record_independent_m0_verification():
+    m, c, b, w = toy_problem()
+    record = json.loads(json.dumps(m.certificate_record(c, b, w, solver="none")))
+    ge, eq, u, v = [], [], [], []
+    for row in record["rows"]:
+        weight = record["multipliers"].get(row["identifier"], "0")
+        if Fraction(weight) == 0:
+            continue
+        dense = ["0"] * len(record["variables"])
+        for j, value in row["coefficients"]:
+            dense[j] = value
+        if row["relation"] == ">=":
+            ge.append((dense, row["rhs"]))
+            u.append(weight)
+        else:
+            eq.append((dense, row["rhs"]))
+            v.append(weight)
+    # No LPModel, optimizer, or toy multiplier generator is used in this check.
+    assert verify_certificate(ge, eq, record["objective"], record["bound"], u, v)
+    assert not verify_certificate(ge, eq, record["objective"], "-8", u, v)
+
+
+@pytest.mark.parametrize("n", [5*3**2*13**2, 13*7**8, 17**5*11**4,
+                               61**9*3**4*7**2, 29*19**6])
+def test_general_rows_on_arithmetic_projections(n):
+    m = build_model(levels=(2, 3, 5, 6, 7, 9, 10), nonspecial_fixed=4,
+                    special_fixed=5)
+    point = m.aggregate_internal(CyclotomicBlowup(n))
+    failed = m.violations(point)
+    assert all(m.row_index[k].scope == Scope.OPN for k in failed)
