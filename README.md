@@ -18,7 +18,7 @@ example in the notes as a test.
 ## Draft 15 and computational discharging
 
 - [Draft 15 (LaTeX)](notes/OPNs-and-sigma-graphs_AI-notes-draft15.tex): arithmetic-first revision; the Poisson and harmonic material is now in appendices. The PDF linked above is the earlier version, not a compiled Draft 15.
-- [Companion paper, Draft 1](notes/computational-discharging-draft1.tex): an initial mathematical specification and worked rational dual certificate.
+- [Companion paper, Draft 2](notes/computational-discharging-draft2.tex): revised after independent referee Neon’s report; precise LP and layer constraints, a worked discharging proof, and explicit limits of local capacity methods. [Draft 1](notes/computational-discharging-draft1.tex) is retained for comparison.
 - [Research and programming roadmap](notes/computational-discharging-roadmap.md): milestones, model recommendations, and the next Codex task.
 
 The starter verifier in `sigmagraph/certificates.py` checks rational linear
