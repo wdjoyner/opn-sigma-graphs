@@ -27,7 +27,7 @@ The starter verifier in `sigmagraph/certificates.py` checks rational linear
 certificates independently of an LP solver. Try
 `python -c "from sigmagraph.certificates import toy_certificate; print(toy_certificate())"`.
 It does not validate the number-theoretic premises or establish a new OPN
-bound. The full cyclotomic layer/LP engine is planned, not implemented.
+bound. The M1 cyclotomic layer representation is described below. The LP engine is not implemented.
 
 ## The earlier notes in brief
 
@@ -111,6 +111,49 @@ G.check_defect()   # True: 128/63 = 2^7 3^-2 7^-1
 
 edge_type(7, 8, 3) # order-one edge of weight 2: sigma(7^8) = 3^2 * 19 * 37 * 1063
 ```
+
+## Cyclotomic blow-up (M1)
+
+```python
+from sigmagraph import CyclotomicBlowup, SigmaGraph
+
+b = CyclotomicBlowup(120)
+assert b.complete
+assert b.condense() == SigmaGraph(120).W
+assert b.condense(extended=False) == SigmaGraph(120, extended=False).W
+b.condense(extended=False, odd_only=True)
+```
+
+Prime vertices are integers; intermediate vertices are pairs (source, level).
+Each source has a unit-weight edge to every layer for a divisor d > 1 of
+a+1. Layer-to-prime weights are exact valuations. The layer's contributions
+retain the source, exponent, level, target, multiplicity, and primitive
+status (multiplicative order equals level). Prime 2 is retained in the
+extended graph; its incoming contributions from odd sources are nonprimitive.
+Boundary primes have exponent zero and no outgoing edges.
+The internal projection includes 2 if it divides n; the internal odd
+projection excludes it. Layers attached to retained sources remain even if
+all of their outgoing edges are omitted by a projection.
+
+Examples: Phi_3(13) = 3 * 61 (3 is nonprimitive, 61 primitive);
+Phi_5(3) = 11^2 (one primitive target with weight two).
+For 7^8, levels 3 and 9 both contribute to target 3, and condensation
+adds their weights. For 3^11 the levels are 2, 3, 4, 6, 12.
+
+By default the layer factorization is unrestricted. Optional
+`limit=` is passed to SymPy factorint for each layer; it is not a time
+or memory bound, and the input integer is still factored without a limit.
+Each layer records its exact value, known contributions and unresolved
+cofactor (1 when complete). The identity value = cofactor * product of
+known prime powers holds even when incomplete. Composite cofactors are
+not vertices. Condensation refuses incomplete inputs by default;
+`allow_partial=True` explicitly requests known-edge lower bounds, not
+a complete graph. A partial graph's vertex list and boundary list may
+omit unknown primes. The implementation uses SymPy isprime, which is
+deterministic below 2^64 but uses a probable-prime test above that
+threshold; completeness is relative to that backend, not a primality
+certificate for arbitrary large inputs. No OPN-specific assumptions are
+used, and huge exponents are not a supported computational regime.
 
 ## Tests
 
