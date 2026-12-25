@@ -5,7 +5,7 @@ import pytest
 
 from sigmagraph import CyclotomicBlowup, DESCARTES_SPOOF, SigmaGraph
 from sigmagraph.arith import abundancy
-from sigmagraph.cuts import extended_cut, opn_cut, opn_balance, opn_capacity, formal_abundancy
+from sigmagraph.cuts import extended_cut, opn_cut, opn_balance, opn_capacity, formal_abundancy, valuation_balance, opn_layer_capacity
 
 
 @pytest.mark.parametrize("n", [6, 28, 120, 945, 13**2, 3**4, 7**8, 15, 45])
@@ -102,3 +102,45 @@ def test_scope():
         extended_cut(b, {999})
     with pytest.raises(ValueError):
         formal_abundancy({1:2})
+
+
+@pytest.mark.parametrize("n,k", [(6,2),(28,2),(120,3),(945,2),(6,10)])
+def test_general_balance(n, k):
+    b = CyclotomicBlowup(n)
+    result = valuation_balance(b, k)
+    assert all(x.status == "pass" for x in result) == (abundancy(n) == k)
+    if k == 10:
+        assert any(x.name == "incoming_5" and x.status == "fail" for x in result)
+
+
+def test_local_cut_pass_does_not_prove_opn():
+    b = CyclotomicBlowup(5 * 3**2 * 13**2)
+    c = opn_cut(b, {3})
+    assert c.predicted_abundancy == c.cut.abundancy == Fraction(13,9)
+    assert c.equality.status == c.inequalities.status == "pass"
+    assert any(x.status == "fail" for x in opn_balance(b))
+
+
+def test_partial_oversupply(monkeypatch):
+    import sigmagraph.layers as layers
+    from sympy import factorint
+    monkeypatch.setattr(layers, "factorint",
+                        lambda value, **kw: {value: 1} if value == 57 else factorint(value))
+    b = CyclotomicBlowup(13 * 3**2 * 29**2 * 7**2)
+    assert not b.complete
+    checks = {x.name: x.status for x in opn_balance(b)}
+    assert checks["incoming_13"] == "fail"
+
+
+def test_primitive_capacity(monkeypatch):
+    b = CyclotomicBlowup(5 * 3**2 * 13**2)
+    checks = {x.name: x.status for x in opn_layer_capacity(b)}
+    assert checks["primitive_3_3"] == "pass"
+    assert checks["primitive_13_3"] == "fail"
+    import sigmagraph.layers as layers
+    from sympy import factorint
+    monkeypatch.setattr(layers, "factorint",
+                        lambda value, **kw: {value: 1} if value == 183 else factorint(value))
+    b = CyclotomicBlowup(5 * 3**2 * 13**2)
+    checks = {x.name: x.status for x in opn_layer_capacity(b)}
+    assert checks["primitive_13_3"] == "unresolved"
