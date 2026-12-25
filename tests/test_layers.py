@@ -42,8 +42,21 @@ def test_repeated_targets_and_two():
     assert [l.level for l in b.layers] == [2, 3, 4, 6, 12]
     assert b.condense()[3, 2] == 4
     assert b.condense()[3, 7] == 1
+    c = CyclotomicBlowup(7**8)
+    assert c.condense()[7, 3] == 2
+    assert [l.level for l in c.layers if any(x.target == 3 for x in l.contributions)] == [3, 9]
     assert all(not c.primitive for l in b.layers for c in l.contributions if c.target == 2)
     assert CyclotomicBlowup(6).condense() == {(2, 3): 1, (3, 2): 2}
+
+
+def test_partial_with_known_factor(monkeypatch):
+    import sigmagraph.layers as layers
+    monkeypatch.setattr(layers, "factorint", lambda value, **kw: {2: 1, 15: 1})
+    b = CyclotomicBlowup(29)
+    assert not b.complete
+    assert b.layers[0].cofactor == 15
+    assert b.condense(allow_partial=True) == {(29, 2): 1}
+    assert 15 not in b.vertices
 
 
 def test_partial(monkeypatch):
