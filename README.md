@@ -15,9 +15,9 @@ how often.
 This package computes these graphs exactly and reproduces every numerical
 example in the notes as a test.
 
-## Draft 15 and computational discharging
+## Draft 16 and computational discharging
 
-- [Draft 15 (LaTeX)](notes/OPNs-and-sigma-graphs_AI-notes-draft15.tex): arithmetic-first revision; the Poisson and harmonic material is now in appendices. The PDF linked above is the earlier version, not a compiled Draft 15.
+- [Draft 16 (LaTeX)](notes/OPNs-and-sigma-graphs_AI-notes-draft16.tex): incorporates Neon's review of Draft 15, corrects directed-Laplacian conventions and appendix cross-references, and clarifies the cyclotomic blow-up and LP model. [Draft 15](notes/OPNs-and-sigma-graphs_AI-notes-draft15.tex) is preserved. The PDF linked above is the earlier version, not a compiled Draft 16.
 - [Companion paper, Draft 2](notes/computational-discharging-draft2.tex): revised after independent referee Neon’s report; precise LP and layer constraints, a worked discharging proof, and explicit limits of local capacity methods. [Draft 1](notes/computational-discharging-draft1.tex) is retained for comparison.
 - [Research and programming roadmap](notes/computational-discharging-roadmap.md): milestones, model recommendations, and the next Codex task.
 
