@@ -260,14 +260,32 @@ affine = build_model(three_free=True, levels=(2, 3, 5),
                      nonspecial_fixed=4, special_fixed=5,
                      prime_cuts=(100,))
 c = affine.affine_objective("12/5")  # Omega - (12/5)*omega
-ratio = build_model(normalization="ratio")
+ratio = build_model(normalization="ratio", min_omega=10)
 c_ratio = ratio.ratio_objective()  # normalized Omega, i.e. Omega/omega
 ```
 
 The affine Euler count is one; the ratio model instead normalizes the total
 count to one and scales every other mass and count together. The scaled
 Euler count can approach zero in the LP closure. These are different
-models: a slope does not silently give an affine constant.
+models: a slope does not silently give an affine constant. Without a cap,
+the default 3-free ratio relaxation has numerical optimum 4/3; that is
+a weakness of the abstract model, not a sharp OPN bound. The optional
+`min_omega=W` in ratio mode explicitly assumes omega(N)>=W and caps
+the scaled Euler count at 1/W. No value of W is silently assumed.
+
+```python
+from fractions import Fraction
+from sigmagraph.relaxation import toy_ratio_problem
+
+m, c, b, w = toy_ratio_problem(10)
+assert b == Fraction(111, 50)
+assert m.verify(c, b, w)
+```
+
+This exact certificate derives Omega/omega >= 12/5 - 9/(5W) for
+3-free OPNs under the additional hypothesis omega>=W. The cap and
+hypothesis are recorded in the exported proof. The uncapped mode is
+retained for experiments; it does not enforce an unscaled Euler count.
 
 The variables have stable identifiers: `x:<type>`, `A:<type>`,
 `y:<source>:<target>`, `p:<source>:<level>:<target>` (primitive),
@@ -285,7 +303,8 @@ feasibility:
 
 ```python
 from sigmagraph import CyclotomicBlowup
-from sigmagraph.relaxation import classify, residual
+from sigmagraph.relaxation import build_model, residual
+from sigmagraph.vertex_types import classify
 
 m = build_model(nonspecial_fixed=4)
 b = CyclotomicBlowup(5 * 3**4 * 11**2)
@@ -304,13 +323,19 @@ classes, including an inactive Euler subtype, is retained and reported by
 `model.phantom_sinks(point)`. No arbitrary upper bounds or unjustified
 edge exclusions are generated. A feasible abstract LP point, even an
 integral phantom-free one, does not demonstrate arithmetic realizability.
-The independent M0 verifier certifies only linear algebra; arithmetic
+The independent M0 verifier now has an exact sparse entry point,
+while its original dense API is unchanged. Sparse verification does not
+materialize a dense matrix. The type module is named
+`sigmagraph.vertex_types` to avoid shadowing Python's standard-library
+`types` when run from the package directory. The verifier certifies only
+linear algebra; arithmetic
 premises and exhaustive partition coverage still require review.
 
 See [M3 design and implementation report](notes/m3-design-report.md)
 for the derivations, certificate expansion, limitations, and referee
-checklist. No optional solver is installed or required by M3; M4 is not
-implemented.
+checklist. No optimizer is required by M3; M4 is not implemented. SciPy is an
+optional test dependency used only for numerical cross-checks in the
+independent referee suite (skipped when unavailable).
 
 ## Tests
 
