@@ -40,7 +40,7 @@ def test_primitive_and_nonprimitive():
 def test_repeated_targets_and_two():
     b = CyclotomicBlowup(3**11)
     assert [l.level for l in b.layers] == [2, 3, 4, 6, 12]
-    assert b.condense()[3, 2] == 4
+    assert b.condense()[3, 2] == 3  # Phi_2(3)=4 and Phi_4(3)=10
     assert b.condense()[3, 7] == 1
     c = CyclotomicBlowup(7**8)
     assert c.condense()[7, 3] == 2
