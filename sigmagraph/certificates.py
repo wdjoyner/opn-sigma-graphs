@@ -105,6 +105,7 @@ M7B2_ABUNDANCY_ASSUMPTION = "M7b.2 exact smooth-support abundancy exclusion acce
 M7B3_VALUATIONS = {f: f"M7b.3: v3(N) = {f}" for f in (2,4,6)}
 M7B3_FOUR_PROOF = "M7b.3a exact f=4 factor-chain exclusion accepted"
 M7B3_SIX_ZERO_PROOF = "M7b.3a f=6 k=0 closure exclusion accepted"
+M7B3B_PROOF = "M7b.3b exact f=2 branch exclusions accepted"
 
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
@@ -118,6 +119,27 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
         IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
     }.get(scope)
+    if identifier.startswith("m7b3b:"):
+        parts = identifier.split(":")
+        if (len(parts) != 4 or parts[1] != "2"
+                or parts[2] not in ("all","0","1","2","3")):
+            raise ValueError("invalid M7b.3b row identifier")
+        _, _, tag, name = parts
+        required = {M7B_CASES["ordinary"],M7B3_VALUATIONS[2]}
+        if tag != "all":
+            required.add(M7B_RESIDUES[int(tag)])
+        names = {"ordinary5-absent","contains5or7","euler2-five","euler2-minexp"}
+        if tag == "3":
+            names.add("contains7")
+        if name not in names:
+            raise ValueError("unknown M7b.3b row name for this slice")
+        expected = RESTRICTED_SCOPE
+        if name != "ordinary5-absent":
+            expected = IMPORTED_SCOPE
+            required.update((M7B3B_PROOF,M7B_CLASSICAL_ASSUMPTION,
+                             M7B_NIELSEN_ASSUMPTION))
+        if scope != expected:
+            raise ValueError("invalid M7b.3b row scope")
     if identifier.startswith("m7b3:"):
         parts = identifier.split(":")
         if (len(parts) != 4 or parts[1] not in ("2","4","6")
