@@ -203,3 +203,19 @@ gcd(a+1,15)=1 at 5; Case C (7 present) with k=2 has only
 four necessary eligible ordered assignments. Both B and C
 remain unresolved. Further f=2 work requires independent
 review of this increment. No M7c/M8.
+
+### M7b.3b.3: residue-one Euler, Case C k=2 (26 December 2026)
+
+Proposed after merged PR #18:
+[design report](m7b-3b-3-design-report.md),
+[arithmetic record](m7b-3b-3-arithmetic-record.json) and
+[referee packet](m7b-3b-3-referee-packet.md).
+All four fixed-support Case C k=2 assignments close by an
+exact fixed-label smooth-value tail, ordinary-target capacity,
+finite closure (1171 nodes) and five small order/cyclotomic
+witnesses. The proof is conditional on the reviewed prior
+reductions, with no exceptional exponent cap. Case B remains
+open with high residue-one label 13 or61; Case C k=3 remains
+open with a partial Euler-61 disjunction. Further f=2 work
+requires independent review of this increment. No new typed
+rows, M7c or M8.
