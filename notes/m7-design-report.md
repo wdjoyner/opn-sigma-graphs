@@ -205,7 +205,7 @@ E->q0 is primitive level 2; d's outgoing weights are residual.
 CH auxiliary counts B=B1=C=C2=DSfresh=k, S=2k, T=0,
 f=k, e=2k+1, g=0, O=7k+1, w=2k+2; all others zero.
 
-Every actual point has positive count in each positive-mass type.
+Every abstract feasible point in this family has positive count in each positive-mass type.
 The regression tests check exact feasibility, the homogeneous
 difference between points at k and k+2, and arbitrarily large
 integer sample parameters. In particular the same recession direction
@@ -262,7 +262,7 @@ for the count of regular sources, the same counting argument gives
 X <= 2U+R <= 2*v3(N)+R. A uniform bound R(H) may follow from S-unit
 theory: in Q(zeta_3), both (s-zeta_3)/(s-zeta_3²) and
 (zeta_3-zeta_3²)/(s-zeta_3²) are units outside prime ideals above the
-allowed rational primes (include 3), and the first minus the second
+allowed rational primes (include 3), and the first plus the second
 is 1. The first ratio is injective in s. There are at most 2(H+2)
 such prime ideals, so a uniform S-unit solution-count theorem would
 give R(H) independent of exponent sizes. The exact source, hypotheses
