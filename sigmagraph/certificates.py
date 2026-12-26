@@ -106,6 +106,8 @@ M7B3_VALUATIONS = {f: f"M7b.3: v3(N) = {f}" for f in (2,4,6)}
 M7B3_FOUR_PROOF = "M7b.3a exact f=4 factor-chain exclusion accepted"
 M7B3_SIX_ZERO_PROOF = "M7b.3a f=6 k=0 closure exclusion accepted"
 M7B3B_PROOF = "M7b.3b exact f=2 branch exclusions accepted"
+M7B3C_ONE_PROOF = "M7b.3c f=6 k=1 exclusion accepted"
+M7B3C_TWO_FIVE_PROOF = "M7b.3c f=6 k=2 exclusion of 5 accepted"
 
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
@@ -119,6 +121,23 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
         IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
     }.get(scope)
+    if identifier.startswith("m7b3c:"):
+        parts = identifier.split(":")
+        if len(parts)!=4 or parts[1]!="6":
+            raise ValueError("invalid M7b.3c row identifier")
+        _, _, tag, name = parts
+        required = {M7B_CASES["exceptional"],M7B3_VALUATIONS[6]}
+        if (tag,name)==("1","one-exclusion"):
+            required.update((M7B_RESIDUES[1],M7B3C_ONE_PROOF,
+                             M7B_CLASSICAL_ASSUMPTION))
+            expected = IMPORTED_SCOPE
+        elif (tag,name)==("2","five-absent"):
+            required.update((M7B_RESIDUES[2],M7B3C_TWO_FIVE_PROOF))
+            expected = RESTRICTED_SCOPE
+        else:
+            raise ValueError("invalid M7b.3c row for this slice")
+        if scope!=expected:
+            raise ValueError("invalid M7b.3c row scope")
     if identifier.startswith("m7b3b:"):
         parts = identifier.split(":")
         if (len(parts) != 4 or parts[1] != "2"
