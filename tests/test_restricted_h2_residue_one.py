@@ -118,6 +118,7 @@ def test_chain_facts():
 def test_pinned_record_and_mutations(monkeypatch):
     path=Path(__file__).resolve().parents[1]/'notes'/'m7b-3b-3-arithmetic-record.json'
     record=json.loads(path.read_text())
+    assert path.read_text() == json.dumps(m.record(), indent=2) + '\n'
     assert m.verify_record(record)
     assert not record['unresolved']
     bad=copy.deepcopy(record)
@@ -169,3 +170,24 @@ def test_secondary_paper_proof_arithmetic():
     # Case C, k=3, Euler 61 and the two high primes 31 and 19.
     C=abundance(3,2)*abundance(13,2)*abundance(61,1)*abundance(31,4)*abundance(7,2)*abundance(19,4)
     assert C==Fraction(262550300210,130162330753)>2
+
+@pytest.mark.parametrize('parameter,value', [('LIMIT',100), ('DEGREE',8), ('GRID',10**5)])
+def test_record_runtime_parameters(monkeypatch, parameter, value):
+    # Defaults must be resolved when the replay runs, not on import.
+    pinned = m.record()
+    monkeypatch.setattr(m, parameter, value)
+    diagnostic = m.record()
+    assert diagnostic[parameter.lower()] == value
+    for Q, case in zip(Q_LIST, diagnostic['cases']):
+        solutions, T = m.regular_bound(Q, m.DEGREE, m.GRID)
+        stats, leaves = m.replay(Q, m.LIMIT, degree=m.DEGREE, grid=m.GRID)
+        assert case['regular_solutions'] == solutions
+        assert case['regular_bound'] == str(T)
+        assert case['stats'] == stats and case['leaves'] == leaves
+    assert diagnostic != pinned
+    if parameter == 'LIMIT':
+        assert diagnostic['unresolved']
+    else:
+        assert any(a['regular_bound'] != b['regular_bound']
+                   for a,b in zip(diagnostic['cases'], pinned['cases']))
+    assert not m.verify_record(diagnostic) and not m.verify_record(pinned)

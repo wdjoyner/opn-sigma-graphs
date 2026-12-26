@@ -73,6 +73,8 @@ def suppliers(p, r, s):
     if (p, r) not in ASSIGNMENTS or s % 3 != 2 or s == 5 or not prime(s):
         raise ValueError('invalid Case C labels')
     d, h = order(p, s), order(r, s)
+    # For admissible s>=11, order one is impossible: all prime factors
+    # of p-1 and r-1 in these assignments are among 2, 3, 7.
     # For these four assignments ord_5(p)=4, ord_5(r) is even.
     # Hence the permitted index parities already avoid 5 at p and r.
     return tuple((q, m) for q, m, ok in
@@ -92,16 +94,20 @@ def root(p, r):
 
 
 def chain_facts():
-    return {str(q): list(factors(q*q+q+1)) for q in (3, 7, 19, 13, 61)}
+    return {str(q): list(factors(q*q+q+1)) for q in (3, 7, 13, 19, 61)}
 
 
-def regular_bound(Q, degree=DEGREE, grid=GRID):
-    """Exact low-degree solutions and rational sum bound, for all s>=5.
+def regular_bound(Q, degree=None, grid=None):
+    """Exact prefix and rational sum bound for s>=5, s=5 mod 6.
 
-    Composites satisfying the quadratic equation are retained. All
+    Composites satisfying the residue filter are retained. All
     remaining degrees are covered by a convergent geometric tail.
+    Resolve defaults at call time so record metadata matches the replay.
     """
-    if Q not in ASSIGNMENTS or degree < 0 or grid < 2:
+    degree = DEGREE if degree is None else degree
+    grid = GRID if grid is None else grid
+    if (Q not in ASSIGNMENTS or type(degree) is not int or degree < 0
+            or type(grid) is not int or grid < 2):
         raise ValueError('invalid bound parameters')
     p, r = Q
     x, y = (F(isqrt(grid*grid//q)+1, grid) for q in Q)
@@ -127,19 +133,20 @@ def _prime_labels(limit):
     return tuple(q for q in range(7, limit+501, 2) if prime(q))
 
 
-def replay(Q, limit=LIMIT):
+def replay(Q, limit=None, *, degree=None, grid=None):
     """Return terminal counts and every unresolved finite-search leaf.
 
     High-order witnesses are applied separately, after this search.
     The cutoff is on branching labels only. Forced labels can exceed it.
     """
+    limit = LIMIT if limit is None else limit
     if Q not in ASSIGNMENTS or type(limit) is not int or limit < 7:
         raise ValueError('invalid replay parameters')
     p, r = Q
     initial = root(p, r)
     primes = tuple(q for q in _prime_labels(limit) if q not in initial)
     stop = sum(q <= limit for q in primes)
-    _, T = regular_bound(Q)
+    _, T = regular_bound(Q, degree, grid)
     incoming, lower, upper = Counter(), F(1), F(1)
     for q, v in initial.items():
         if v == ORDINARY:
@@ -288,6 +295,10 @@ def record():
 def verify_record(value):
     """Regenerate pinned arithmetic; not authentication or proof of coverage."""
     try:
+        # Diagnostic parameter changes may be replayed, but are not the
+        # pinned certificate even if every diagnostic leaf is excluded.
+        if (LIMIT, DEGREE, GRID) != (300, 16, 10**6):
+            return False
         expected = record()
         return (type(value) is dict and not expected['unresolved']
                 and expected['chains'] == {'3':[13], '7':[3,19], '19':[3,127],

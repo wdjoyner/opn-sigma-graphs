@@ -835,8 +835,9 @@ under H=2 and v3(N)=2, conditional on the reviewed M7b.3b.2
 four-assignment reduction. In all four assignments U=2 and
 neither residue-one exceptional index is divisible by 3.
 With fixed eligible support Q={p,r}, the 152 nonzero vectors
-of total degree <=16 give no regular residue-two quadratic
-solutions, and the exact infinite tail sum is <10^-6.
+of total degree <=16 give no quadratic solutions satisfying
+t>=5 and t=5 mod6 (six distinct integer values occur before
+this filter). The exact infinite tail sum is <10^-6.
 The finite label search at cutoff 300 immediately expands
 forced ordinary residue-one labels, even outside the cutoff.
 It visits 1171 nodes and retains five high-label branches;
@@ -859,4 +860,6 @@ forces the high residue-one prime to be 13 or61. In Case C
 k=3, Euler 61 leaves high pairs {31,7} or {331,7}; the other
 Euler assignments are not excluded. Case B and Case C k=3
 remain open. Nazarov is not a premise. Independent review
-required; no M7c or M8 work.
+reproduced the search and recommended acceptance with minor
+revisions; see the [author response](notes/m7b-3b-3-referee-response.md).
+No M7c or M8 work.

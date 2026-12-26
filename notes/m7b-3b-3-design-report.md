@@ -17,7 +17,10 @@ component. Here e=1 mod 4 and a,b are even and >=4. Put
 Q={p,r}, F(t)=t^2+t+1, I(n)=sigma(n)/n. Ordinary means exponent
 exactly 2; U counts ordinary residue-one primes.
 
-M7b.3b.2 gives the complete ordered disjunction
+The Euler residue p=1 mod 3 in Case C is supplied by M7b.3b
+(not assumed independently); that reduction carries the Nielsen
+and reviewed classical small-support imports. M7b.3b.2 gives
+the complete ordered disjunction
 (p,r)=(13,7),(13,19),(13,127),(97,7). The preceding reduction
 from the original H=2 problem uses the reviewed M7b.1 classical
 small-support exclusions and Nielsen's omega>=10, M7b.3b and
@@ -75,7 +78,9 @@ Then the contribution from q in {p,r} is
 In the last case d_q|s-1, so v_s(d_q)=0; this is LTE applied
 to q^d_q, and the geometric-sum denominator is prime to s.
 The d_q=1 case follows by cancellation of v_s(q-1).
-Their sum is exactly b. Euler's index is 2 mod4, and the
+It is vacuous for these four assignments: the prime factors of
+p-1 and r-1 are among 2, 3, 7, whereas an admissible s is at
+least 11. Their sum is exactly b. Euler's index is 2 mod4, and the
 high nonspecial index is odd. Therefore d_p divisible by 4
 or d_r even rules out that source, respectively. If neither
 source is possible, s cannot be high. Since s=2 mod3,
@@ -104,11 +109,22 @@ low-degree vector is handled by an exact square test:
     4 p^i r^j - 3 = (2t+1)^2, t>=5, t=5 mod6.
 
 No primality test is needed for t in this test: including
-composites would only weaken the upper bound. Enumerate all
-152 nonzero vectors of total degree <=16 for each Q. None
-satisfies the test, even without primality. This is a finite
-degree-prefix observation, not a theorem that there are no
-regular sources.
+composites that pass the residue filter only weakens the upper
+bound. Enumerate all 152 nonzero vectors of total degree <=16
+for each Q. Before imposing t>=5 and t=5 mod6 there are six
+distinct positive integer values (ten assignment/vector hits):
+
+| (p,r) | Unfiltered t values |
+|---|---|
+| (13,7) | 2, 3, 9, 18 |
+| (13,19) | 3, 68 |
+| (13,127) | 3, 146 |
+| (97,7) | 2, 18 |
+
+For example F(9)=7*13 and F(68)=13*19^2.
+None passes both t>=5 and t=5 mod6, even without primality.
+This is a finite degree-prefix observation, not a theorem
+that there are no regular sources.
 
 Set z_t=(t+1)/t^2. Since sqrt(F(t))<t+1,
 
@@ -385,6 +401,19 @@ Production and the new test file use exact standard-library
 arithmetic. The local clone failed DNS, so the integrated suite
 and Python 3.10/3.12 results must be checked in existing CI.
 Do not infer a pass from the preceding PR or the standalone run.
+
+Independent review subsequently reproduced all 1171 nodes,
+the five retained leaves, exact products, geometric envelopes
+and witness exclusions. The referee reported 1535 passed,
+1 skipped on Python 3.10.20, 3.12.3 and 3.13.18 locally
+(including 93 independent tests). GitHub Actions run
+[52008339669](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/52008339669)
+succeeded on Python 3.10 and 3.12 for the reviewed original
+head 4bb157e5b47e3987cd79199a25afc6b453a56d45. These are
+not results for the post-review revision. See
+[m7b-3b-3-referee-response.md](m7b-3b-3-referee-response.md)
+for the minor revisions, including runtime parameter consistency
+and reproducible JSON key order.
 
 The reviewed project foundations are Draft 19, companion
 Draft 2, and M7b.1 through M7b.3b.2. The order/capacity
