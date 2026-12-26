@@ -12,7 +12,7 @@ from sympy import isprime, primerange, factorint
 from sigmagraph.certificates import (
     M7B_CASES, M7B_RESIDUES, M7B3_VALUATIONS,
     M7B_CLASSICAL_ASSUMPTION, M7B3C_ONE_PROOF,
-    M7B3C_TWO_FIVE_PROOF, verify_certificate_record,
+    M7B3C_TWO_FIVE_PROOF, M7B3C_TWO_PROOF, verify_certificate_record,
 )
 from sigmagraph.relaxation import x
 from sigmagraph.restricted_h2_small_v3 import build_small_v3_model
@@ -21,21 +21,26 @@ from sigmagraph.restricted_h2_six import (
     small_prime_labels, padding, closure, euler_closure, upper_one,
     two_lower_products, verify_witnesses, verify_one_exclusion,
     verify_two_five_absence, six_record, verify_six_record,
-    build_six_model, six_problem,
+    build_six_model, six_problem, EULER_WITNESSES, SEVEN_CHAIN,
+    SMALL_SURVIVORS, seven_replay, two_small_replay, two_envelopes,
+    verify_two_exclusion,
 )
 
 
 def test_exact_witnesses_and_record():
-    assert len(WITNESSES)==78
+    assert len(WITNESSES)==90 and len(EULER_WITNESSES)==38
     for s,targets in WITNESSES.items():
         assert isprime(s)
         for t in targets:
             assert isprime(t) and t%3==1 and (s*s+s+1)%t==0
+    for p,targets in EULER_WITNESSES.items():
+        assert isprime(p) and p%12==1
+        assert all(isprime(q) and (p+1)%q==0 for q in targets)
     assert verify_witnesses()
     p=Path(__file__).resolve().parents[1]/"notes/m7b-3c-arithmetic-record.json"
     rec=json.loads(p.read_text())
     assert rec==six_record() and verify_six_record(rec)
-    assert verify_one_exclusion() and verify_two_five_absence()
+    assert verify_one_exclusion() and verify_two_five_absence() and verify_two_exclusion()
     for field in ("schema_version","label_limit","witness_count","one","two","padding"):
         bad=copy.deepcopy(rec)
         bad[field]=None
@@ -127,26 +132,26 @@ def test_model_preserves_old_rows(k):
     base=build_small_v3_model(6,eligible_count=k)
     m=build_six_model(eligible_count=k)
     assert m.variables==base.variables and m.rows[:len(base.rows)]==base.rows
-    assert len(m.rows)==len(base.rows)+int(k in (1,2))
+    assert len(m.rows)==len(base.rows)+(k if k in (1,2) else 0)
 
 
 def test_singleton_five_row():
     m=build_six_model(eligible_count=2,prime_cuts=(6,7,8))
-    row=m.rows[-1]
+    row=m.row_index["m7b3c:6:2:five-absent"]
     assert row.relation=="=" and row.rhs==0
     terms={x(t):1 for t in m.types if t.singleton==5}
     assert terms and tuple(row.dense())==tuple(m.vector(terms))
     coarse=build_six_model(eligible_count=2)
-    assert not coarse.rows[-1].coefficients
+    assert not coarse.row_index["m7b3c:6:2:five-absent"].coefficients
 
 
-@pytest.mark.parametrize("k",[1,2])
-def test_certificate_and_scope(k):
-    m,c,b,w=six_problem(eligible_count=k)
+@pytest.mark.parametrize("k,name",[(1,"one-exclusion"),(2,"five-absent"),(2,"two-exclusion")])
+def test_certificate_and_scope(k,name):
+    m,c,b,w=six_problem(eligible_count=k,name=name)
     assert m.verify(c,b,w) and not m.verify(c,b+1,w)
     a=(M7B_CASES["exceptional"],M7B3_VALUATIONS[6],M7B_RESIDUES[k])
     a+=((M7B3C_ONE_PROOF,M7B_CLASSICAL_ASSUMPTION) if k==1
-        else (M7B3C_TWO_FIVE_PROOF,))
+        else (M7B3C_TWO_FIVE_PROOF,) if name=="five-absent" else (M7B3C_TWO_PROOF,))
     rec=m.certificate_record(c,b,w)
     assert verify_certificate_record(rec,accepted_assumptions=a)
     for omitted in a:
@@ -172,3 +177,89 @@ def test_certificate_and_scope(k):
 def test_invalid_problem_slice(k):
     with pytest.raises(ValueError):
         six_problem(eligible_count=k)
+
+
+def complete_closure(Q,seeds):
+    # Full closure, no early stopping. Alternate ordering is irrelevant
+    # to membership in the least closed set of this finite witness graph.
+    seen=set(seeds)
+    todo=deque(seeds)
+    while todo:
+        p=todo.popleft()
+        if p in Q:
+            continue
+        for q in WITNESSES.get(p,()):
+            if q not in seen:
+                seen.add(q)
+                todo.append(q)
+    return seen
+
+
+def contradiction(Q,seen,forbidden):
+    return bool(seen&forbidden) or len({t for t in seen-Q if t%3==1})>6
+
+
+def test_independent_seven_branch():
+    # Directly include all actual factors of Euler p+1, not just the
+    # production witness list; 1009 forces 5 and cannot be Euler.
+    assert (1009+1)%5==0
+    assert set(TWO_CHAIN).isdisjoint(SEVEN_CHAIN)
+    for p in TWO_CHAIN+(313,):
+        for h in SEVEN_CHAIN if p in TWO_CHAIN else TWO_CHAIN:
+            Q={p,h}
+            seen=complete_closure(Q,{1093,7}|(set(factorint(p+1))-{2,3}))
+            assert contradiction(Q,seen,{5})
+    assert len(seven_replay())==32 and all(t[-1] for t in seven_replay())
+
+
+def test_independent_small_branch_coverage():
+    # Full closure of the first graph instead of stopping at the first
+    # contradiction. This may enlarge the second-label candidate set.
+    # A fixed Q then uses the full closure with independently factored
+    # p+1; any remaining assignments must be among the four pinned ones.
+    cases=set()
+    for s in map(int,primerange(11,201)):
+        for q in TWO_CHAIN:
+            seen=complete_closure({q},{1093,s})
+            assert contradiction({q},seen,{5,7})
+            for t in seen-{q,s,5,7}:
+                if t%3!=1:
+                    continue
+                for p,h in ((q,t),(t,q)):
+                    if p%4!=1:
+                        continue
+                    # If t was not needed in the production first closure,
+                    # then ignoring t may already yield a contradiction;
+                    # using all of p+1 is valid for all these candidates.
+                    Q={p,h}
+                    final=complete_closure(Q,{1093,s,p,h}|(set(factorint(p+1))-{2,3}))
+                    if not contradiction(Q,final,{5,7}):
+                        cases.add((s,p,h))
+    assert cases<=set(SMALL_SURVIVORS)
+    assert two_small_replay()==(1236,(),SMALL_SURVIVORS)
+
+
+def test_independent_tail_and_envelopes():
+    # Independent product-of-geometric-series and exponent vector
+    # calculation using exact Fractions, not production tail code.
+    from itertools import product
+    from math import isqrt
+    B=10**6
+    D=10
+    p=211
+    primes=list(map(int,primerange(201,500)))[:18]
+    base=F(1093,729)*prod(F(t,t-1) for t in primes)
+    for (lo,hi),(A,T),want in zip(((13,1093),(1093,3348577)),
+            two_envelopes(),(base*F(13,12)*F(1093,1092),
+                base*F(1093,1092)*F(3348577,3348576)*prod(
+                    F(t*t+t+1,t*t) for t in (13,61,97)))):
+        assert A==want
+        rs=[F(isqrt(B*B//t)+1,B) for t in (lo,hi)]
+        assert all(r*r*t>1 and r<1 for r,t in zip(rs,(lo,hi)))
+        C=F(p+1,p)**2
+        z=F(p+1,p*p)
+        weights=[prod(r**a for r,a in zip(rs,aa))
+                 for aa in product(range(D+1),repeat=2) if 0<sum(aa)<=D]
+        exact=sum(min(z,C*w) for w in weights)+C*(
+            prod(1/(1-r) for r in rs)-1-sum(weights))
+        assert T==exact and T<1 and A<2*(1-T)
