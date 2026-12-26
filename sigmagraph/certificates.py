@@ -86,11 +86,43 @@ def verify_sparse_certificate(rows, objective, bound, weights):
     return valid_signs and tuple(lhs) == c and rhs >= d
 
 
-def verify_certificate_record(record):
-    """Check a version-1 serialized unconditional certificate.
+# Stable assumption identifiers for the M7a certificate scope.
+RESTRAINED_ASSUMPTION = "H=1; the unique exceptional nonspecial prime is 3"
+OZ_ASSUMPTION = "Ochem–Zelinsky Theorem 1 imported as literature result"
+RESTRICTED_SCOPE = "restricted_opn_necessary_condition"
+IMPORTED_SCOPE = "imported_literature_result"
+
+
+def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight):
+    """Validate M7a scope metadata and require explicit assent for use.
+
+    Legacy M0–M6.1 scopes retain their existing semantics. In particular
+    this is a metadata gate, not authentication or a theorem prover.
+    """
+    required = {
+        RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
+        IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
+    }.get(scope)
+    if required is None:
+        return
+    for values in (hypotheses, assumptions, accepted):
+        if (not isinstance(values, (list, tuple, set, frozenset))
+                or any(not isinstance(v, str) for v in values)):
+            raise ValueError("invalid scoped certificate assumptions")
+    if not required <= set(hypotheses) or not required <= set(assumptions):
+        raise ValueError("missing declared assumptions for scoped row")
+    if weight and not required <= set(accepted):
+        raise ValueError("explicit acceptance of scoped assumptions required")
+
+
+def verify_certificate_record(record, *, accepted_assumptions=()):
+    """Check a version-1 serialized certificate with an explicit scope gate.
 
     Unlike the low-level arithmetic verifier, this entry point retains
     the row metadata and rejects any nonzero conjectural multiplier.
+    Nonzero restricted/imported multipliers require their assumptions
+    in both the record and the caller's accepted_assumptions. Merely
+    declaring them inside the record does not authorize their use.
     Zero-weight conjectural rows are allowed and still checked for
     well-formed arithmetic. Unknown row IDs/scopes and malformed
     dimensions raise ValueError; a false linear implication returns False.
@@ -117,7 +149,8 @@ def verify_certificate_record(record):
     if not set(multipliers) <= set(identifiers):
         raise ValueError("unknown row identifier in certificate")
     allowed_scopes = {"general_integer_identity", "opn_necessary_condition",
-                      "model_normalization", "conjectural"}
+                      "model_normalization", "conjectural",
+                      RESTRICTED_SCOPE, IMPORTED_SCOPE}
     weights = []
     sparse = []
     for row in rows:
@@ -129,6 +162,9 @@ def verify_certificate_record(record):
         weight = _rational(multipliers.get(row["identifier"], 0))
         if scope == "conjectural" and weight:
             raise ValueError("conjectural premise in certificate record")
+        _check_scoped_row(scope, row.get("hypotheses", ()),
+                          record.get("assumptions", ()), accepted_assumptions,
+                          weight)
         weights.append(weight)
         sparse.append((row["relation"], row["coefficients"], row["rhs"]))
     return verify_sparse_certificate(sparse, objective, record["bound"], weights)
