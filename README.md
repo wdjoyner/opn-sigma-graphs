@@ -622,3 +622,46 @@ independent review and revisions. The zero-eligible exceptional-3 branch
 also has an exact phantom-free aggregate family, via
 `h2_zero_eligible_point`. The whitelist and explicit Nielsen assumptions
 harden the certificate gate; this is not record authentication.
+
+## M7b.2: exact smooth-support abundancy exclusion
+
+The [M7b.2 design report](notes/m7b-2-design-report.md) supplies an
+independently reconstructed computer-assisted proof that a 3-free OPN
+cannot have H<=2: compress the eligible prime supports of ordinary
+sources up to 2000 into a finite set and bound the entire remaining
+abundancy product analytically. The exact upper bound is below 19/10
+in each of the three possible support sizes. No exceptional-exponent
+cap, S-unit constant, or unverified external computation is a premise.
+The result is proposed for independent review, not a priority claim.
+
+```python
+from sigmagraph.restricted_h2_refined import (
+    three_free_abundancy_record, verify_three_free_abundancy_record,
+    three_free_exclusion_problem,
+)
+assert verify_three_free_abundancy_record(three_free_abundancy_record())
+m,c,b,w = three_free_exclusion_problem()
+assert m.verify(c,b,w)  # 0 >= 1, conditional on the arithmetic proof
+```
+
+The optional M7b.2 model retains all M7b.1 rows and columns. Its
+exceptional-3 k=0 and k=1 slices have an additional largest-source
+size-order inequality but still admit exact phantom-free unbounded
+families. Other slices are not excluded. See the
+[referee packet](notes/m7b-2-referee-packet.md).
+
+### M7b.2 independent review
+
+Claude independently reproduced the exact smooth-support proof and
+the rational bounds. Section 2 of [Ochem–Zelinsky (2026), arXiv:2607.19746](https://arxiv.org/html/2607.19746v1#S2)
+is the precedent for the small exponent-pair enumeration and convergent
+abundancy tail in the restrained H=1 case. The project extends that
+method by support compression and an exact rational certificate for H<=2.
+The proof pins (L,D)=(2000,9) and uses the Euler residue condition.
+
+The [author response](notes/m7b-2-referee-response.md) records the
+minor revisions and the referee's complementary smallest-source cut,
+available with `smallest_source=True` in
+`build_h2_refined_model("exceptional", eligible_count=0)` (also k=1).
+The original benchmark remains the default. Exact modified phantom-free
+families survive both cuts; these are LP witnesses, not OPNs.

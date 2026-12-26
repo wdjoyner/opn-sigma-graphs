@@ -100,6 +100,7 @@ M7B_RESIDUES = {k: f"M7b: exactly {k} nonordinary residue-one primes"
 M7B_BS_ASSUMPTION = "Beukers–Schlickewei Theorem 1.1 imported"
 M7B_CLASSICAL_ASSUMPTION = "M7a classical prime-power exclusions accepted"
 M7B_NIELSEN_ASSUMPTION = "Nielsen 2015: omega(N) >= 10 imported"
+M7B2_ABUNDANCY_ASSUMPTION = "M7b.2 exact smooth-support abundancy exclusion accepted"
 
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
@@ -131,12 +132,23 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
             names.update(("three-to-13", "three-no-other-target", "contains-13"))
         if tag != "all":
             names.add("eligible-count")
+        if case == "absent":
+            names.add("abundancy-exclusion")
+        if case == "exceptional" and tag in ("0", "1"):
+            names.update(("residue-one-exit", "residue-one-entry"))
         if name not in names:
             raise ValueError("unknown M7b row name for this slice")
         required = {M7B_CASES[case]}
         if tag != "all":
             required.add(M7B_RESIDUES[int(tag)])
         expected = RESTRICTED_SCOPE
+        if name == "abundancy-exclusion":
+            required.add(M7B2_ABUNDANCY_ASSUMPTION)
+        if name in ("residue-one-exit", "residue-one-entry"):
+            required.add(M7B_NIELSEN_ASSUMPTION)
+            if tag == "1":
+                required.add(M7B_CLASSICAL_ASSUMPTION)
+            expected = IMPORTED_SCOPE
         if name in ("eligible-min", "omega-minimum"):
             required.add(M7B_NIELSEN_ASSUMPTION)
             expected = IMPORTED_SCOPE
