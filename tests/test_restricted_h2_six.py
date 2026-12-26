@@ -218,6 +218,7 @@ def test_independent_small_branch_coverage():
     # A fixed Q then uses the full closure with independently factored
     # p+1; any remaining assignments must be among the four pinned ones.
     cases=set()
+    candidate_count=0
     for s in map(int,primerange(11,201)):
         for q in TWO_CHAIN:
             seen=complete_closure({q},{1093,s})
@@ -228,6 +229,7 @@ def test_independent_small_branch_coverage():
                 for p,h in ((q,t),(t,q)):
                     if p%4!=1:
                         continue
+                    candidate_count+=1
                     # If t was not needed in the production first closure,
                     # then ignoring t may already yield a contradiction;
                     # using all of p+1 is valid for all these candidates.
@@ -235,6 +237,7 @@ def test_independent_small_branch_coverage():
                     final=complete_closure(Q,{1093,s,p,h}|(set(factorint(p+1))-{2,3}))
                     if not contradiction(Q,final,{5,7}):
                         cases.add((s,p,h))
+    assert candidate_count>=1236
     assert cases<=set(SMALL_SURVIVORS)
     assert two_small_replay()==(1236,(),SMALL_SURVIVORS)
 
@@ -263,3 +266,38 @@ def test_independent_tail_and_envelopes():
         exact=sum(min(z,C*w) for w in weights)+C*(
             prod(1/(1-r) for r in rs)-1-sum(weights))
         assert T==exact and T<1 and A<2*(1-T)
+
+
+@pytest.mark.parametrize("q",ONE_SUPPORTS)
+def test_k1_slot_and_cutoff_margin(q):
+    # Referee sensitivity diagnostics; these do not replace the
+    # installed R<=2 premise or its twelve-slot production record.
+    def envelope(cutoff,slots):
+        ps=tuple(map(int,primerange(cutoff+1,500)))[:slots]
+        assert len(ps)==slots
+        return F(1093,729)*F(q,q-1)*F(5,4)*prod(F(p,p-1) for p in ps)
+    assert envelope(200,12)==upper_one(q)
+    assert envelope(200,16)<2
+    assert envelope(200,17)>2
+    assert envelope(150,12)>2
+
+
+def test_k2_envelope_margin():
+    # Bound the slack from 2 by rational comparisons, not floats.
+    for A,T in two_envelopes():
+        assert T<1
+        assert A<F(182,100)*(1-T)
+        assert A>F(180,100)*(1-T)
+
+
+def test_initial_chain_exact_factor_sets_not_partial_table():
+    # Section 2 uses full factorizations from M7b.3a. The production
+    # witness table deliberately records only 7 at these two sources.
+    assert WITNESSES[1621]==(7,)
+    assert WITNESSES[32668561]==(7,)
+    assert factorint(1621**2+1621+1)=={3:1,7:1,13:1,9631:1}
+    assert factorint(32668561**2+32668561+1)=={
+        3:1,7:1,13:1,1693:1,2309087647:1}
+    labels=set(TWO_CHAIN)|((set(factorint(1621**2+1621+1)) |
+                            set(factorint(32668561**2+32668561+1)))-{3})
+    assert len(labels)==9
