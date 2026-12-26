@@ -751,7 +751,12 @@ R<=2 lemma. The k=2 proof excludes 5 and7, then enumerates
 seed. Four relaxed assignments survive closure, and both final
 abundancy envelopes are strictly below 2. Neither Nielsen nor
 a classical source-count theorem is used for k=2. No exponent
-cap or numerical LP bound is used. The result awaits independent review.
+cap or numerical LP bound is used. The independent referee reproduced
+the computations and recommended acceptance with minor revisions.
+The k=1 Euler cases are elementary; only the k=1 high case uses the
+classical R<=2 bound. The witness tables are partial divisibility
+witnesses, not full factorizations (the initial chain in Section 2
+of the report uses separate exact factorizations).
 
 ```python
 from sigmagraph.restricted_h2_six import (
@@ -766,6 +771,13 @@ for k in (1,2):
                                      accepted_assumptions=m.assumptions)
 ```
 
-See the [arithmetic record](notes/m7b-3c-arithmetic-record.json)
-and [referee packet](notes/m7b-3c-referee-packet.md). The f=2
-branches remain partially reduced. No M7c or M8 work started.
+See the [arithmetic record](notes/m7b-3c-arithmetic-record.json),
+[referee packet](notes/m7b-3c-referee-packet.md), and
+[author response](notes/m7b-3c-referee-response.md).
+Single-row certificates use the arithmetic theorems as premises.
+The scope gate checks required assumption subsets, not authenticity
+of all row fields: extra unaccepted hypotheses may pass, as may a
+changed relation when the submitted linear combination still verifies.
+Use canonical model rows and replay the arithmetic rather than treating
+arbitrary serialized rows as authenticated theorems.
+The f=2 branches remain partially reduced. No M7c or M8 work started.
