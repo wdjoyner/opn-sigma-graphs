@@ -29,7 +29,10 @@ The following necessary restrictions are proposed:
 
 The computational results use Nielsen's omega>=10 and the previously
 reviewed classical k<=1 smooth-value exclusions to reduce k to 2 or 3.
-The ordinary-5 exclusion and 5/7 incompatibility need neither import.
+In particular, the necessity of exactly one of 5 and 7, the restriction
+p=5 for residue-two Euler, its exponent lower bound, and the k=3
+consequence use these imports. Only the ordinary-5 exclusion and
+5/7 incompatibility are elementary without those imports.
 The remaining configurations are not claimed feasible as actual OPNs.
 
 ## 2. Preliminary bounds and elementary reductions
@@ -251,6 +254,39 @@ prime padding were insufficient the verifier would raise rather
 than undercount. Equality is never pruned. There are 16,596 nodes
 in the six separate searches, not a search of all possible N.
 
+### Independent review and sensitivity
+
+Claude independently reproduced all six node counts and terminal-reason
+splits with zero unresolved leaves. Unlike M7b.3a, this computation is
+sensitive to weaker upper envelopes. The referee reported the following
+exact replay diagnostics on the four substantive searches (excluding the
+redundant ordinary-5 tests):
+
+| Alternate parameters | Referee-reported result |
+|---|---|
+| D=6, B=10^4 together | 2 of 4 searches have unresolved leaves |
+| Two additional finite slots | p=5,e=1 has unresolved leaves |
+| Multiply T by 3 | Both 5-and-7-absent searches have unresolved leaves |
+| U cap increased from 2-E2 to 3-E2 | 3 of 4 searches have unresolved leaves |
+| D=12 with original B and slot rule | All close |
+
+These are weakened pruning tests, not possible OPN configurations or
+counterexamples to the theorem. The combination (D,B)=(10,10^6), the
+stated slot formula, and the precise T are pinned in the production
+certificate. The diagnostics do not establish that D=10 or B=10^6 is
+individually optimal, and D=12 is a working alternative.
+
+For the p=5,e=1 search the referee found the following unresolved-leaf
+counts at alternate cutoffs: L=1000: 3; L=1200: 3; L=1500: 2;
+L=1800: 0; L=3000: 0 (identical complete tree to L=2000).
+The referee reported that the other substantive searches close at
+approximately L=500 (residue-two Euler other than 5) and L=200
+(5 and 7 absent). We retain the already independently verified pinned
+L=2000 instead of changing the production record: the L=3000 diagnostic
+has the same tree and supplies an additional check without changing
+any pruning premise. Test-only alternative replays pin these sensitivity
+findings; they never authorize a production certificate.
+
 Combining the first two searches with the elementary restrictions:
 if E2=1, then p=5, e!=1. Because 5 and7 cannot coexist and
 Phi_6(5)=21, 3 cannot divide e+1 (e+1 is even, so otherwise
@@ -302,9 +338,14 @@ unchanged. It installs the following scoped rows:
 The elementary ordinary5 row requires the H=2, f=2 scope
 but no imported theorem acceptance. The others conservatively
 require Nielsen, the reviewed classical exclusions and explicit
-acceptance of this arithmetic proof. The single-row exact
-certificates record necessary arithmetic theorems, not LP
-derivations from old rows. Case/tag/name/assumption validation
+acceptance of this arithmetic proof. On the default partition, ordinary5-absent is the vacuous equality
+0=0 and euler2-five is the vacuous inequality 0>=0. The other rows
+(contains5or7, euler2-minexp, and contains7 when k=3) are non-vacuous.
+A partition that isolates 5 makes the two label restrictions informative.
+The single-row exact certificates use the new arithmetic rows as
+premises: a multiplier of one checks the row against itself. They are
+not LP derivations from old rows and cannot independently certify the
+mathematical premises or the finite-search coverage. Case/tag/name/assumption validation
 is additive and not cryptographic authentication.
 
 Surviving research cases under H=2,f=2:
@@ -336,6 +377,8 @@ in Odd Perfect Numbers*, 15 Dec 2026, [DOI 10.5281/zenodo.25257677](https://doi.
 and [aiXiv 2612.05849](https://aixiv.online/abs/2612.05849), reports
 a complete exclusion of this valuation case. The abstract was
 accessible; attempts to retrieve the Zenodo record and API failed.
+The referee subsequently accessed the record page and abstract, but
+not the full PDF; no computational supplement was linked on that page.
 Neither the manuscript nor supplements were independently replayed.
 No Nazarov theorem is an installed premise.
 
@@ -350,3 +393,14 @@ to certificates. The local repository clone again failed DNS,
 so the integrated suite is submitted to the unchanged Python
 3.10/3.12 CI workflow. Do not infer CI results from the standalone
 replay. Independent review is required before merging.
+
+The reviewed head f6429b63f0e74cf98ccbde56aff2e87200812ac3 passed
+1284 tests with one skipped on Python 3.10 and 3.12 in
+[CI run 51971904227](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51971904227).
+The independent referee also reported 1284 passed, one skipped on
+Python 3.13.18 and 32 passing separately supplied tests. The latter
+file was not available to the author in the editor's message. The
+revision adds author-written sensitivity diagnostics and direct
+smoothness tests up to s=400000, including actual unknown support
+labels larger than their lower labels. See the author response for
+the disposition and revised test status.
