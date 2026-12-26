@@ -380,7 +380,10 @@ Claude independently reported the same counts on Python 3.13.18,
 confirmed both exact envelopes and all finite closure results,
 and recommended acceptance with minor revisions. The revised
 suite adds margin diagnostics and a lower bound on the number of
-un-truncated ordered assignments; its CI status is separate.
+un-truncated ordered assignments; its CI status is separate. The editor supplied the referee's original
+39-test file, now included verbatim as test_restricted_h2_six_referee.py.
+The final combined suite is submitted to CI; see the author response
+for verification details.
 Reproduction:
 
     python -m sigmagraph.restricted_h2_six
