@@ -826,3 +826,37 @@ the unsplit model. The optional verify_canonical_certificate
 helper checks the canonical single-row certificate with explicit
 assumption acceptance, without changing the generic scope gate.
 No M7c or M8 work.
+
+## M7b.3b.3: residue-one Euler, Case C k=2
+
+The [design report](notes/m7b-3b-3-design-report.md) proposes
+the complete exclusion of Case C k=2 (5 absent, 7 present)
+under H=2 and v3(N)=2, conditional on the reviewed M7b.3b.2
+four-assignment reduction. In all four assignments U=2 and
+neither residue-one exceptional index is divisible by 3.
+With fixed eligible support Q={p,r}, the 152 nonzero vectors
+of total degree <=16 give no regular residue-two quadratic
+solutions, and the exact infinite tail sum is <10^-6.
+The finite label search at cutoff 300 immediately expands
+forced ordinary residue-one labels, even outside the cutoff.
+It visits 1171 nodes and retains five high-label branches;
+each is contradicted by an elementary order and cyclotomic
+divisibility witness. No exceptional exponent is capped.
+
+```python
+from sigmagraph.restricted_h2_residue_one import record, verify_record
+assert verify_record(record())
+```
+
+See the [arithmetic record](notes/m7b-3b-3-arithmetic-record.json)
+and [independent referee packet](notes/m7b-3b-3-referee-packet.md).
+No new typed row is installed; earlier APIs and certificate
+semantics are unchanged. The new result conditional on the
+four assignments is elementary plus finite exact replay;
+the earlier reductions use Nielsen and the reviewed classical
+small-support exclusions. The partial Case B paper proof
+forces the high residue-one prime to be 13 or61. In Case C
+k=3, Euler 61 leaves high pairs {31,7} or {331,7}; the other
+Euler assignments are not excluded. Case B and Case C k=3
+remain open. Nazarov is not a premise. Independent review
+required; no M7c or M8 work.
