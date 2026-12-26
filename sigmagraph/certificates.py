@@ -99,11 +99,12 @@ M7B_RESIDUES = {k: f"M7b: exactly {k} nonordinary residue-one primes"
                 for k in range(4)}
 M7B_BS_ASSUMPTION = "Beukers–Schlickewei Theorem 1.1 imported"
 M7B_CLASSICAL_ASSUMPTION = "M7a classical prime-power exclusions accepted"
+M7B_NIELSEN_ASSUMPTION = "Nielsen 2015: omega(N) >= 10 imported"
 
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
                       identifier=""):
-    """Validate M7a scope metadata and require explicit assent for use.
+    """Validate M7a/M7b scope metadata and require explicit assent for use.
 
     Legacy M0–M6.1 scopes retain their existing semantics. In particular
     this is a metadata gate, not authentication or a theorem prover.
@@ -119,10 +120,26 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
                 or parts[1] == "exceptional" and parts[2] == "3"):
             raise ValueError("invalid M7b row identifier")
         _, case, tag, name = parts
+        # Whitelist the rows actually generated in this case and residue slice.
+        # This prevents an imported row from being renamed to an unknown
+        # restricted row. It still does not authenticate arbitrary records.
+        names = {"high-count", "omega-minimum", "three-count", "absent-types",
+                 "euler-three", "three-to-euler2", "ordinary-targets"}
+        if case != "exceptional":
+            names.update(("three-mass", "eligible-min"))
+        if case == "ordinary":
+            names.update(("three-to-13", "three-no-other-target", "contains-13"))
+        if tag != "all":
+            names.add("eligible-count")
+        if name not in names:
+            raise ValueError("unknown M7b row name for this slice")
         required = {M7B_CASES[case]}
         if tag != "all":
             required.add(M7B_RESIDUES[int(tag)])
         expected = RESTRICTED_SCOPE
+        if name in ("eligible-min", "omega-minimum"):
+            required.add(M7B_NIELSEN_ASSUMPTION)
+            expected = IMPORTED_SCOPE
         if name == "eligible-min" or (name == "ordinary-targets" and tag == "1"):
             required.add(M7B_CLASSICAL_ASSUMPTION)
             expected = IMPORTED_SCOPE

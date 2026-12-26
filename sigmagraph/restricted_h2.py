@@ -8,6 +8,7 @@ from dataclasses import dataclass, replace
 
 from .certificates import (
     M7B_CASES, M7B_RESIDUES, M7B_BS_ASSUMPTION, M7B_CLASSICAL_ASSUMPTION,
+    M7B_NIELSEN_ASSUMPTION,
 )
 from .clayton_hansen import ClaytonHansenModel
 from .petrosian import petrosian_problem
@@ -49,7 +50,8 @@ class H2Model(ClaytonHansenModel):
     @property
     def assumptions(self):
         result = super().assumptions + (M7B_CASES[self.three_case],
-                    M7B_BS_ASSUMPTION, M7B_CLASSICAL_ASSUMPTION)
+                    M7B_BS_ASSUMPTION, M7B_CLASSICAL_ASSUMPTION,
+                    M7B_NIELSEN_ASSUMPTION)
         if self.eligible_count is not None:
             result += (M7B_RESIDUES[self.eligible_count],)
         return result
@@ -109,7 +111,7 @@ def build_h2_model(three_case, *, eligible_count=None, **kwargs):
         if eligible_count is not None:
             hypotheses += (M7B_RESIDUES[eligible_count],)
         if literature is not None:
-            hypotheses += (literature,)
+            hypotheses += ((literature,) if isinstance(literature, str) else literature)
         rows.append(ConstraintRow(model.prefix + name, lemma,
             Scope.RESTRICTED if literature is None else Scope.IMPORTED,
             hypotheses, why, len(model.variables),
@@ -118,7 +120,8 @@ def build_h2_model(three_case, *, eligible_count=None, **kwargs):
     add("high-count", "M7b:slice", "Exactly two exceptional nonspecial primes.",
         {x(t): 1 for t in high}, "=", 2)
     add("omega-minimum", "Nielsen2015", "Every OPN has omega at least ten.",
-        {x(t): 1 for t in ts}, ">=", 10)
+        {x(t): 1 for t in ts}, ">=", 10,
+        literature=M7B_NIELSEN_ASSUMPTION)
     add("three-count", "M7b:slice", "Count of the prime label 3.",
         {x(t): 1 for t in three}, "=", int(three_case != "absent"))
     if three_case != "exceptional":
@@ -140,7 +143,7 @@ def build_h2_model(three_case, *, eligible_count=None, **kwargs):
         add("eligible-min", "M7b:small-support; Nielsen; M7a classical lemmas",
             "If K <= 1 then X <= 2U+2 <= 6, contradicting X >= 7.",
             {x(t): 1 for t in eligible}, ">=", 2,
-            literature=M7B_CLASSICAL_ASSUMPTION)
+            literature=(M7B_CLASSICAL_ASSUMPTION, M7B_NIELSEN_ASSUMPTION))
 
     # Both edge statements are general OPN necessities, attached to the
     # slice conservatively. In particular no claim that E2 is absent
@@ -250,5 +253,39 @@ def h2_abstract_point(model, k):
     point.update({"ch:"+name: value for name,value in {
         "B":k, "B1":k, "C":k, "C2":k, "DSfresh":k, "S":2*k,
         "T":1, "f":k, "e":2*k+1, "g":4, "O":7*k+5, "w":2*k+3,
+    }.items()})
+    return point
+
+
+def h2_zero_eligible_point(model, n):
+    """Integral phantom-free exceptional-3 family for K=0.
+
+    The default typed partition only. n is any odd integer >= 7.
+    The Euler exponent is one; neither nonordinary prime other than 3
+    is residue one. This is an aggregate LP witness, not an OPN.
+    """
+    if (not isinstance(model, H2Model) or model.three_case != "exceptional"
+            or model.eligible_count != 0 or model.types != tuple(partition())
+            or model.levels != (2, 3)):
+        raise ValueError("witness needs default exceptional-3 model with K=0")
+    if type(n) is not int or n < 7 or n % 2 != 1:
+        raise ValueError("n must be an odd integer >= 7")
+    c = classify(model.types, 7, 2, False)
+    d = classify(model.types, 3, n+1, False)
+    h = classify(model.types, 11, 4, False)
+    e = classify(model.types, 5, 1, True)
+    point = {}
+    for t, count, exponent_mass in ((c,n,2*n), (d,1,n+1),
+                                    (h,1,4), (e,1,1)):
+        point[x(t)] = count
+        point[mass(t)] = exponent_mass
+    for s,t,v,lev,prim in ((c,c,2*n,3,True), (c,d,n,3,False),
+                           (e,d,1,2,True), (d,h,4,None,False),
+                           (h,e,1,None,False)):
+        point[edge(s,t)] = v
+        point[residual(s,t) if lev is None else layer(s,lev,t,prim)] = v
+    point.update({"ch:"+name: value for name,value in {
+        "C":n, "C1":n, "CSS":n, "S":n, "T":1,
+        "f":n+1, "e":1, "g":4, "O":3*n+6, "w":n+3,
     }.items()})
     return point

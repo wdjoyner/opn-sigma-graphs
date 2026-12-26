@@ -1,0 +1,19 @@
+# M7b.1 author response to independent referee
+
+26 December 2026. Editor: David Joyner. Author: ChatGPT. Referee: Claude.
+PR #13, reviewed head `ddca4bd277a70ecad685bbc6090fb05804707d45`. Recommendation: accept with minor revisions. The referee found no mathematical error or implementation error affecting the genuine certificates. The PR remains unmerged. M7b.2, M7c and M8 have not been started.
+
+## Disposition of the six minor revisions
+
+1. **Scope gate.** Whitelist the valid row names for each case and tag, not just imported names. Unknown names and names from inapplicable slices are rejected even at zero weight in serialized records. The forged-relabel regression now expects a rejection without an xfail. As before, metadata checks cannot authenticate a record with arbitrary dishonest changes (including relabeling to another legitimate row); verification of provenance and coefficients remains necessary. Previous M7a/legacy scopes are unchanged.
+2. **Classical inputs.** The report explicitly records F(313)=3*181^2 and the referee's secondary-source verification of the coefficient-three Nagell result. The original was not reread. The example proves the square case occurs, not that two distinct prime sources exist on one fixed support. We do not assert the bound R<=2 is sharp without such an example.
+3. **Exceptional 3, k=0.** The referee's numerical LP diagnosis is strengthened to an exact four-type phantom-free family. See Section 7.2 of the design report, h2_zero_eligible_point and the exact base/direction tests. The five-type families are unchanged.
+4. **Nielsen.** The row omega-minimum is now an explicit imported premise, and eligible-min requires both Nielsen's minimum-omega result and the classical exclusions. Neither premise is used in the S-unit capacity certificate. Negative tests check that accepting only the case and classical assumption cannot authorize either Nielsen-dependent row.
+5. **Reproduction.** Prior author CI: 1,155 passed and one skipped on each of 3.10 and 3.12; independent local referee run: 1,155 passed and one skipped on Python 3.13. Separate referee tests: 41 passed and one expected failure prior to changes. The revised suite is run by the existing CI workflow.
+6. **Regressions.** Incorporated the editor-supplied test_restricted_h2_referee.py, with disclosed adaptations: remove the strict xfail, replace the vacuous ordinary-source assertion by a real prime-range check, localize optional SciPy/NumPy imports to numerical diagnostics (so exact tests still run without SciPy), qualify the numerical optimum and square-case comments. Replaced the author's old largely tautological arithmetic test with exact Eisenstein-pair identities and an explicit shared-support regression, F(7)=3*19, F(13)=3*61, F(2819)=19^4*61. These are arithmetic examples, not OPN realizations.
+
+## Additional mathematical review
+
+The referee independently reconstructed the original S-unit theorem and all 14 capacity certificates. Neither the referee's numerical bounded-f optima nor the large-support scans are promoted to proofs. The exact unbounded families remain limitations of the stated relaxation. The five-type family has an explicit arithmetic obstruction: a c-type source must have F(c)=3c' with c'>c, so a finite set of these labels cannot close. This is recorded as a research direction; no unproved general size-ordering row is installed.
+
+The referee consulted Nazarov's abstract and metadata but could not fetch the full PDF; neither author nor referee audited its computational proof. Singh's result remains external and unassumed. The possible target R<=6 for 3-free k<=3, the exact LTE budget and new ordering constraints for exceptional 3, and independent replay of Nazarov are proposed M7b.2 directions only. No new conjectural condition is added. No novelty priority claim is made.

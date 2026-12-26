@@ -33,7 +33,7 @@ We improve the application without changing the theorem:
 
 Summing over orientations gives R <= 2^k * 2^(8(k+1)+8) = 2^(9k+16). Repeated counting of s only increases the bound. This proves a uniform bound regardless of the identities of the k rational primes. For arbitrary H, k <= H+1, and k <= H if 3 is exceptional.
 
-For k=0, R=0 since F(s)>3 and v_3(F(s))<=1. For k=1, the classical M7a exclusions give R<=1 if 3 is absent and R<=2 otherwise. Indeed F(s)=r^a forces a=1 for prime s (the nontrivial solution of the cubic-power Nagell–Ljunggren equation has s=18); F(s)=3r^a forces a<=2 by the imported coefficient-three exclusion as in M7a. Each value has at most one source. F(s)=r and F(t)=3r cannot both hold for distinct odd prime sources: r divides (t-s)(t+s+1), the nonzero even difference has absolute value <2r and cannot be a multiple of odd r; the positive odd sum <3r must equal r. Hence t=s^2, impossible. The prime-power results, not just this last elementary argument, are necessary for the improved k=1 bounds.
+For k=0, R=0 since F(s)>3 and v_3(F(s))<=1. For k=1, the classical M7a exclusions give R<=1 if 3 is absent and R<=2 otherwise. Indeed F(s)=r^a forces a=1 for prime s (the nontrivial solution of the cubic-power Nagell–Ljunggren equation has s=18); F(s)=3r^a forces a<=2 by the imported coefficient-three exclusion as in M7a. Each value has at most one source. F(s)=r and F(t)=3r cannot both hold for distinct odd prime sources: r divides (t-s)(t+s+1), the nonzero even difference has absolute value <2r and cannot be a multiple of odd r; the positive odd sum <3r must equal r. Hence t=s^2, impossible. The prime-power results, not just this last elementary argument, are necessary for the improved k=1 bounds. The example F(313)=3*181^2 (both labels prime) shows the exponent-two possibility is genuine. It does not alone exhibit two distinct prime sources on a single fixed support, so sharpness of R<=2 is not claimed. The independent referee checked Nagell's coefficient-three result via a secondary source (Glasgow Math. J.), not the original paper; the M7a report records the citation chain and the separate quartic argument. The referee also noted that Dickson's classical finiteness for bounded omega gives qualitative finiteness; Nielsen supplies an explicit bound.
 
 Define B(k) to be 0 for k=0, 2 for k=1 (1 if 3 absent), and 2^(9k+16) for k>=2. For H>=1 choose R(H)=2^(9H+25); for H=0 choose 2. In particular:
 
@@ -95,7 +95,7 @@ The main new inequality is Y-X>=-B(k), with the maximum possible k if no residue
 
 All inequality multipliers are nonnegative integers. For fixed f, h2_finite_problem subtracts twice the fixed three-mass equality and adds twice the E2 count nonnegativities, giving -X>=-B(k)-2f. The test suite expands these multipliers independently in Fraction arithmetic and checks the objective, right-hand side, and failure for an unjustified one-unit improvement. It also checks refined partitions and preservation of previous rows and certificates. No floating point LP is required.
 
-Scope metadata: new rows identify case and residue slice via m7b:CASE:TAG:NAME. Elementary restrictions are conservatively marked restricted; imported rows additionally require either the classical-prime-power assumption or the Beukers–Schlickewei assumption. Scope-aware verification requires the exact case and optional residue count and theorem assumption, not merely some other M7 assumption. Serialized records require explicit acceptance of each assumption used by a nonzero multiplier. The previous M7a gate and IDs remain unchanged. Zero-weight rows retain metadata validation. This gate checks consistency of declared assumptions, not theorem truth or cryptographic provenance. No conjectural restriction is installed. Existing API remains unchanged; new API is additive.
+Scope metadata: new rows identify case and residue slice via m7b:CASE:TAG:NAME. Elementary restrictions are conservatively marked restricted; imported rows additionally require the relevant theorem assumptions. The omega-minimum row now explicitly requires Nielsen's 2015 omega>=10 premise, and eligible-min requires both Nielsen and the classical prime-power exclusions. The capacity certificate itself does not use either omega-minimum or eligible-min. A case/tag-specific whitelist rejects unknown or inapplicable M7b row names, even with zero weight; it rejects the referee's relabelled imported-row regression. Scope-aware verification requires the exact case and optional residue count and theorem assumption, not merely some other M7 assumption. Serialized records require explicit acceptance of each assumption used by a nonzero multiplier. The previous M7a gate and IDs remain unchanged. Zero-weight rows retain metadata validation. This gate checks consistency of declared assumptions, not theorem truth or cryptographic provenance. No conjectural restriction is installed. Existing API remains unchanged; new API is additive.
 
 ## 7. Explicit remaining unbounded family
 
@@ -111,9 +111,28 @@ For default types and levels, let n>=4 be any even integer. Use the following fi
 
 Nonzero edges: c->c=n, c->d=n, q->c=n, q->E=2n, E->q=1, d->q=2n-5, d->h=4, h->q=4, d->E=1. Ordinary edges are primitive layer 3 except c->d (nonprimitive layer 3); E->q is primitive layer 2; all remaining edges are residual. The aggregate CH variables are B=B1=C=C2=DSfresh=n, S=2n, T=1, f=n, e=2n+1, g=4, O=7n+5, w=2n+3; all other auxiliary coordinates vanish.
 
-Then H=2, X=2n, U=n, E2=0, A=3n+5, and Y=2n. Each positive-mass type has positive count. At n=4 all masses/edges meet their sign requirements; the difference between n=6 and n=4 gives an exact candidate homogeneous direction, with increment of X=4 and H unchanged. Each model row is affine, so the base point and homogeneous checks prove feasibility for all even n>=4, provided the exact regression checks pass. This direction by itself has exceptional mass without count; adding it to the base yields phantom-free points. The implementation tests both k=1,2 and the unrestricted residue-count slice, including very large n. This family does not claim feasibility in every subbranch (in particular k=0 or E2=1).
+Then H=2, X=2n, U=n, E2=0, A=3n+5, and Y=2n. Each positive-mass type has positive count. At n=4 all masses/edges meet their sign requirements; the difference between n=6 and n=4 gives an exact candidate homogeneous direction, with increment of X=4 and H unchanged. Each model row is affine, so the base point and homogeneous checks prove feasibility for all even n>=4, provided the exact regression checks pass. This direction by itself has exceptional mass without count; adding it to the base yields phantom-free points. The implementation tests both k=1,2 and the unrestricted residue-count slice, including very large n. This five-type family does not claim feasibility in every subbranch (in particular k=0 or E2=1). The independent referee verified its exact affine and homogeneous checks for k=1,2 and the unsplit model. A separate k=0 witness follows below.
 
 The family lacks individual labels, distinct-factor and multiplicative-order relations across labels, arithmetic equality for each actual divisor sum, full exponent-dependent cyclotomic layers, and multiplicative abundancy. A type self-edge is not a prime self-loop. Therefore it proves a limitation of the specified relaxation, not an arithmetic example of an odd perfect number. No numerical solver search or actual huge integer factorization is needed.
+
+### 7.1. Referee observation: size ordering
+
+For the five-type family, each c-type source supplies exactly one 3 and, in aggregate, one non-3 valuation to the c-type. Every such source must have at least one non-3 divisor, so these totals force exactly one each. Thus any actual realization would have F(c)=3c' with c' another c-type prime. But F(c)/3>c for c>1, contradicting the existence of a largest c in a finite nonempty set. This rules out realization of this particular family, not all feasible points or all OPNs. No new size-ordering row is installed; a valid refinement must distinguish these single-target chains from multifactor sources.
+
+### 7.2. Exact phantom-free exceptional-3 witness with k=0
+
+The independent referee's floating-point LP diagnostics returned unbounded for all exceptional-3 slices, including k=0. The following four-type family fills the gap with an exact witness for the default partition and levels (2,3). Let n>=7 be odd:
+
+| type | description | count | mass |
+|---|---|---:|---:|
+| c | ordinary residue 7 mod 12 | n | 2n |
+| d | exceptional 3 | 1 | n+1 |
+| h | other exceptional residue 11 mod 12 | 1 | 4 |
+| E | Euler residue 5 mod 12 | 1 | 1 |
+
+Nonzero edges: c->c=2n (primitive level 3), c->d=n (nonprimitive level 3), E->d=1 (primitive level 2), d->h=4 and h->E=1 (residual). All other edges vanish. The CH coordinates are C=C1=CSS=S=n, T=1, f=n+1, e=1, g=4, O=3n+6, w=n+3. All others vanish. Each positive-mass type has positive count; H=2, k=0, E2=1, X=U=n. All rows are affine, and the exact base n=7 and difference from n=7 to n=9 are checked in the tests. Thus the exceptional-3 k=0 slice is unbounded even without phantom mass in the points. The direction has phantom mass; no arithmetic realization is asserted. The family does not encode full factorization, layer or prime-label constraints.
+
+The referee's numerical results for the bounded-f slices agree with the upper bounds to the solver's relative tolerance. Those diagnostics alone do not prove exact attainment or LP optimality; no exact primal optimality certificate is claimed for those slices.
 
 ## 8. Literature and novelty assessment
 
@@ -130,4 +149,7 @@ The search found closely related work, but did not establish either that this sp
 
 See the new tests and notes/m7b-referee-packet.md. This PR is M7b.1: it supplies the core uniform bound, three-way H=2 split, small-support contradictions, exact certificates, and explicit unbounded families. It does not finish a comprehensive factor-chain or smooth-value classification. No M7c/M8 work.
 
-Repository base: merged PR #12, 09205e07b29e557156f5cb50409db847d6cecd24. Prerequisite files were retrieved, with relevant portions of long TeX drafts and reports examined; this is not a fresh line-by-line audit of the entire project. Local GitHub network access was unavailable; repository changes were made through GitHub and CI is the authoritative full-suite execution for this PR.
+Repository base: merged PR #12, 09205e07b29e557156f5cb50409db847d6cecd24. Prerequisite files were retrieved, with relevant portions of long TeX drafts and reports examined; this is not a fresh line-by-line audit of the entire project. Local GitHub network access was unavailable to the author; the initial CI on 3.10 and 3.12 had 1,155 passed and one skipped each. The independent referee reproduced 1,155 passed and one skipped locally on Python 3.13, and reported 41 passes and one strict xfail in the separate referee file. See the M7b.1 author response for changes to that file and the subsequent checks.
+
+
+See [M7b.1 referee response](m7b-1-referee-response.md) for the disposition of the six minor revisions. No M7b.2, M7c or M8 research is begun by this response.

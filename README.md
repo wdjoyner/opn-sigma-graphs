@@ -616,3 +616,9 @@ The exceptional-3 slice still admits integral phantom-free aggregate
 families with unbounded X. See the design report and
 [referee packet](notes/m7b-referee-packet.md). No unverified 2026
 preprint exclusion is installed.
+
+The [M7b.1 referee response](notes/m7b-1-referee-response.md) records the
+independent review and revisions. The zero-eligible exceptional-3 branch
+also has an exact phantom-free aggregate family, via
+`h2_zero_eligible_point`. The whitelist and explicit Nielsen assumptions
+harden the certificate gate; this is not record authentication.
