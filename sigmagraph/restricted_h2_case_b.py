@@ -170,7 +170,7 @@ def last(p,r):
     if (p+1 != 2*5**4 or not prime(11) or
             sum(pow(p,j,11) for j in range(10))%11 or phi3(11)%7):
         raise ValueError('invalid last witness')
-    return '5 divides e+1; 11 divides sigma(p^e); 7 divides F(11)'
+    return '25 divides e+1; 10 divides e+1; 11 divides sigma(p^e); 7 divides F(11)'
 
 
 def replay(r, limit, degree, grid, *, trace=False):
