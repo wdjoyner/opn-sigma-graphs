@@ -53,7 +53,10 @@ the two remaining labels of B. The two expansions at 1621 and
 32668561 force respectively the distinct sets {7,13,9631} and
 {7,13,1693,2309087647}. All are residue one. When all four of B
 are ordinary, the nine distinct labels in the union imply
-U>=7 if k<=2. For k=1, if both initial labels are ordinary,
+U>=7 if k<=2. These two full factor sets are the exact
+factorizations from M7b.3a (checked by chain_label_requirements),
+not the partial witness table of Section 3, which records only 7
+at 1621 and 32668561. For k=1, if both initial labels are ordinary,
 the second expansion forces eight labels unless 32668561 is
 nonordinary. If it is the sole eligible prime, the first
 expansion forces seven labels; 7 must be ordinary and forces
@@ -153,6 +156,31 @@ for each possible q. Exact fractions in the record are
 approximately 1.97166 and 1.96986. The comparison uses exact
 rational arithmetic; the displayed decimals are explanatory.
 This excludes the remaining k=1 branches conditional on R<=2.
+
+### Referee margin and sensitivity
+
+The installed proof retains the reviewed R<=2 premise, so X<=12.
+The referee observed that the same closure up to 200 and product
+argument would also work with any established bound R<=6, giving
+X<=16. Independently recomputing the exact rational products gives
+the following values (rounded solely for display):
+
+| Ordinary-label cutoff | Slots | q=1093 | q=398581 |
+|---:|---:|---:|---:|
+| 200 | 12 | 1.971661 | 1.969862 |
+| 200 | 16 | 1.999739 | 1.997915 |
+| 200 | 17 | 2.006274 | 2.004444 |
+| 150 | 12 | 2.006761 | 2.004930 |
+
+Thus 16 slots suffice but 17 do not with this envelope, and the
+weaker cutoff 150 does not close even with 12 slots. This does not
+establish that 200 is the least successful cutoff. The original
+12-slot proof has a margin from 2 of about 0.02834 or 0.03014.
+The referee also reports finding only 1093 among regular sources
+with sole support 398581 when checking powers through j<40.
+That bounded observation is not an exhaustive source-count proof
+and is not used to remove the classical import. No production
+premise, witness, or record is changed by these diagnostics.
 
 ## 5. k=2: excluding 5
 
@@ -299,6 +327,10 @@ A_i<2(1-T_i) in both cases. For orientation only:
 | No small ordinary | 1.744380 | 0.035432 | 1.808457 |
 | Some small ordinary | 1.791102 | 0.006284 | 1.802428 |
 
+The two bounds are approximately 9.58% and 9.88% below 2,
+respectively. This is slack in these particular upper envelopes,
+not a bound on the proximity of any actual odd perfect number.
+
 Hence I(N)<2 in every k=2 configuration, a contradiction.
 This completes the proposed f=6 result when combined with
 the k=0 and k=1 exclusions.
@@ -318,7 +350,15 @@ elementary contradiction. Thus a complete mathematical
 case split is not represented as a single unconditional
 LP row. Single-row certificates take the verified
 arithmetic theorems as premises, not LP derivations from
-earlier rows. The metadata gate is not authentication.
+earlier rows. The metadata gate is not authentication: it checks the
+required assumption subset, row identifiers and scope and the stated
+linear combination. It does not authenticate every field against
+the canonical model. In particular, extra hypotheses outside the
+accepted set (even a contradictory slice) need not be rejected;
+a modified relation can also pass if the resulting submitted linear
+combination still verifies. Such records must not be treated as
+certificates of the canonical arithmetic theorem. The referee
+confirmed these limitations; the gate semantics are unchanged.
 
 The source module stores only partial divisibility witnesses.
 The JSON contains the exact 88 small-label closures, two
@@ -333,8 +373,15 @@ reconstruction.
 Local standalone Python calculations checked the modular
 witnesses, replayed the finite graph and evaluated exact
 Fractions; an additional frozen-table JavaScript replay
-matched the recorded finite counts. No full integrated
-suite result is claimed until CI. Reproduction:
+matched the recorded finite counts. The reviewed head d81e13d4bdd2e35ba00df010f72024dff9b75d8c
+passed 1364 tests with one skipped and zero failures on both
+Python 3.10 and 3.12 in [CI run 51993164079](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51993164079).
+Claude independently reported the same counts on Python 3.13.18,
+confirmed both exact envelopes and all finite closure results,
+and recommended acceptance with minor revisions. The revised
+suite adds margin diagnostics and a lower bound on the number of
+un-truncated ordered assignments; its CI status is separate.
+Reproduction:
 
     python -m sigmagraph.restricted_h2_six
     python -m pytest tests/test_restricted_h2_six.py -q
