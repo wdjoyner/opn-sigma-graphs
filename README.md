@@ -781,3 +781,48 @@ changed relation when the submitted linear combination still verifies.
 Use canonical model rows and replay the arithmetic rather than treating
 arbitrary serialized rows as authenticated theorems.
 The f=2 branches remain partially reduced. No M7c or M8 work started.
+
+## M7b.3b.2: ordinary 3, Euler-5 exclusion
+
+The [design report](notes/m7b-3b-2-design-report.md) proposes
+a complete exclusion of the surviving residue-two Euler branch
+of M7b.3b, under H=2 and v3(N)=2. The preliminary cyclotomic
+argument forces 13 high and the other high prime r=1 mod15
+to supply the entire incoming 5-adic valuation, so 5^e divides
+its exponent plus one. Finite partial divisibility witnesses
+close eight small high-label branches and 25 fixed-support
+assignments obtained from 81 ordinary seed closures (nine
+additional seeds excluded directly). The remaining unbounded
+labels are covered by a disjoint four-slot and regular smooth
+tail upper envelope <2 (approximately 1.99110). No exponent
+cap or assumed residue modulo 3 of a primitive target is used.
+
+```python
+from sigmagraph.restricted_h2_ordinary_three_refined import (
+    record, verify_record, ordinary_three_refined_problem,
+)
+from sigmagraph.certificates import verify_certificate_record
+assert verify_record(record())
+m,c,b,w = ordinary_three_refined_problem()
+assert m.verify(c,b,w)
+assert verify_certificate_record(m.certificate_record(c,b,w),
+                                 accepted_assumptions=m.assumptions)
+```
+
+The [arithmetic record](notes/m7b-3b-2-arithmetic-record.json)
+and [referee packet](notes/m7b-3b-2-referee-packet.md) document
+the proof. The optional residue-two Euler absence row requires
+explicit acceptance of both M7b.3b and M7b.3b.2, Nielsen and
+the classical small-support exclusions, and preserves earlier
+rows and columns. The new proof conditional on Case A is
+elementary apart from exact finite replay; the prior reduction
+to that case uses the imports. Cases B and C receive further
+necessary restrictions but remain open. Nazarov is not a
+premise. Claude independently reproduced the mathematics and
+arithmetic and recommended acceptance with minor revisions;
+see the [author response](notes/m7b-3b-2-referee-response.md).
+The new row is redundant in k=0,1,3, informative in k=2 and
+the unsplit model. The optional verify_canonical_certificate
+helper checks the canonical single-row certificate with explicit
+assumption acceptance, without changing the generic scope gate.
+No M7c or M8 work.

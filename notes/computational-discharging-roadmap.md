@@ -186,3 +186,20 @@ abundance envelopes. No Nielsen needed and no classical bound
 for k=2. Subject to independent review. M7b.3b remains partial
 (f=2); next research increment may use the 5-adic cyclotomic
 chain in the surviving Euler-5 case. Do not start M7c or M8.
+
+### M7b.3b.2: Euler-5 exclusion (26 December 2026)
+
+Proposed after merged PR #17:
+[design report](m7b-3b-2-design-report.md),
+[arithmetic record](m7b-3b-2-arithmetic-record.json) and
+[referee packet](m7b-3b-2-referee-packet.md).
+For H=2,f=2, the Euler-5 configuration is excluded via
+the 61 and 13 reductions, exact concentration of the 5-adic
+valuation, finite cyclotomic/ordinary witnesses and a disjoint
+four-slot smooth-tail envelope. The optional Euler residue-one
+row is conditional on the reviewed earlier reductions and
+the new exact arithmetic. Case B (5 high) now has
+gcd(a+1,15)=1 at 5; Case C (7 present) with k=2 has only
+four necessary eligible ordered assignments. Both B and C
+remain unresolved. Further f=2 work requires independent
+review of this increment. No M7c/M8.

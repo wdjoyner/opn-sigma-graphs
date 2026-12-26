@@ -106,6 +106,7 @@ M7B3_VALUATIONS = {f: f"M7b.3: v3(N) = {f}" for f in (2,4,6)}
 M7B3_FOUR_PROOF = "M7b.3a exact f=4 factor-chain exclusion accepted"
 M7B3_SIX_ZERO_PROOF = "M7b.3a f=6 k=0 closure exclusion accepted"
 M7B3B_PROOF = "M7b.3b exact f=2 branch exclusions accepted"
+M7B3B2_PROOF = "M7b.3b.2 exact Euler-5 exclusion accepted"
 M7B3C_ONE_PROOF = "M7b.3c f=6 k=1 exclusion accepted"
 M7B3C_TWO_FIVE_PROOF = "M7b.3c f=6 k=2 exclusion of 5 accepted"
 M7B3C_TWO_PROOF = "M7b.3c f=6 k=2 complete exclusion accepted"
@@ -122,6 +123,19 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
         IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
     }.get(scope)
+    if identifier.startswith("m7b3b2:"):
+        parts = identifier.split(":")
+        if (len(parts)!=4 or parts[1]!="2"
+                or parts[2] not in ("all","0","1","2","3")
+                or parts[3]!="euler2-absent"):
+            raise ValueError("invalid M7b.3b.2 row identifier")
+        required = {M7B_CASES["ordinary"],M7B3_VALUATIONS[2],
+                    M7B3B_PROOF,M7B3B2_PROOF,M7B_CLASSICAL_ASSUMPTION,
+                    M7B_NIELSEN_ASSUMPTION}
+        if parts[2]!="all":
+            required.add(M7B_RESIDUES[int(parts[2])])
+        if scope!=IMPORTED_SCOPE:
+            raise ValueError("invalid M7b.3b.2 row scope")
     if identifier.startswith("m7b3c:"):
         parts = identifier.split(":")
         if len(parts)!=4 or parts[1]!="6":
