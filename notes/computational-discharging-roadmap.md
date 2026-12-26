@@ -154,3 +154,20 @@ f=2 with k=2 or 3 and f=6 with k=1 or 2; combine the forced labels,
 3-adic capacity and disjoint smooth-product bounds. Nazarov's
 reported exclusions remain external and unverified here.
 Do not start M7c/M8 in this increment.
+
+### M7b.3b: ordinary 3 (26 December 2026)
+
+Proposed after merged PR #15:
+[design report](m7b-3b-design-report.md),
+[arithmetic record](m7b-3b-arithmetic-record.json) and
+[referee packet](m7b-3b-referee-packet.md).
+For f=2 the elementary ordinary-5 exclusion and six exact
+branch replays force exactly one of 5 and7 to divide N, and
+restrict residue-two Euler to p=5,e>=9, with 3 not dividing e+1.
+The regular smooth-value tail uses per-node lower bounds for
+unknown support labels, and finite slots reserve forced pending
+labels without duplicating actual classes. Remaining f=2:
+p=5,e>=9 (exact 3- and 5-adic budgets), or residue-one Euler
+with 5 high or7 present. Complete f=2 exclusion is still open
+in the project. Independently review this increment before
+more f=2 work or M7b.3c (f=6). No M7c or M8 work.
