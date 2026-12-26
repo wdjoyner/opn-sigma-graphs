@@ -239,11 +239,15 @@ def test_parameter_sensitivity_is_documented():
     would NOT prove abundancy<2 for k=3, so the exact (2000, 9) pair is
     load-bearing and must stay pinned in the verifier.
     """
-    # Keep the known maximizing support\'s prefix product fixed.\n    # Changing L generally requires regenerating the whole finite prefix.\n    B3 = Fr(3207090523, 1969974000)
+    # Keep the known maximizing support's prefix product fixed.
+    # Changing L generally requires regenerating the whole finite prefix.
+    B3 = Fr(3207090523, 1969974000)
     assert B3 / (1 - my_tail(3, 2000, 9)) < 2
     assert B3 / (1 - my_tail(3, 2000, 12)) > 2
     assert B3 / (1 - my_tail(3, 2000, 6)) > 2
-    # A smaller tail at L=4000 is promising, not a new certificate.\n    assert B3 / (1 - my_tail(3, 4000, 9)) < 2\n    assert B3 / (1 - my_tail(3, 1000, 9)) > 2
+    # A smaller tail at L=4000 is promising, not a new certificate.
+    assert B3 / (1 - my_tail(3, 4000, 9)) < 2
+    assert B3 / (1 - my_tail(3, 1000, 9)) > 2
 
 
 # --------------------------------------------------------------------------
