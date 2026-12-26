@@ -147,3 +147,25 @@ def test_smaller_cutoff_does_not_imply_exclusion():
     _,leaves=m.replay((13,19),100)
     # At least one retained leaf has a different or undetermined high label.
     assert any(not any(t in (23,29) and v==m.HIGH for t,v in leaf['status']) for leaf in leaves)
+
+
+def test_secondary_paper_proof_arithmetic():
+    # The report gives the deductions; this checks only the numerical
+    # premises, not the coverage of those deductions.
+    for q,targets in ((31,(3,331)),(331,(3,7,5233))):
+        assert trial_factors(q*q+q+1)==Counter(targets)
+    assert trial_factors(62)==Counter((2,31))
+    assert trial_factors(14)==Counter((2,7))
+    assert trial_factors(98)==Counter((2,7,7))
+    # Case B: Euler 61, high residue-one prime 31 or 331;
+    # then high 97 with 13 and 61 ordinary.
+    base=abundance(3,2)*abundance(5,4)*abundance(13,2)
+    B1=base*abundance(61,1)*abundance(31,4)
+    B2=base*abundance(61,1)*abundance(31,2)*abundance(331,4)
+    B3=base*abundance(61,2)*abundance(97,4)
+    assert B1==Fraction(298124882,145231125)>2
+    assert B2==Fraction(3761292034082,1826833809125)>2
+    assert B3==Fraction(69861591041,34795658125)>2
+    # Case C, k=3, Euler 61 and the two high primes 31 and 19.
+    C=abundance(3,2)*abundance(13,2)*abundance(61,1)*abundance(31,4)*abundance(7,2)*abundance(19,4)
+    assert C==Fraction(262550300210,130162330753)>2
