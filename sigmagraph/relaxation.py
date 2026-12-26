@@ -10,7 +10,8 @@ from dataclasses import asdict, dataclass
 from enum import Enum
 from fractions import Fraction
 
-from .certificates import _rational, verify_sparse_certificate
+from .certificates import (_rational, verify_sparse_certificate, _check_scoped_row,
+                           RESTRICTED_SCOPE, IMPORTED_SCOPE)
 from .vertex_types import (partition, classify, edge_exclusion_reason,
                     primitive_exclusion, nonprimitive_exclusion)
 
@@ -20,6 +21,8 @@ class Scope(str, Enum):
     OPN = "opn_necessary_condition"
     NORMALIZATION = "model_normalization"
     CONJECTURAL = "conjectural"
+    RESTRICTED = RESTRICTED_SCOPE
+    IMPORTED = IMPORTED_SCOPE
 
 
 @dataclass(frozen=True)
@@ -179,6 +182,8 @@ class LPModel:
         Omitted rows have zero multiplier.  This proves a linear implication
         only; mathematical provenance and partition coverage require review.
         Conjectural premises are rejected unless explicitly requested.
+        Restricted/imported rows are usable only in a model whose
+        declared assumptions include the corresponding opt-in.
         """
         c = self.vector(objective)
         lookup = self.row_index
@@ -188,6 +193,8 @@ class LPModel:
                 raise ValueError(f"unknown row: {identifier}")
             row = lookup[identifier]
             w = _rational(value)
+            _check_scoped_row(row.scope, row.hypotheses, self.assumptions,
+                              self.assumptions, w)
             if not w:
                 continue
             if row.scope == Scope.CONJECTURAL and not allow_conjectural:

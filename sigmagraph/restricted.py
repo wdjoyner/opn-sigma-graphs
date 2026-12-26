@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 
 from sympy import isprime
 
+from .certificates import RESTRAINED_ASSUMPTION, OZ_ASSUMPTION
 from .clayton_hansen import ClaytonHansenModel
 from .petrosian import petrosian_problem
 from .relaxation import ConstraintRow, Scope, edge, layer, mass, residual, x
@@ -42,9 +43,9 @@ class RestrainedModel(ClaytonHansenModel):
 
     @property
     def assumptions(self):
-        extra = ("H=1; the unique exceptional nonspecial prime is 3",)
+        extra = (RESTRAINED_ASSUMPTION,)
         if self.published_bound:
-            extra += ("Ochem–Zelinsky Theorem 1 imported as literature result",)
+            extra += (OZ_ASSUMPTION,)
         return super().assumptions + extra
 
 
@@ -75,9 +76,14 @@ def build_restrained_model(*, published_bound=False, **kwargs):
     rows = []
     idx = model.index
 
-    def add(identifier, lemma, why, terms, relation=">=", rhs=0):
-        rows.append(ConstraintRow(identifier, lemma, Scope.OPN,
-                    model.assumptions, why, len(model.variables),
+    def add(identifier, lemma, why, terms, relation=">=", rhs=0,
+            scope=Scope.RESTRICTED):
+        # Do not attach the optional imported theorem to the reconstructed
+        # slice rows: the two premises have independent scope gates.
+        hypotheses = tuple(h for h in model.assumptions
+                           if h != OZ_ASSUMPTION or scope == Scope.IMPORTED)
+        rows.append(ConstraintRow(identifier, lemma, scope,
+                    hypotheses, why, len(model.variables),
                     tuple((idx[k], v) for k, v in terms.items() if v),
                     relation, rhs))
 
@@ -105,7 +111,8 @@ def build_restrained_model(*, published_bound=False, **kwargs):
         add(BOUND_ROW, "Ochem–Zelinsky:Theorem 1",
             "Imported published preprint lower bound on the exponent of 3; "
             "the factor-chain proof is not executed here.",
-            {mass(t): 1 for t in three}, ">=", PUBLISHED_MIN_EXPONENT)
+            {mass(t): 1 for t in three}, ">=", PUBLISHED_MIN_EXPONENT,
+            scope=Scope.IMPORTED)
     return replace(model, rows=model.rows + tuple(rows))
 
 

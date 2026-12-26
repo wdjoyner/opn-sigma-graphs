@@ -34,3 +34,9 @@ The full Ochem–Zelinsky factor-chain proof and threshold computation are
 not replicated. The threshold is an optional imported result; no upper
 bound is assumed. H=2 and the new capacity couplings remain subsequent
 stages. No nonexistence or novelty claim.
+
+
+After the first referee review, inspect notes/m7a-referee-response.md and
+ tests/test_restricted_scopes.py for the scope gates. In particular verify
+that the optional imported theorem is not needed for the capacity certificate
+and that the record verifier rejects nonzero scoped weights without caller assent.

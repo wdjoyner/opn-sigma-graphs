@@ -97,7 +97,11 @@ def test_record_and_optional_literature_premise():
     assert BOUND_ROW not in w
     assert m.verify(c,b,w)
     record = m.certificate_record(c,b,w)
-    assert verify_certificate_record(record)
+    from sigmagraph.certificates import RESTRAINED_ASSUMPTION
+    with pytest.raises(ValueError, match="acceptance"):
+        verify_certificate_record(record)
+    assert verify_certificate_record(
+        record, accepted_assumptions=(RESTRAINED_ASSUMPTION,))
     assert BOUND_ROW not in build_restrained_model().row_index
 
 

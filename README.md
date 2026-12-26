@@ -575,6 +575,9 @@ v_3(N) is opt-in; no upper bound or huge-power enumeration is used.
 from sigmagraph.restricted import restrained_capacity_problem, abstract_point
 m, c, b, w = restrained_capacity_problem()
 assert m.verify(c, b, w)
+from sigmagraph.certificates import verify_certificate_record, RESTRAINED_ASSUMPTION
+record = m.certificate_record(c, b, w)
+assert verify_certificate_record(record, accepted_assumptions=(RESTRAINED_ASSUMPTION,))
 assert m.is_feasible(abstract_point(m, 10))  # abstract LP point only
 ```
 
@@ -582,3 +585,8 @@ See [the design report](notes/m7-design-report.md) and
 [referee packet](notes/m7-referee-packet.md). The explicit unbounded
 family shows that this relaxation alone cannot bound X by H. H=2 and
 additional capacity refinements are deferred to M7b and M7c.
+
+The M7a record verifier rejects nonzero restricted or imported multipliers
+without explicit acceptance of the respective assumptions. See
+[author response](notes/m7a-referee-response.md). The external Singh
+formalization is not an installed premise.

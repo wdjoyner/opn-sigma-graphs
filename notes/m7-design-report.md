@@ -1,6 +1,6 @@
 # M7 design report — Stage M7a (restrained case)
 
-Status: proposed for independent review, not a nonexistence proof. Base:
+Status: revised after independent referee recommendation of minor revisions; not a nonexistence proof. Base:
 `6980289c24aee76341eec2d2062eabd66670be4a` (merged PR #11). This stage preserves M0–M6.1
 and does not implement M7b, M7c, or M8.
 
@@ -18,16 +18,30 @@ and does not implement M7b, M7c, or M8.
   not a reconstruction from the numerical experiments in that manuscript.
 - M. Bennett and A. Levin, [The Nagell–Ljunggren equation via Runge's
   method](https://arxiv.org/abs/1312.4037), Proposition 1.
-  For the other classical equation, see T. Nagell (1920), *Des équations
-  indéterminées x²+x+1=yⁿ et x²+x+1=3yⁿ*, and P. Ribenboim,
-  *My Numbers, My Friends*, result (3.4)(b).
+  See also Y. Bugeaud and P. Mihăilescu, *On the Nagell–Ljunggren equation*,
+  Math. Scand. 101 (2007), 177–183, [DOI](https://doi.org/10.7146/math.scand.a-15038),
+  Theorem NL. Theorem 2 of that paper is a reduction for the unweighted
+  equation, not by itself a statement of the coefficient-3 exclusion.
+  For the latter use T. Nagell, *Des équations indéterminées
+  x²+x+1=yⁿ et x²+x+1=3yⁿ*, Norsk Mat. Forenings Skr. ser. I no. 2,
+  14 pp. (1920 in Bugeaud–Mihăilescu's bibliography, also cited as
+  1921); P. Ribenboim, *My Numbers, My Friends*, result (3.4)(b);
+  and M. A. Bennett and G. Walsh, *The Diophantine equation
+  b²X⁴−dY²=1*, Proc. Amer. Math. Soc. 127 (1999), Theorem 1.2,
+  [author copy](https://www.math.ubc.ca/~bennett/paper15.pdf).
 - P. Ochem and M. Rao (2014), *On the number of prime factors of an odd
   perfect number*, Lemma 3; J. Zelinsky (2018), A48, Lemma 2.
 - P. Nielsen (2015), *Odd perfect numbers, Diophantine equations, and upper
   bounds*: omega >= 10.
 - S. Singh, [formalization of the restrained case](https://github.com/savirsingh/restrained-odd-perfect-numbers).
-  Reports elimination of H=1 entirely. Not independently audited here;
-  it is not a premise in the code. No novelty claim is made.
+  Reports elimination of H=1 entirely. The independent referee inspected
+  the repository's README, paper, final Lean statements and axiom report;
+  no build or dependency audit was performed. The reported 630 native
+  integer comparisons depend on the Lean compiler/runtime. This is a
+  self-published, AI-assisted and unrefereed result, with no independent
+  replication identified by the referee. We do not accept it as a premise.
+  If established, the slice is empty for actual OPNs but remains a useful
+  relaxation benchmark. No novelty claim is made.
 
 Use companion-paper notation: p is the Euler prime, exponent e=1 mod 4;
 X counts nonspecial primes of exact exponent 2; H counts nonspecial
@@ -59,12 +73,22 @@ represented by M3. The following stronger facts use classical arithmetic.
 
 1. F(s) cannot be a proper power of a prime for prime s: the classified
    positive solution x>1 of x²+x+1=y^t, t>1, is x=18, y=7, t=3
-   (Nagell–Ljunggren, n=3). Also F(s)=3 r^t is impossible for t>=3
-   by Nagell's theorem on x²+x+1=3y^t, x,y>1. These are imported
-   Diophantine theorems, not established by bounded scans. The original
-   1920 paper was not inspected; the latter theorem was checked against
-   secondary references. A citation to a general Nagell–Ljunggren
-   reduction alone would not justify this step.
+   (Nagell–Ljunggren, n=3; Theorem NL of Bugeaud–Mihăilescu).
+   For F(s)=3r^t, t>=3, split by the prime divisors of t. If an odd
+   prime ell divides t, set y=r^(t/ell) and use Nagell's exclusion of
+   x²+x+1=3y^ell for x,y>1 and ell an odd prime (as reported in
+   secondary references). Otherwise t is a power of two >=4. Put
+   y=r^(t/4). Then x²+x+1=3y⁴ implies x=1 mod 3, so
+   Z=(2x+1)/3 is a positive integer, and 4y⁴−3Z²=1. Bennett–Walsh
+   Theorem 1.2 applies since b=2 and d=3 are squarefree integers >1.
+   The solution (y,Z)=(1,1) exhausts the positive solutions, contrary
+   to y>1. This closes the quartic case raised by the referee.
+   For example, 313²+313+1=3*181² with both primes, so exponent two
+   cannot be excluded. These are imported theorems, not proved by
+   bounded scans. The author inspected Theorem NL, the statement and
+   proof of Bugeaud–Mihăilescu Theorem 2, and Bennett–Walsh Theorem 1.2.
+   Nagell's original paper remains uninspected; Ribenboim (3.4)(b)
+   is a secondary statement of the full exclusion.
 2. F(a)=r and F(b)=3r cannot occur for distinct odd primes a,b.
    Indeed a<r and b<2r, and r divides (b-a)(b+a+1).
    The nonzero even difference has absolute value <2r and cannot be a
@@ -148,6 +172,19 @@ The resulting objective is 2q-X with lower bound -2. All inequality
 multipliers are nonnegative. The optional external exponent lower bound
 is not used by this certificate.
 
+After referee review, slice rows use restricted_opn_necessary_condition
+and the optional bound uses imported_literature_result. The minimum-omega
+row is conservatively marked as a slice row although its premise is
+general. The optional imported premise is not attached to the other
+slice rows. Model verification checks that a model declares the
+necessary assumptions. Serialized verification defaults to rejecting any
+nonzero multiplier on either new scope unless the caller explicitly
+passes the required assumptions. The declarations must occur in both the
+row hypotheses and the record assumptions. The slice certificate does
+not require acceptance of the imported bound even if present in the
+model. Existing scopes and the seven previously committed certificates
+are unchanged. This is a scope gate, not a provenance/authenticity check.
+
 ## 4. Explicit limitation: unbounded X even at H=1
 
 For the default typed partition use four active types q0 (ordinary
@@ -199,9 +236,14 @@ factor-tree search is not. Factorization identities from Petrosian show that
 local image capacity is not simply a distinct-neighbor count:
 F(521)=31²*283 and F(119747)=31*307*1506721. The largest Phi5 factors
 of 24979 and 44491 coincide at 363731, so injectivity of that map
-cannot be assumed. The reported square-full F(s) counterexample
-on Ochem's project page has an exact product tested here; the
-regression does not independently prove primality of its huge source.
+cannot be assumed. The square-full F(s) example listed on Ochem's project page
+settles Question 9 of the arXiv version; it is not a counterexample
+to a theorem or attributed solely to Ochem. The referee notes that at
+least four people found the same example. The independent tests prove
+primality by a recursive full n−1 factorization and modular witnesses
+and check the product. There are five distinct prime factors, so the
+two-prime square-full shape subsequently requested on the page is
+not settled by this example.
 These examples are not OPN realizations.
 
 M7b should first distinguish 3 absent, 3 ordinary, and 3 exceptional.
@@ -211,6 +253,28 @@ automatically generalize because additional exceptional targets
 allow mixed-prime F(s) products. Neither the huge lower exponent
 bound nor the exclusion of residue-two Euler primes is asserted
 for H=2 without a new argument.
+
+The referee suggests the following agenda (not new implemented rows).
+Call an ordinary source regular if F(s) is supported entirely on 3,
+the Euler prime and the exceptional nonspecial primes; otherwise it
+sends a valuation unit to an ordinary residue-one target. Writing R
+for the count of regular sources, the same counting argument gives
+X <= 2U+R <= 2*v3(N)+R. A uniform bound R(H) may follow from S-unit
+theory: in Q(zeta_3), both (s-zeta_3)/(s-zeta_3²) and
+(zeta_3-zeta_3²)/(s-zeta_3²) are units outside prime ideals above the
+allowed rational primes (include 3), and the first minus the second
+is 1. The first ratio is injective in s. There are at most 2(H+2)
+such prime ideals, so a uniform S-unit solution-count theorem would
+give R(H) independent of exponent sizes. The exact source, hypotheses
+and explicit constant must be checked in M7b before encoding a row.
+This would bound X for 3 absent or ordinary but not when v3 is
+unbounded; it does not establish a linear bound in H. For H=2 and
+3 absent, if both exceptional primes are 2 mod 3, the Euler prime
+must be 1 mod 3 (otherwise 3 divides p+1); every ordinary F(s) then
+is a power of that Euler prime. By the prime-power exclusion and
+injectivity there is at most one ordinary prime, contradicting omega>=10.
+This short argument is recorded as a referee direction, not an M7b
+implementation. The remaining H=2 branches need new work.
 
 M7c should investigate exponent-four image targets and their
 Phi3/Phi5 interactions, joint use of single-factor targets and
@@ -224,6 +288,8 @@ A uniform inequality remains open in this project. The companion toy LP already 
 Run python -m pytest tests/test_restricted.py -q and python -m pytest -q.
 The exact certificate is constructed deterministically by
 restrained_capacity_problem(); verify using model.verify and
-model.certificate_record / verify_certificate_record.
+model.certificate_record / verify_certificate_record(record,
+accepted_assumptions=(RESTRAINED_ASSUMPTION,)). Import the assumption
+identifier from sigmagraph.certificates.
 The GitHub Actions workflow covers Python 3.10 and 3.12.
 No local full-repository run is claimed. See the referee packet.
