@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "degree": 10,
+  "scale": 1000000,
+  "elementary": [
+    "20191/10075",
+    "494/245"
+  ],
+  "cases": [
+    {
+      "name": "euler2-not5",
+      "k": 2,
+      "euler_two": true,
+      "cutoff": 1000,
+      "nodes": {
+        "absent": 99,
+        "budget": 89,
+        "lower": 7,
+        "nodes": 776,
+        "pending": 166,
+        "upper": 49
+      },
+      "survivors": []
+    },
+    {
+      "name": "euler5-exp1",
+      "k": 2,
+      "euler_two": true,
+      "cutoff": 2000,
+      "nodes": {
+        "absent": 1225,
+        "lower": 23,
+        "nodes": 4617,
+        "pending": 995,
+        "upper": 140
+      },
+      "survivors": []
+    },
+    {
+      "name": "euler1-k2-ordinary5",
+      "k": 2,
+      "euler_two": false,
+      "cutoff": 300,
+      "nodes": {
+        "absent": 2,
+        "lower": 5,
+        "nodes": 11
+      },
+      "survivors": []
+    },
+    {
+      "name": "euler1-k3-ordinary5",
+      "k": 3,
+      "euler_two": false,
+      "cutoff": 300,
+      "nodes": {
+        "absent": 2,
+        "lower": 4,
+        "nodes": 10
+      },
+      "survivors": []
+    },
+    {
+      "name": "euler1-k2-no5no7",
+      "k": 2,
+      "euler_two": false,
+      "cutoff": 300,
+      "nodes": {
+        "absent": 1181,
+        "budget": 147,
+        "capacity": 26,
+        "nodes": 4677,
+        "pending": 965,
+        "upper": 381
+      },
+      "survivors": []
+    },
+    {
+      "name": "euler1-k3-no5no7",
+      "k": 3,
+      "euler_two": false,
+      "cutoff": 300,
+      "nodes": {
+        "absent": 1560,
+        "capacity": 37,
+        "nodes": 6505,
+        "pending": 1481,
+        "upper": 685
+      },
+      "survivors": []
+    }
+  ]
+}
