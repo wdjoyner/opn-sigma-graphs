@@ -701,3 +701,41 @@ and [independent referee packet](notes/m7b-3a-referee-packet.md).
 The new rows are explicitly valuation-scoped, retaining prior rows and
 columns. Nazarov's reported results are not premises; the manuscript
 and supplements were not accessible. No M7c/M8 work is started.
+
+## M7b.3b: ordinary 3, disjoint finite/analytic abundance bounds
+
+The [M7b.3b design report](notes/m7b-3b-design-report.md) gives partial
+exclusions for H=2 and v3(N)=2. Prime 5 cannot be ordinary, and exactly
+one of 5 and 7 must divide N. If the Euler prime is 2 mod 3, it must
+be 5 and its exponent is at least nine, with 3 not dividing e+1.
+The other Euler residue remains open. In particular, we do not claim
+a complete f=2 exclusion.
+
+The proof separates unprocessed labels into finite nonordinary,
+ordinary residue-one and irregular residue-two slots and a regular
+residue-two smooth-value tail. Unknown support labels are bounded
+by monotone lower labels and exact rational geometric sums. Pending
+forced labels share the finite slots, and the actual regular and
+finite-slot classes are disjoint. No exceptional exponent cap is used.
+
+```python
+from sigmagraph.restricted_h2_ordinary_three import (
+    two_record, verify_two_record, build_ordinary_three_model,
+    ordinary_three_problem,
+)
+from sigmagraph.certificates import verify_certificate_record
+assert verify_two_record(two_record())
+m,c,b,w = ordinary_three_problem("euler2-minexp")
+assert m.verify(c,b,w)
+assert verify_certificate_record(m.certificate_record(c,b,w),
+                                 accepted_assumptions=m.assumptions)
+m = build_ordinary_three_model(eligible_count=3)  # 7 required
+```
+
+See the [arithmetic record](notes/m7b-3b-arithmetic-record.json)
+and [referee packet](notes/m7b-3b-referee-packet.md). The optional
+model retains all M7b.3a rows and columns. Nielsen and the reviewed
+classical small-support exclusions are explicit assumptions for
+the computed restrictions. The ordinary-5 exclusion is elementary.
+Nazarov's reported full exclusions are not premises. No M7b.3c,
+M7c or M8 work is included.
