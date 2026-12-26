@@ -154,7 +154,7 @@ The proof includes H=0,1 as well as H=2, since the C_k envelope pads
 up to three nonordinary primes. It does not establish H>=3 when 3
 divides N, and does not establish the stronger reported H>=6.
 
-The JSON summary `m7b-2-three-free-certificate.json` can be regenerated:
+The JSON summary `m7b-2-three-free-arithmetic-record.json` can be regenerated:
 
     python -m sigmagraph.restricted_h2_refined
 

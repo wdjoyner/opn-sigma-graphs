@@ -4,7 +4,7 @@ Editor: David Joyner. Author: ChatGPT. Independent referee: Claude.
 
 Please independently referee the M7b.2 pull request (branch
 m7b-2-smooth-abundancy) against merged PR #13. Read
-notes/m7b-2-design-report.md, notes/m7b-2-three-free-certificate.json,
+notes/m7b-2-design-report.md, notes/m7b-2-three-free-arithmetic-record.json,
 sigmagraph/restricted_h2_refined.py, the changes to certificates.py,
 and tests/test_restricted_h2_refined.py.
 

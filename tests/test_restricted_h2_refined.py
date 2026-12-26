@@ -79,7 +79,7 @@ def test_exact_tail_and_record():
         count=sum(v/r**j for j,v in enumerate(a))-1
         want=count*F(2001,4000000)+2*(F(5,3)**k-sum(a))
         assert want==t==tail_sum_bound(k)
-    p=Path(__file__).resolve().parents[1]/"notes/m7b-2-three-free-certificate.json"
+    p=Path(__file__).resolve().parents[1]/"notes/m7b-2-three-free-arithmetic-record.json"
     rec=json.loads(p.read_text())
     assert rec==three_free_abundancy_record()
     assert verify_three_free_abundancy_record(rec)
