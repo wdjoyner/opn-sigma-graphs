@@ -187,7 +187,10 @@ and explanatory decimal upper bounds are
 Only exact Fraction comparisons are used. This excludes the
 all-large complement, uniformly in p and all exponents.
 Neither the degree nor the label cutoff is a mathematical
-cutoff on possible values of N.
+cutoff on possible values of N. The independent referee also
+verified that the r=61 envelope closes with seven finite slots
+(in place of five), so that exclusion is not sensitive to the
+7-to-5 slot reduction. The five-slot bound remains pinned.
 
 ## 5. Finite disjunction for p, including labels beyond L
 
@@ -239,6 +242,10 @@ trial-prime-tested and modularly verified) are
     7668337 -> 801337
     3605102401 -> 20447827, 211868695963.
 
+The first extra witness is partial: F(7668337) =
+3 * 801337 * 24460537. The second lists every non-3 prime
+factor, with F(3605102401) = 3 * 20447827 * 211868695963.
+The referee verified both complete factorizations independently.
 These close otherwise open branches; the largest Euler
 candidate is 4639357996981. Neither factor threshold limits
 possible labels in the mathematical argument. If missing
@@ -297,9 +304,18 @@ are untouched. Negative tests change scope, metadata,
 witnesses, and remove a witness; a smaller label cutoff
 retains an unresolved branch. The full trace is available
 for independent reimplementation, not required as a trusted
-input. The local standalone module and tests passed
-(6 passed on Python 3.13); DNS prevented a local clone,
-so integrated Python 3.10/3.12 results must be read from CI.
+input. The local standalone module and author tests passed
+(6 passed on Python 3.13). The independent referee reproduced
+the full trace, candidate lists and exact arithmetic at reviewed
+head 4cccc86a2048fed25c63973d8f3daee2c4509c4b. The referee
+reported 1637 passed, 1 skipped on each of Python 3.10.20,
+3.12.3 and 3.13.18 (including 74 independent tests). GitHub
+Actions run 52016152317 for that reviewed head completed
+successfully on Python 3.10 and 3.12. Following the minor
+revisions, both author and referee tests passed together
+locally (80 passed on Python 3.13.5). The integrated CI for
+the revised head is separate from that for the reviewed head.
+See [referee response](m7b-3b-4-referee-response.md).
 PR #19 was confirmed merged, and Actions run 52013255966
 reported success for final head e0f8e9a24503a6b82e74eacf3d44e290ca01ecad.
 The manuscript and preceding reports were consulted in relevant
