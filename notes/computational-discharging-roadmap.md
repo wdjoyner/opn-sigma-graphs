@@ -171,3 +171,18 @@ p=5,e>=9 (exact 3- and 5-adic budgets), or residue-one Euler
 with 5 high or7 present. Complete f=2 exclusion is still open
 in the project. Independently review this increment before
 more f=2 work or M7b.3c (f=6). No M7c or M8 work.
+
+### M7b.3c: exceptional 3, f=6 (26 December 2026)
+
+Proposed after merged PR #16:
+[design report](m7b-3c-design-report.md),
+[arithmetic record](m7b-3c-arithmetic-record.json) and
+[referee packet](m7b-3c-referee-packet.md).
+Complete proposed H=2,f=6 exclusion: k=0 from reviewed M7b.3a;
+k=1 via the unique eligible label, finite witness graph and
+classical R<=2 count; k=2 via absence of5 and7, finite support
+disjunctions, 1236 assignments and two exact rational disjoint
+abundance envelopes. No Nielsen needed and no classical bound
+for k=2. Subject to independent review. M7b.3b remains partial
+(f=2); next research increment may use the 5-adic cyclotomic
+chain in the surviving Euler-5 case. Do not start M7c or M8.
