@@ -219,3 +219,18 @@ open with high residue-one label 13 or61; Case C k=3 remains
 open with a partial Euler-61 disjunction. Further f=2 work
 requires independent review of this increment. No new typed
 rows, M7c or M8.
+
+
+### M7b.3b.4: Case B, high residue-one prime 13 or61 (26 December 2026)
+
+Proposed complete conditional exclusion of Case B, pending independent
+referee review. The exact 5-adic budget excludes positive contributions
+from high61, without assuming Euler supplies a positive valuation at
+the outset. Uniform all-large envelopes and finite ordinary-seed
+closures reduce the unknown Euler label to 39/70 candidates, all
+excluded by ordinary chains or the final p=1249 cyclotomic witness.
+See [design report](m7b-3b-4-design-report.md) and
+[referee packet](m7b-3b-4-referee-packet.md). No exponent cap,
+new typed-model row, Nazarov or Singh premise. Case C k=3
+(M7b.3b.5) remains open and should begin only after review.
+M7b.4, M7c and M8 are not begun.
