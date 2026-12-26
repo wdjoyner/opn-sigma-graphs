@@ -10,6 +10,7 @@ from sigmagraph import restricted_h2_case_c_three as m
 
 EXPECTED = (51,19,35,69,29,5,17,1)
 
+
 def abundance(q,a=2):
     return F(q**(a+1)-1,(q-1)*q**a)
 
