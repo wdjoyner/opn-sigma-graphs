@@ -102,6 +102,10 @@ M7B_CLASSICAL_ASSUMPTION = "M7a classical prime-power exclusions accepted"
 M7B_NIELSEN_ASSUMPTION = "Nielsen 2015: omega(N) >= 10 imported"
 M7B2_ABUNDANCY_ASSUMPTION = "M7b.2 exact smooth-support abundancy exclusion accepted"
 
+M7B3_VALUATIONS = {f: f"M7b.3: v3(N) = {f}" for f in (2,4,6)}
+M7B3_FOUR_PROOF = "M7b.3a exact f=4 factor-chain exclusion accepted"
+M7B3_SIX_ZERO_PROOF = "M7b.3a f=6 k=0 closure exclusion accepted"
+
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
                       identifier=""):
@@ -114,6 +118,38 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
         IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
     }.get(scope)
+    if identifier.startswith("m7b3:"):
+        parts = identifier.split(":")
+        if (len(parts) != 4 or parts[1] not in ("2","4","6")
+                or parts[2] not in ("all","0","1","2","3")
+                or parts[1] != "2" and parts[2] == "3"):
+            raise ValueError("invalid M7b.3 row identifier")
+        _, f_string, tag, name = parts
+        f = int(f_string)
+        case = "ordinary" if f == 2 else "exceptional"
+        required = {M7B_CASES[case], M7B3_VALUATIONS[f]}
+        if tag != "all":
+            required.add(M7B_RESIDUES[int(tag)])
+        names = {"three-mass","three-target","three-no-other","target-count"}
+        expected = RESTRICTED_SCOPE
+        if f in (2,6):
+            names.add("nonordinary-chain")
+        if f == 2:
+            names.add("euler-two-chain")
+        if f == 4:
+            names.add("four-exclusion")
+        if f == 6 and tag == "0":
+            names.add("six-zero-exclusion")
+        if name not in names:
+            raise ValueError("unknown M7b.3 row name for this slice")
+        if name == "four-exclusion":
+            expected = IMPORTED_SCOPE
+            required.update((M7B3_FOUR_PROOF,M7B_CLASSICAL_ASSUMPTION,
+                             M7B_NIELSEN_ASSUMPTION))
+        if name == "six-zero-exclusion":
+            required.add(M7B3_SIX_ZERO_PROOF)
+        if scope != expected:
+            raise ValueError("invalid M7b.3 row scope")
     if identifier.startswith("m7b:"):
         parts = identifier.split(":")
         if (len(parts) != 4 or parts[1] not in M7B_CASES

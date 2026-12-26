@@ -665,3 +665,39 @@ available with `smallest_source=True` in
 `build_h2_refined_model("exceptional", eligible_count=0)` (also k=1).
 The original benchmark remains the default. Exact modified phantom-free
 families survive both cuts; these are LP witnesses, not OPNs.
+
+## M7b.3a: small 3-adic valuations
+
+The [M7b.3a design report](notes/m7b-3a-design-report.md) proposes an
+independently reconstructed exact factor-chain/abundancy exclusion of
+H=2 with v3(N)=4. First 11 is forced high, the Euler prime is forced
+1 mod 12, and X<=10 by M7b.1. A disjoint finite-label search with a
+rigorous upper envelope for arbitrarily large remaining labels closes
+all branches. It never caps either exceptional exponent. The arithmetic
+proof requires the prior Nielsen and classical prime-power results.
+
+The same module excludes v3(N)=6,k=0 by an elementary forced chain,
+and derives necessary nonordinary-label cuts for v3(N)=2 and 6.
+The remaining f=2 (k=2,3) and f=6 (k=1,2) cases are open in the
+project. A regular-source analytic tail valid in the presence of 3
+is implemented but does not yet close these cases.
+
+```python
+from sigmagraph.restricted_h2_small_v3 import (
+    small_v3_record, verify_small_v3_record,
+    build_small_v3_model, small_v3_exclusion_problem,
+)
+from sigmagraph.certificates import verify_certificate_record
+assert verify_small_v3_record(small_v3_record())
+m,c,b,w = small_v3_exclusion_problem(4)
+assert m.verify(c,b,w)
+assert verify_certificate_record(m.certificate_record(c,b,w),
+                                 accepted_assumptions=m.assumptions)
+m = build_small_v3_model(6,eligible_count=1)  # necessary cuts only
+```
+
+See the [exact arithmetic record](notes/m7b-3a-arithmetic-record.json)
+and [independent referee packet](notes/m7b-3a-referee-packet.md).
+The new rows are explicitly valuation-scoped, retaining prior rows and
+columns. Nazarov's reported results are not premises; the manuscript
+and supplements were not accessible. No M7c/M8 work is started.

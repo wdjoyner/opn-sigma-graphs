@@ -138,3 +138,19 @@ pure B1 chain family in exceptional-3 k=1, but a revised exact
 phantom-free unbounded family survives. The k=0 family survives too.
 The 3-ordinary case, f=4 or 6 cases, and unrestricted exceptional-3
 arithmetic remain M7b research. No M7c or M8 work is started.
+
+### M7b.3a first small-v3 increment (26 December 2026)
+
+Proposed after merged PR #14:
+[design report](m7b-3a-design-report.md),
+[arithmetic record](m7b-3a-arithmetic-record.json) and
+[referee packet](m7b-3a-referee-packet.md).
+The f=4 branch is excluded by a disjoint finite-label search with
+a proved count bound and unbounded-label envelope. The f=6,k=0
+branch is excluded by a short forced factor chain. New f=2 and f=6
+nonordinary-label restrictions and a two-residue analytic regular tail
+are proved. Independent review is required. Remaining M7b.3:
+f=2 with k=2 or 3 and f=6 with k=1 or 2; combine the forced labels,
+3-adic capacity and disjoint smooth-product bounds. Nazarov's
+reported exclusions remain external and unverified here.
+Do not start M7c/M8 in this increment.
