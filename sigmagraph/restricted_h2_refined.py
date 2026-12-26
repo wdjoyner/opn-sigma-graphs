@@ -15,7 +15,7 @@ from .certificates import (
     M7B_CASES, M7B_RESIDUES, M7B_NIELSEN_ASSUMPTION,
     M7B_CLASSICAL_ASSUMPTION, M7B2_ABUNDANCY_ASSUMPTION,
 )
-from .relaxation import ConstraintRow, Scope, edge, layer, x
+from .relaxation import ConstraintRow, Scope, edge, layer, residual, x
 from .restricted_h2 import (
     H2Model, _groups, build_h2_model, h2_abstract_point,
     h2_zero_eligible_point,
@@ -172,14 +172,23 @@ class H2RefinedModel(H2Model):
         return result
 
 
-def build_h2_refined_model(three_case, *, eligible_count=None, **kwargs):
+def build_h2_refined_model(three_case, *, eligible_count=None,
+                           smallest_source=False, **kwargs):
     """Optional M7b.2 extension; leave all M7b.1 constructors intact.
 
     In the absent slice the independently reconstructed finite proof adds
     the contradiction 0>=1. In exceptional slices k=0 or 1, U>0 follows
     from omega>=10 and the small-support bound; add the size-order cut.
-    No stronger constraint is asserted for other slices.
+    No stronger constraint is asserted for other slices. With
+    smallest_source=True, also add the referee's complementary cut,
+    retaining the original M7b.2 benchmark by default.
     """
+    if type(smallest_source) is not bool:
+        raise ValueError("smallest_source must be boolean")
+    if smallest_source and (three_case != "exceptional"
+                            or type(eligible_count) is not int
+                            or eligible_count not in (0,1)):
+        raise ValueError("smallest-source cut requires exceptional 3 and k=0 or 1")
     base = build_h2_model(three_case,eligible_count=eligible_count,**kwargs)
     model = H2RefinedModel(base.types,base.levels,base.three_free,
                            base.normalization,base.variables,base.rows,
@@ -196,7 +205,8 @@ def build_h2_refined_model(three_case, *, eligible_count=None, **kwargs):
             "M7b.2:smooth-support-abundance",
             Scope.RESTRICTED,hypotheses+(M7B2_ABUNDANCY_ASSUMPTION,),
             "Exact compressed-support maxima and geometric tail bound "
-            "force abundance strictly below two.",len(model.variables),
+            "force abundance strictly below two: independently proved "
+            "arithmetic theorem, not an LP consequence.",len(model.variables),
             (),">=",1))
     elif three_case == "exceptional" and eligible_count in (0,1):
         # U-B1+exit>=1: if all U sources are B1, the largest source
@@ -217,6 +227,19 @@ def build_h2_refined_model(three_case, *, eligible_count=None, **kwargs):
             "the largest ordinary residue-one source is either not B1 "
             "or has a larger nonordinary target.",len(model.variables),
             tuple((idx[k],v) for k,v in terms.items()),">=",1))
+        if smallest_source:
+            terms = {"ch:B1":1}
+            terms.update({edge(s,t):1 for s in one for t in eligible})
+            rows.append(ConstraintRow(
+                model.prefix+"residue-one-entry",
+                "M7b.2:smallest-residue-one (referee)",
+                Scope.IMPORTED,h,
+                "U>0 by Nielsen and the small-support capacity bound; "
+                "if the smallest ordinary residue-one source has no "
+                "nonordinary target, F(s)/3<s**2 forces one non-3 "
+                "prime factor counted with multiplicity.",
+                len(model.variables),
+                tuple((idx[k],v) for k,v in terms.items()),">=",1))
     return replace(model,rows=model.rows+tuple(rows))
 
 
@@ -238,7 +261,10 @@ def size_order_problem(eligible_count, **kwargs):
 def size_order_point(model, n):
     """Exact phantom-free points after the cut, default partition only.
 
-    k=0 retains the old four-type family (n odd >=7).
+    k=0 retains the old four-type family (n odd >=7) unless the
+    complementary smallest-source cut is present, in which case
+    one C1 becomes B1 and one residual edge replaces its second
+    non-3 outgoing valuation.
     k=1 modifies the five-type family (n even >=4) by swapping one
     c->c and one q->E valuation for c->E and q->c, all at level 3.
     """
@@ -246,7 +272,20 @@ def size_order_point(model, n):
             or model.eligible_count not in (0,1)):
         raise ValueError("expected refined exceptional-3 k=0 or 1 model")
     if model.eligible_count == 0:
-        return h2_zero_eligible_point(model,n)
+        p = h2_zero_eligible_point(model,n)
+        if model.prefix+"residue-one-entry" in model.row_index:
+            # One C1 becomes B1: remove one ordinary-to-ordinary
+            # valuation, replacing it with one residual high-to-ordinary
+            # valuation to preserve incoming exponent mass.
+            c = classify(model.types,7,2,False)
+            h = classify(model.types,11,4,False)
+            for name in (edge(c,c),layer(c,3,c,True)):
+                p[name] -= 1
+            for name in (edge(h,c),residual(h,c)):
+                p[name] = p.get(name,0)+1
+            p.update({"ch:B":1,"ch:B1":1,"ch:C":n-1,
+                      "ch:C1":n-1,"ch:CSS":n-1})
+        return p
     p = h2_abstract_point(model,n)
     q = classify(model.types,11,2,False)
     c = classify(model.types,7,2,False)
@@ -255,6 +294,16 @@ def size_order_point(model, n):
         for name in (edge(s,t),layer(s,3,t,True)):
             p[name] = p.get(name,0)+delta
     return p
+
+
+def smallest_source_problem(eligible_count, **kwargs):
+    """Exact row certificate for the referee's smallest-source inequality."""
+    if type(eligible_count) is not int or eligible_count not in (0,1):
+        raise ValueError("smallest-source cut requires exceptional 3 and k=0 or 1")
+    m = build_h2_refined_model("exceptional",eligible_count=eligible_count,
+                               smallest_source=True,**kwargs)
+    row = m.row_index[m.prefix+"residue-one-entry"]
+    return m,row.dense(),1,{row.identifier:1}
 
 
 if __name__ == "__main__":

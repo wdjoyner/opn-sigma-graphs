@@ -649,3 +649,19 @@ exceptional-3 k=0 and k=1 slices have an additional largest-source
 size-order inequality but still admit exact phantom-free unbounded
 families. Other slices are not excluded. See the
 [referee packet](notes/m7b-2-referee-packet.md).
+
+### M7b.2 independent review
+
+Claude independently reproduced the exact smooth-support proof and
+the rational bounds. Section 2 of [Ochem–Zelinsky (2026), arXiv:2607.19746](https://arxiv.org/html/2607.19746v1#S2)
+is the precedent for the small exponent-pair enumeration and convergent
+abundancy tail in the restrained H=1 case. The project extends that
+method by support compression and an exact rational certificate for H<=2.
+The proof pins (L,D)=(2000,9) and uses the Euler residue condition.
+
+The [author response](notes/m7b-2-referee-response.md) records the
+minor revisions and the referee's complementary smallest-source cut,
+available with `smallest_source=True` in
+`build_h2_refined_model("exceptional", eligible_count=0)` (also k=1).
+The original benchmark remains the default. Exact modified phantom-free
+families survive both cuts; these are LP witnesses, not OPNs.

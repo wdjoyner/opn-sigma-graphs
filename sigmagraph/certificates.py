@@ -135,7 +135,7 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         if case == "absent":
             names.add("abundancy-exclusion")
         if case == "exceptional" and tag in ("0", "1"):
-            names.add("residue-one-exit")
+            names.update(("residue-one-exit", "residue-one-entry"))
         if name not in names:
             raise ValueError("unknown M7b row name for this slice")
         required = {M7B_CASES[case]}
@@ -144,7 +144,7 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
         expected = RESTRICTED_SCOPE
         if name == "abundancy-exclusion":
             required.add(M7B2_ABUNDANCY_ASSUMPTION)
-        if name == "residue-one-exit":
+        if name in ("residue-one-exit", "residue-one-entry"):
             required.add(M7B_NIELSEN_ASSUMPTION)
             if tag == "1":
                 required.add(M7B_CLASSICAL_ASSUMPTION)

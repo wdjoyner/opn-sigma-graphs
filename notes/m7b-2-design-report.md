@@ -165,6 +165,27 @@ padding, bit-mask support enumeration, exact integer cross multiplication
 and an alternate geometric convolution calculation. All result numbers
 are exact; no claim is made that the envelope is sharp for OPNs.
 
+### 5.1. Load-bearing parameters and Euler residue
+
+The proof certificate pins (L,D)=(2000,9). This is not a
+parameter-free estimate. At the maximizing support {7,13,31},
+even keeping its prefix product fixed, the bounds for
+(L,D)=(2000,6), (2000,12), and (1000,9) exceed two. All its
+small ordinary sources (5 and 191) already occur below 1000.
+For a different L the prefix and the finite pool must be
+regenerated, not just the tail. The referee reported a better
+bound at L=4000, but no alternate proof certificate is installed.
+
+The Euler condition Q contains a prime 1 mod 12 is essential
+for this particular envelope at k=3. Without it Q={7,19,31}
+would be allowed; its prefix product is 16999129/9801000 and
+the resulting bound with T_3 is greater than two (about
+2.0066). The referee's independent diagnostics found the
+unrestricted envelope still below two at k=1,2. The actual
+proof uses the Euler condition throughout and the code
+enforces it. This is a limitation of the estimate, not a
+counterexample to the theorem.
+
 ## 6. Size ordering in the exceptional-3 slice
 
 The M7b.1 referee observed that the old five-type family cannot
@@ -207,7 +228,16 @@ APIs are retained. An optional H2RefinedModel adds the following:
   LP derivation from the old feasible relaxation. The rational
   certificate is the single row with weight 1. It requires
   case acceptance and explicit acceptance of the M7b.2 arithmetic
-  proof; no Beukers–Schlickewei assumption is needed. For k=0
+  proof; no Beukers–Schlickewei assumption is needed. The optional
+  exact-k hypothesis is mathematically redundant for this row
+  alone (the proof covers every k), but retained for uniform
+  slice metadata. The row's justification explicitly identifies
+  it as an independently proved arithmetic theorem, not an LP
+  consequence. It retains the established restricted scope rather
+  than introducing a new schema value. Relabeling only this row
+  from an exact-k tag to all is logically harmless if the remaining
+  record is consistent; the scope gate is not authentication.
+  For k=0
   the branch is vacuous by Euler residue. The old model remains
   useful as an LP benchmark.
 * In exceptional k=0,1 add U-B1+Z>=1. Its named exact row
@@ -231,6 +261,39 @@ both k=0 and k=1. The rays themselves have phantom mass; their
 points do not. The refined LP remains unbounded in X. This
 does not show arithmetic realizability of the modified points.
 
+### 7.1. Referee's complementary smallest-source inequality
+
+The M7b.2 referee proved another conditional necessity:
+
+    B1 + Z >= 1     whenever U>0.
+
+Let c be the smallest ordinary residue-one prime. If it has
+a nonordinary non-3 factor, Z>=1. Otherwise all non-3 prime
+factors of F(c) are ordinary residue-one primes strictly larger
+than c (c itself does not divide F(c)). If there were at least
+two counted with multiplicity, their product would exceed c^2.
+But F(c)/3<c^2 for c>=7. Thus F(c)/3 is a single prime and c
+is counted by B1. This proves the inequality. The proof and
+row are credited to Claude, the independent referee. The same
+Nielsen and, for k=1, classical inputs establish U>0 in the
+exceptional-3 k=0 and k=1 slices.
+
+The optional smallest_source=True argument installs the row
+residue-one-entry, preserving the default largest-source
+benchmark. The existing k=0 family is cut, but an exact
+four-type aggregate family survives both rows. Starting
+from Section 7's original k=0 family, decrease c->c by one
+(primitive level 3) and increase h->c by one (residual).
+Change the CH coordinates to B=B1=1 and C=C1=CSS=n-1;
+all other coordinates, counts and masses are unchanged.
+Now U=n, B1=1, Z=0. The two inequalities hold for n odd >=7.
+The k=1 modified five-type family already satisfies both.
+The new tests check every row at the base, huge parameters,
+and the homogeneous increment, and verify the separately
+scoped exact row certificate. These are abstract witnesses,
+not actual OPN configurations. Both refined slices remain
+unbounded even with both cuts. No new claim for k>=2 is made.
+
 ## 8. Other cases and literature
 
 The exact M7b.1 3-adic budget remains available:
@@ -249,8 +312,19 @@ budget and forced factors sigma(3^2)=13, sigma(3^4)=11^2,
 sigma(3^6)=1093 are useful for further finite closure work;
 none is a premise of the present 3-free result.
 
-Related literature checked: Ochem–Zelinsky, arXiv:2607.19746
-(restrained H=1); the factor-chain and sieve literature including
+**Method precedent.** Pascal Ochem and Joshua Zelinsky,
+[On odd perfect numbers with exactly one even exponent greater than 2,
+arXiv:2607.19746v1, Section 2](https://arxiv.org/html/2607.19746v1#S2)
+(22 July 2026), already use a small exponent-pair enumeration and
+a convergent infinite product to bound abundancy strictly below two
+for the restrained (H=1), 3-free case. The author consulted the
+original Section 2 during revision, especially Sections 2.2–2.5.
+Our construction extends this method to as many as three unknown
+eligible prime labels via finite support compression and an exact
+rational tail certificate. We claim these as project contributions,
+not priority over other literature.
+
+Other related literature checked includes the factor-chain and sieve literature,
 Fletcher–Nielsen–Ochem, *Sieve methods for odd perfect numbers*,
 and Yamada's work on fixed exponent sets. The recent preliminary
 preprint of R. Nazarov, *On the Number of Prime Divisors with High
@@ -280,5 +354,11 @@ proved or proceed to M7c/M8 before the editor's review.
 
 The exact finite arithmetic was also checked locally in a standalone
 Python calculation before implementation, using both SymPy and trial
-division. Full-repository testing is through GitHub Actions on
-Python 3.10 and 3.12. See the referee packet for the proposed review.
+division. At the independently reviewed head df74a3a, the referee
+ran the full suite on Python 3.13: 1,211 passed, one skipped, no
+failures. The referee's separate attachment had 30 passing tests.
+The author checked [CI run 51941770235](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51941770235)
+on the same head: 1,211 passed, one skipped, no failures on each
+of Python 3.10 and 3.12. The attached tests are incorporated with
+disclosed adaptations in the [author response](m7b-2-referee-response.md).
+The updated suite uses the same CI workflow.

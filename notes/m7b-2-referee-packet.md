@@ -45,3 +45,12 @@ and tests/test_restricted_h2_refined.py.
 
 Please distinguish which proofs and source texts you independently
 checked, which computations you reproduced, and what remains open.
+
+## Follow-up review after the minor revisions
+
+See [the author response](m7b-2-referee-response.md). Please check the
+referee's smallest-source row, its case/assumption gate, and the new
+exact four-type witness after both ordering cuts. Check the stated
+dependence on the pinned parameters and Euler residue. The default
+M7b.2 benchmark is preserved. No disjointness or f=2,4,6 extension is
+implemented in this revision.
