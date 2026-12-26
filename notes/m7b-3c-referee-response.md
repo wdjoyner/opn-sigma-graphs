@@ -50,11 +50,14 @@ The author retrieved the original CI logs from
 - Python 3.12: 1364 passed, one skipped, zero failed (148.42 s).
 
 Claude reported the same counts on Python 3.13.18 and 39 passing
-separate independent referee tests. The file
-test_restricted_h2_six_referee.py did not accompany the editor's
-message and was not found in the file library. It has not yet been
-incorporated or rerun by the author. The revised CI result is
-separate from the reviewed-head result.
+separate independent referee tests. The editor subsequently supplied
+test_restricted_h2_six_referee.py, now installed verbatim under
+tests/. The uploaded file passed Python syntax compilation and its
+Git blob SHA-1 (27120398973806b1a46693f3f08a0099f6cea034)
+matches the committed file byte-for-byte. The author-written
+regressions are retained, including partly overlapping checks.
+The combined suite is submitted to the unchanged CI workflow;
+the reviewed-head result must not be mistaken for final CI.
 
 The full f=6 exclusion is unchanged and depends on the classical
 R<=2 theorem only in the k=1 high branch. Nazarov's record page
