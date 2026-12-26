@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_cutoff": 2000,
+  "degree_cutoff": 9,
+  "small_sources": 153,
+  "eligible_candidates": 163,
+  "support_patterns": 146,
+  "cases": [
+    {
+      "k": 1,
+      "checked_supports": 72,
+      "maximizing_support": [
+        13
+      ],
+      "small_product": "143/96",
+      "tail_sum": "7277663/1500000000",
+      "abundancy_upper": "2234375000/1492722337"
+    },
+    {
+      "k": 2,
+      "checked_supports": 9108,
+      "maximizing_support": [
+        13,
+        31
+      ],
+      "small_product": "12493/7200",
+      "tail_sum": "13991083/450000000",
+      "abundancy_upper": "780812500/436008917"
+    },
+    {
+      "k": 3,
+      "checked_supports": 587076,
+      "maximizing_support": [
+        7,
+        13,
+        31
+      ],
+      "small_product": "3207090523/1969974000",
+      "tail_sum": "366052417/2700000000",
+      "abundancy_upper": "160354526150000/85144741775423"
+    }
+  ]
+}

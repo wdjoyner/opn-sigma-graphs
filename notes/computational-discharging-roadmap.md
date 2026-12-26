@@ -125,3 +125,16 @@ certificates; the exceptional-3 branch still has unbounded phantom-free
 abstract families. Independent referee review is required. Any deeper
 H=2 factor-chain or smooth-value abundancy exclusions remain a
 separate M7b continuation, not M7c or M8.
+
+### M7b.2 first research increment (26 December 2026)
+
+Merged PR #13 supplies the M7b.1 baseline. The proposed M7b.2
+[design report](m7b-2-design-report.md) and
+[referee packet](m7b-2-referee-packet.md) give an elementary
+analytic tail bound and exact finite small-support check excluding
+the 3-free H=2 branch (indeed H<=2). This does not prove the proposed
+uniform source-count bound R<=6. A largest-source row cuts the prior
+pure B1 chain family in exceptional-3 k=1, but a revised exact
+phantom-free unbounded family survives. The k=0 family survives too.
+The 3-ordinary case, f=4 or 6 cases, and unrestricted exceptional-3
+arithmetic remain M7b research. No M7c or M8 work is started.
