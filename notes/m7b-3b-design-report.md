@@ -398,9 +398,10 @@ The reviewed head f6429b63f0e74cf98ccbde56aff2e87200812ac3 passed
 1284 tests with one skipped on Python 3.10 and 3.12 in
 [CI run 51971904227](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51971904227).
 The independent referee also reported 1284 passed, one skipped on
-Python 3.13.18 and 32 passing separately supplied tests. The latter
-file was not available to the author in the editor's message. The
-revision adds author-written sensitivity diagnostics and direct
+Python 3.13.18 and 32 passing separately supplied tests. The revision adds author-written sensitivity diagnostics and direct
 smoothness tests up to s=400000, including actual unknown support
-labels larger than their lower labels. See the author response for
-the disposition and revised test status.
+labels larger than their lower labels. Both supported Python versions
+then passed 1303 tests with one skipped. The editor subsequently
+supplied the referee's original 32-test file; it is now included
+verbatim, in addition to the author's regressions. See the author
+response for exact CI references and final combined-suite status.
