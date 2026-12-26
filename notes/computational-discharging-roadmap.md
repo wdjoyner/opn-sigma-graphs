@@ -234,3 +234,21 @@ See [design report](m7b-3b-4-design-report.md) and
 new typed-model row, Nazarov or Singh premise. Case C k=3
 (M7b.3b.5) remains open and should begin only after review.
 M7b.4, M7c and M8 are not begun.
+
+
+### M7b.3b.5a: Case C k=3, fixed-support exclusions (26 December 2026)
+
+Proposed after merged and independently reviewed PR #20:
+[design report](m7b-3b-5a-design-report.md),
+[arithmetic record](m7b-3b-5a-arithmetic-record.json) and
+[referee packet](m7b-3b-5a-referee-packet.md).
+The eight fixed-support assignments for Euler 61 and Euler 97
+with high 19 or127 close (226 nodes, zero unresolved leaves).
+Three of nine high pairs for Euler outside {13,61,97} close
+by the ordinary residue-one budget alone. The remaining cases
+are Euler 13 with one high in {7,19,127}, Euler 97 with high7
+and neither 19 nor127 high, and Euler outside {13,61,97} with
+six specified high pairs. The unknown-label branches remain
+open. M7b.3b.5b should investigate them using rigorously
+covered finite disjunctions and unbounded-label envelopes,
+after independent review. No M7b.4/M7c/M8 work is begun.
