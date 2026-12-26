@@ -194,7 +194,7 @@ class LPModel:
             row = lookup[identifier]
             w = _rational(value)
             _check_scoped_row(row.scope, row.hypotheses, self.assumptions,
-                              self.assumptions, w)
+                              self.assumptions, w, row.identifier)
             if not w:
                 continue
             if row.scope == Scope.CONJECTURAL and not allow_conjectural:
