@@ -590,3 +590,29 @@ The M7a record verifier rejects nonzero restricted or imported multipliers
 without explicit acceptance of the respective assumptions. See
 [author response](notes/m7a-referee-response.md). The external Singh
 formalization is not an installed premise.
+
+## H=2 restricted slices and S-unit bound (M7b)
+
+The [M7b design report](notes/m7b-design-report.md) establishes the
+ordinary-source inequality X <= 2*v3(N)+R(H) using an explicit uniform
+S-unit bound independent of all exceptional exponent sizes. With bounded
+v3 this gives an effective, but astronomically large, upper bound on N
+via Nielsen. The three H=2 slices preserve the general M6.1 typed rows,
+columns and API. Optional residue-count slices make small-support
+exclusions explicit. No H=2 nonexistence theorem is claimed.
+
+```python
+from sigmagraph.restricted_h2 import h2_capacity_problem, h2_finite_problem
+from sigmagraph.certificates import M7B_CASES, M7B_BS_ASSUMPTION, verify_certificate_record
+m, c, b, w = h2_capacity_problem("exceptional")
+assert m.verify(c, b, w)
+assert verify_certificate_record(m.certificate_record(c, b, w),
+    accepted_assumptions=(M7B_CASES["exceptional"], M7B_BS_ASSUMPTION))
+m, c, b, w = h2_finite_problem("ordinary")
+assert m.verify(c, b, w)  # upper bound on X, not a finite enumeration
+```
+
+The exceptional-3 slice still admits integral phantom-free aggregate
+families with unbounded X. See the design report and
+[referee packet](notes/m7b-referee-packet.md). No unverified 2026
+preprint exclusion is installed.

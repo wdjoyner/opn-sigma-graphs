@@ -114,3 +114,14 @@ test output, limits, and an explanation of every modeling decision.
   assuming an exponent cap. No conjectural row in the proved model.
 
 Each stage requires independent review before proceeding. M8 is not begun.
+
+### M7b investigation (26 December 2026)
+
+Proposed implementation: [design report](m7b-design-report.md) and
+[referee packet](m7b-referee-packet.md). The S-unit bound supplies
+effective finiteness for fixed H and bounded v3, not unrestricted v3.
+H=2 split models and residue-count branches have exact capacity
+certificates; the exceptional-3 branch still has unbounded phantom-free
+abstract families. Independent referee review is required. Any deeper
+H=2 factor-chain or smooth-value abundancy exclusions remain a
+separate M7b continuation, not M7c or M8.

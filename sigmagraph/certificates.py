@@ -92,8 +92,17 @@ OZ_ASSUMPTION = "Ochem–Zelinsky Theorem 1 imported as literature result"
 RESTRICTED_SCOPE = "restricted_opn_necessary_condition"
 IMPORTED_SCOPE = "imported_literature_result"
 
+# M7b slice IDs include the status of 3 and optional exact residue count.
+M7B_CASES = {case: "H=2; 3 is " + case for case in
+             ("absent", "ordinary", "exceptional")}
+M7B_RESIDUES = {k: f"M7b: exactly {k} nonordinary residue-one primes"
+                for k in range(4)}
+M7B_BS_ASSUMPTION = "Beukers–Schlickewei Theorem 1.1 imported"
+M7B_CLASSICAL_ASSUMPTION = "M7a classical prime-power exclusions accepted"
 
-def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight):
+
+def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
+                      identifier=""):
     """Validate M7a scope metadata and require explicit assent for use.
 
     Legacy M0–M6.1 scopes retain their existing semantics. In particular
@@ -103,6 +112,25 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight):
         RESTRICTED_SCOPE: {RESTRAINED_ASSUMPTION},
         IMPORTED_SCOPE: {RESTRAINED_ASSUMPTION, OZ_ASSUMPTION},
     }.get(scope)
+    if identifier.startswith("m7b:"):
+        parts = identifier.split(":")
+        if (len(parts) != 4 or parts[1] not in M7B_CASES
+                or parts[2] not in ("all", "0", "1", "2", "3")
+                or parts[1] == "exceptional" and parts[2] == "3"):
+            raise ValueError("invalid M7b row identifier")
+        _, case, tag, name = parts
+        required = {M7B_CASES[case]}
+        if tag != "all":
+            required.add(M7B_RESIDUES[int(tag)])
+        expected = RESTRICTED_SCOPE
+        if name == "eligible-min" or (name == "ordinary-targets" and tag == "1"):
+            required.add(M7B_CLASSICAL_ASSUMPTION)
+            expected = IMPORTED_SCOPE
+        elif name == "ordinary-targets" and tag != "0":
+            required.add(M7B_BS_ASSUMPTION)
+            expected = IMPORTED_SCOPE
+        if scope != expected:
+            raise ValueError("invalid M7b row scope")
     if required is None:
         return
     for values in (hypotheses, assumptions, accepted):
@@ -164,7 +192,7 @@ def verify_certificate_record(record, *, accepted_assumptions=()):
             raise ValueError("conjectural premise in certificate record")
         _check_scoped_row(scope, row.get("hypotheses", ()),
                           record.get("assumptions", ()), accepted_assumptions,
-                          weight)
+                          weight, row["identifier"])
         weights.append(weight)
         sparse.append((row["relation"], row["coefficients"], row["rhs"]))
     return verify_sparse_certificate(sparse, objective, record["bound"], weights)
