@@ -174,6 +174,15 @@ the weaker lower bound. The cutoff L=200 diagnostic with the
 author's search has two unresolved leaves; it is not a proof
 at that cutoff. No proof relies on the search being efficient.
 
+The independent referee reproduced the 1,649-node tree exactly at
+L=500,1000,1500,2000, and found 32, 2 and 1 unresolved leaves at
+L=100,200,300 respectively. In a separate sensitivity experiment,
+the referee relaxed (U cap, total ordinary/Euler slots) from (4,11)
+to (5,12) and (6,13); both relaxed searches still closed. At (8,16)
+37 leaves survived. These are referee-reported exact arithmetic
+sensitivity results, not additional installed certificates; the pinned
+proof still uses (4,11) and L=1000, with its original imported premises.
+
 Thus H=2 and f=4 are incompatible, conditional on the reviewed
 classical and Nielsen premises. No claim for H>2 is made.
 
@@ -301,8 +310,13 @@ Ochem–Zelinsky, [arXiv:2607.19746v1](https://arxiv.org/html/2607.19746v1),
 Sections 1–4: reviewed the original introduction, Lemmas 3–6,
 factor-tree method and the prior M7b reports. Their H=1 theorem is
 not transferred to H=2. Section 2 is the precedent for the
-smooth-value infinite product; our f=4 proof instead exploits
-the two fixed high labels and the small ordinary-source count.
+smooth-value infinite product. Section 3, in particular, is the direct
+method precedent for the f=4 finite factor-tree and abundancy pruning:
+Ochem–Zelinsky treat 3^2 with H=1 using factor trees and the XS/F
+pruning tests. Our f=4 proof uses that general method in the H=2
+setting, exploiting the two fixed high labels and the small ordinary-
+source count, with a disjoint upper envelope for remaining labels.
+It is not a transfer of their H=1 theorem.
 The factor-tree pruning by local abundance and excess valuation
 also has precedent in Fletcher–Nielsen–Ochem,
 [Sieve methods for odd perfect numbers](https://www.lirmm.fr/~ochem/opn/OPNS_Adam_Pace.pdf)
