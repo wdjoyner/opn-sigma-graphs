@@ -108,6 +108,7 @@ M7B3_SIX_ZERO_PROOF = "M7b.3a f=6 k=0 closure exclusion accepted"
 M7B3B_PROOF = "M7b.3b exact f=2 branch exclusions accepted"
 M7B3C_ONE_PROOF = "M7b.3c f=6 k=1 exclusion accepted"
 M7B3C_TWO_FIVE_PROOF = "M7b.3c f=6 k=2 exclusion of 5 accepted"
+M7B3C_TWO_PROOF = "M7b.3c f=6 k=2 complete exclusion accepted"
 
 
 def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
@@ -133,6 +134,9 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
             expected = IMPORTED_SCOPE
         elif (tag,name)==("2","five-absent"):
             required.update((M7B_RESIDUES[2],M7B3C_TWO_FIVE_PROOF))
+            expected = RESTRICTED_SCOPE
+        elif (tag,name)==("2","two-exclusion"):
+            required.update((M7B_RESIDUES[2],M7B3C_TWO_PROOF))
             expected = RESTRICTED_SCOPE
         else:
             raise ValueError("invalid M7b.3c row for this slice")
