@@ -132,6 +132,10 @@ def _check_scoped_row(scope, hypotheses, assumptions, accepted, weight,
             required.add(M7B_RESIDUES[int(tag)])
         names = {"three-mass","three-target","three-no-other","target-count"}
         expected = RESTRICTED_SCOPE
+        if f in (2,6):
+            names.add("nonordinary-chain")
+        if f == 2:
+            names.add("euler-two-chain")
         if f == 4:
             names.add("four-exclusion")
         if f == 6 and tag == "0":
