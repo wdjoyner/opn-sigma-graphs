@@ -140,10 +140,33 @@ def _four_search():
     return tuple(sorted(stats.items())), tuple(survivors)
 
 
+def chain_label_requirements():
+    """Exact label sets used by the f=2 and f=6 nonordinary-count cuts."""
+    a = (13,61,97)
+    b = (1093,398581,1621,32668561)
+    def nonthree(p):
+        return set(factors(p*p+p+1))-{3}
+    # f=2: each step is forced if its preceding label is ordinary.
+    if not ({61} <= nonthree(13) and {97} <= nonthree(61)):
+        raise ArithmeticError("f=2 chain not verified")
+    if not ({398581} <= nonthree(1093)
+            and {1621,32668561} <= nonthree(398581)):
+        raise ArithmeticError("f=6 initial chain not verified")
+    left = set(b)|nonthree(1621)
+    right = set(b)|nonthree(32668561)
+    if (len(left) < 7 or len(right) < 8 or len(left|right) < 9
+            or 19 in left or (32668561+1)%19
+            or not all(is_prime(q) and q%3==1
+                       for q in set(a)|left|right|{19})):
+        raise ArithmeticError("f=6 expanded chain not verified")
+    return a,b,tuple(sorted(left)),tuple(sorted(right))
+
+
 def small_v3_record():
     """Regenerate finite-search summary and the exact f=6,k=0 chain."""
     stats, survivors = _four_search()
-    chain = (1093,398581,1621)
+    chain = (1093,398581,1621,32668561)
+    a,b,left,right = chain_label_requirements()
     return dict(schema_version=1,label_cutoff=LABEL_CUTOFF,
                 max_ordinary=MAX_ORDINARY,
                 forced={str(f): sorted([p,v] for p,v in forced_three_factors(f).items())
@@ -151,7 +174,10 @@ def small_v3_record():
                 four_lower=[str(v) for v in four_reductions()],
                 four_nodes=dict(stats),
                 four_survivors=[[list(t) for t in leaf] for leaf in survivors],
-                six_zero_chain=[[p,list(factors(p*p+p+1))] for p in chain])
+                six_zero_chain=[[p,list(factors(p*p+p+1))] for p in chain[:3]],
+                chain_labels=dict(two=list(a),six=list(b),
+                                  six_left=list(left),six_right=list(right)),
+                six_large_factors=list(factors(chain[-1]**2+chain[-1]+1)))
 
 
 def verify_four_exclusion():
@@ -253,6 +279,25 @@ def build_small_v3_model(f, *, eligible_count=None, **kwargs):
         {edge(s,t):1 for s in three for t in ts if t not in good},"=",0)
     add("target-count","Forced target label must be present.",
         {x(t):1 for t in good},">=",1)
+    # A union of types is an upper envelope for the count of the
+    # specified distinct labels; do not sum a type twice.
+    a,b,_,_ = chain_label_requirements()
+    if f == 2:
+        add("nonordinary-chain","The 13 -> 61 -> 97 chain needs a nonordinary label.",
+            {x(t):1 for t in ts if not t.ordinary
+             and any(t.admits_label(q) for q in a)},">=",1)
+        terms = {x(t):1 for t in ts if not t.ordinary
+                 and any(t.admits_label(q) for q in a[:2])}
+        for t in ts:
+            if t.special and t.residue%3==2:
+                terms[x(t)] = terms.get(x(t),0)-1
+        add("euler-two-chain","If Euler is residue two, at most one of 13,61 can be ordinary.",
+            terms,">=",0)
+    if f == 6:
+        labels = b[:2] if eligible_count == 1 else b
+        add("nonordinary-chain","The forced residue-one chain exhausts the ordinary 3-budget.",
+            {x(t):1 for t in ts if not t.ordinary
+             and any(t.admits_label(q) for q in labels)},">=",1)
     if f == 4:
         if not verify_four_exclusion():
             raise ArithmeticError("f=4 arithmetic exclusion not verified")
