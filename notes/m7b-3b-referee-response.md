@@ -56,11 +56,19 @@ f=2 reduction under H=2, not a complete exclusion. PR remains unmerged.
 
 The referee reports 32 passing tests in
 test_restricted_h2_ordinary_three_referee.py (about 14 seconds).
-Only the text report reached this conversation; the Python file was
-not attached or located in the file library. The new regressions are
-author-written adaptations of the reported experiments, not a copy
-of the referee's 32 tests. No claim of running or incorporating that
-file is made.
+The initial message contained only the text report, so the first revised
+suite used author-written adaptations of the reported experiments.
+The editor subsequently supplied the referee's original file, now
+installed as tests/test_restricted_h2_ordinary_three_referee.py.
+Its Git blob SHA-1 (bd183de26d211e954d3c2cc53c92767a4f6cabf4)
+matches the supplied file byte-for-byte, and Python syntax compilation
+was checked locally. The independent file is unchanged; the earlier
+author tests are retained as additional, partly overlapping checks.
+The author confirmed that both Python 3.10 and 3.12 passed all 1303
+tests with one skipped and zero failures before addition of the
+referee file, in [CI run 51988389138](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51988389138).
+The final combined suite is submitted to CI; do not claim it passes
+until that run completes.
 
 ## Deferred research
 
