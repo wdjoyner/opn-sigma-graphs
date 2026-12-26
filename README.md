@@ -863,3 +863,35 @@ remain open. Nazarov is not a premise. Independent review
 reproduced the search and recommended acceptance with minor
 revisions; see the [author response](notes/m7b-3b-3-referee-response.md).
 No M7c or M8 work.
+
+
+## M7b.3b.4: Case B (5 high, 7 absent)
+
+The [design report](notes/m7b-3b-4-design-report.md) proposes the
+complete Case B exclusion under the previously reviewed H=2,
+v3(N)=2 reductions. Both high residue-one labels r=13 and r=61
+are excluded. The latter cannot supply an incoming 5-adic unit:
+5|c+1 forces ordinary 131 and21491, whose residue-one targets,
+together with ordinary13, exceed the capacity even allowing for
+the unknown Euler label.
+
+An unknown-support geometric tail closes the all-large complements
+at label thresholds 1000 and2000. The finite first closures from
+163 and297 ordinary seeds produce 39 and70 distinct Euler candidates,
+including labels beyond those thresholds. All but p=1249 in the
+r=61 branch close via odd factors of p+1 and ordinary factor chains.
+For p=1249 the exact 5-budget forces 10|e+1, then 11 and forbidden7.
+No exceptional exponent cap is used.
+
+```python
+from sigmagraph.restricted_h2_case_b import record, verify_record, PREMISES
+# Explicitly accept these reviewed premises before applying the result.
+assert verify_record(record(), accepted_premises=PREMISES)
+```
+
+See the [arithmetic record](notes/m7b-3b-4-arithmetic-record.json)
+and [independent referee packet](notes/m7b-3b-4-referee-packet.md).
+The exact replay is standalone and does not change earlier LP rows or
+certificate APIs. Pending independent review, Case C k=3 remains the
+sole open f=2 branch; no conclusion H=2 implies v3(N)>=8 is yet proved.
+No Nazarov or Singh premise is used.
