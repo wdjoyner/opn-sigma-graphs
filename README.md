@@ -739,3 +739,33 @@ classical small-support exclusions are explicit assumptions for
 the computed restrictions. The ordinary-5 exclusion is elementary.
 Nazarov's reported full exclusions are not premises. No M7b.3c,
 M7c or M8 work is included.
+
+## M7b.3c: exceptional 3 with v3(N)=6
+
+The [M7b.3c design report](notes/m7b-3c-design-report.md) proposes a
+complete exclusion of H=2 and v3(N)=6. M7b.3a excludes k=0;
+the new k=1 proof uses 88 finite ordinary-label closures and a
+12-slot abundance bound, conditional on the reviewed classical
+R<=2 lemma. The k=2 proof excludes 5 and7, then enumerates
+1236 finite eligible-label assignments for a small ordinary
+seed. Four relaxed assignments survive closure, and both final
+abundancy envelopes are strictly below 2. Neither Nielsen nor
+a classical source-count theorem is used for k=2. No exponent
+cap or numerical LP bound is used. The result awaits independent review.
+
+```python
+from sigmagraph.restricted_h2_six import (
+    six_record, verify_six_record, build_six_model, six_problem,
+)
+from sigmagraph.certificates import verify_certificate_record
+assert verify_six_record(six_record())
+for k in (1,2):
+    m,c,b,w = six_problem(eligible_count=k)
+    assert m.verify(c,b,w)
+    assert verify_certificate_record(m.certificate_record(c,b,w),
+                                     accepted_assumptions=m.assumptions)
+```
+
+See the [arithmetic record](notes/m7b-3c-arithmetic-record.json)
+and [referee packet](notes/m7b-3c-referee-packet.md). The f=2
+branches remain partially reduced. No M7c or M8 work started.
