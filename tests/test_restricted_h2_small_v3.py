@@ -42,6 +42,14 @@ def test_arithmetic_record_and_tampering():
         assert Counter(fs) == factorint(p*p+p+1)
         seen.update(q for q in fs if q != 3)
     assert seen == {1093,398581,1621,32668561,7,13,9631}
+    assert Counter(record["six_large_factors"]) == factorint(32668561**2+32668561+1)
+    sets = record["chain_labels"]
+    assert set(sets["six_left"]) == seen
+    assert set(sets["six_right"]) == set(sets["six"]) | {7,13,1693,2309087647}
+    assert len(set(sets["six_left"]) | set(sets["six_right"])) == 9
+    assert (32668561+1)%19 == 0 and 19 not in seen
+    assert factorint(13**2+13+1) == {3:1,61:1}
+    assert factorint(61**2+61+1) == {3:1,13:1,97:1}
 
 
 def test_independent_four_replay():
@@ -123,6 +131,23 @@ def test_exact_fixed_valuation_and_edges(f,k):
         row=m.row_index[m.valuation_prefix+name]
         assert tuple(row.dense())==tuple(m.vector(terms))
         assert (row.rhs,row.relation)==(rhs,rel)
+    if f in (2,6):
+        labels = ((13,61,97) if f==2 else (1093,398581) if k==1
+                  else (1093,398581,1621,32668561))
+        row=m.row_index[m.valuation_prefix+"nonordinary-chain"]
+        expected={x(t):1 for t in m.types if not t.ordinary
+                  and any(t.admits_label(q) for q in labels)}
+        assert tuple(row.dense())==tuple(m.vector(expected))
+        assert row.rhs==1 and row.relation==">="
+    if f==2:
+        row=m.row_index[m.valuation_prefix+"euler-two-chain"]
+        expected={x(t):1 for t in m.types if not t.ordinary
+                  and any(t.admits_label(q) for q in (13,61))}
+        for t in m.types:
+            if t.special and t.residue%3==2:
+                expected[x(t)]=expected.get(x(t),0)-1
+        assert tuple(row.dense())==tuple(m.vector(expected))
+        assert row.rhs==0 and row.relation==">="
     if f!=4 and not (f==6 and k==0):
         with pytest.raises(ValueError):
             small_v3_exclusion_problem(f,eligible_count=k)
