@@ -818,4 +818,11 @@ rows and columns. The new proof conditional on Case A is
 elementary apart from exact finite replay; the prior reduction
 to that case uses the imports. Cases B and C receive further
 necessary restrictions but remain open. Nazarov is not a
-premise. Independent review required. No M7c or M8 work.
+premise. Claude independently reproduced the mathematics and
+arithmetic and recommended acceptance with minor revisions;
+see the [author response](notes/m7b-3b-2-referee-response.md).
+The new row is redundant in k=0,1,3, informative in k=2 and
+the unsplit model. The optional verify_canonical_certificate
+helper checks the canonical single-row certificate with explicit
+assumption acceptance, without changing the generic scope gate.
+No M7c or M8 work.

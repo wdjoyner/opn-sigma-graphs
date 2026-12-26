@@ -41,8 +41,9 @@ WITNESSES = {
     13537:(523,116803),17293:(13,7668337),28057:(13,20185213),
     30103:(19,307,51787),86143:(31,337,236773),
     142591:(11551,586741),147073:(7210204801,),
-    427001:(13,163,86045437),104670301:(1549,),
-    162433359941:(3433,6379),193091463181:(31,),
+    427001:(13,163,86045437),
+    # The following three entries omit additional non-3 prime factors.
+    104670301:(1549,),162433359941:(3433,6379),193091463181:(31,),
 }
 
 # (high source, j) -> selected primitive factors of Phi_(5**j).
@@ -59,6 +60,7 @@ CYCLOTOMIC_WITNESSES = {
     (16651,1):(31,101,2131,2304362741),
     (19441,1):(11,31,131,58144464701),
     (24571,1):(71,1466741,700047031),
+    # The following three entries omit additional non-5 prime factors.
     (59221,2):(151,), (8715961,1):(162433359941,),
     (7210204801,1):(54151,),
 }
@@ -81,8 +83,8 @@ def eligible(r):
     return r!=61 and r%15==1 and prime(r)
 
 
-@lru_cache(None)
 def verify_witnesses():
+    # Recheck mutable witness tables on every call. Only primality is cached.
     return all(prime(s) and qs and len(set(qs))==len(qs) and
                all(prime(q) and q%3==1 and (s*s+s+1)%q==0 for q in qs)
                for s,qs in WITNESSES.items()) and all(
@@ -258,7 +260,7 @@ def verify_record(value):
 # Optional typed refinement, without changing previous models.
 from .certificates import (M7B_CASES, M7B_RESIDUES, M7B3_VALUATIONS,
     M7B3B_PROOF, M7B3B2_PROOF, M7B_CLASSICAL_ASSUMPTION,
-    M7B_NIELSEN_ASSUMPTION)
+    M7B_NIELSEN_ASSUMPTION, verify_certificate_record)
 from .relaxation import ConstraintRow, Scope, x
 from .restricted_h2_ordinary_three import (H2OrdinaryThreeModel,
     build_ordinary_three_model)
@@ -302,6 +304,25 @@ def ordinary_three_refined_problem(**kwargs):
     key=m.refined_prefix+'euler2-absent'
     row=m.row_index[key]
     return m,row.dense(),row.rhs,{key:1}
+
+
+def verify_canonical_certificate(value, *, accepted_assumptions=(), **kwargs):
+    """Check this specific one-row certificate against a rebuilt model.
+
+    Unlike the generic gate, this deliberately accepts only the exact
+    canonical serialization for the supplied model configuration. It
+    does not authenticate arbitrary certificates or prove the premises.
+    Callers must explicitly accept the required assumptions.
+    """
+    try:
+        model,c,b,w=ordinary_three_refined_problem(**kwargs)
+        expected=model.certificate_record(c,b,w)
+        return (type(value) is dict
+                and json.dumps(value,sort_keys=True)==json.dumps(expected,sort_keys=True)
+                and verify_certificate_record(value,
+                    accepted_assumptions=accepted_assumptions))
+    except (ValueError,TypeError,KeyError):
+        return False
 
 
 if __name__=='__main__':

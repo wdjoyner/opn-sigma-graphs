@@ -2,7 +2,8 @@
 
 26 December 2026. Editor: David Joyner. Author: ChatGPT.
 Base: merged PR #17, baeb27197a5a49695ae5c31d90dd5b9373b68e70.
-Proposed for independent mathematical and software review.
+Independently reviewed by Claude at head 1febee6: accept with minor revisions.
+See the [author response](m7b-3b-2-referee-response.md).
 
 ## 1. Result and dependencies
 
@@ -89,9 +90,10 @@ rest of the proof the only possible nonordinary residue-one
 labels are Q={13,r}; all other labels besides Euler 5 are
 ordinary. Prime 7 remains absent.
 
-The preliminary reduction actually uses only three guaranteed
-levels, although e>=9 is used in the subsequent abundancy
-proof. All levels supply distinct primitive targets; in the
+Lemma 2 is a paper proof: the arithmetic module replays
+Lemma 1's numerical witnesses, not the deduction of Lemma 2.
+The capacity contradiction uses only the two levels j=2,3,
+although e>=9 is used in the subsequent abundancy proof. All levels supply distinct primitive targets; in the
 reduced case neither 13 nor r nor 5 can be such a target,
 so all e targets are ordinary. At most one is residue one
 by the 3-budget. We do not treat their mere number as an
@@ -104,7 +106,12 @@ The new module contains 100 ordinary-source entries and 22
 divisibility witnesses, not claims of complete factorizations.
 The ordinary edges record selected non-3 prime divisors of
 F(s). The high-source entries record selected prime factors
-of Phi_5(r) or Phi_25(r). Every source and target is tested
+of Phi_5(r) or Phi_25(r). The referee confirmed that the only ordinary entries omitting
+non-3 prime factors are 104670301, 162433359941, 193091463181,
+and the only cyclotomic entries omitting non-5 prime factors
+are (59221,2), (8715961,1), (7210204801,1). The source marks
+these six entries; all remain witnesses, not required full
+factorizations. Every source and target is tested
 prime by exact trial division (the largest target is
 322099207841); every ordinary edge is checked by integer
 modular arithmetic, and every cyclotomic edge by the two
@@ -172,7 +179,8 @@ that any of the discovery assignments represented OPNs.
 
 The committed JSON records the exact summary and rational
 envelope, and replay() regenerates the full 81 first closures
-and 33 fixed-support assignments, including their seen sets
+and 33 total fixed-support checks (8 small high-prime checks
+plus 25 second-stage assignments), including their seen sets
 and reasons. No unresolved leaf is discarded.
 
 ## 4. The infinite complementary branch
@@ -254,8 +262,17 @@ are explanatory; all comparisons use rational arithmetic.
 | 400 | 10 | 10^6 | 4 | 1.99994781306 |
 | 500 | 12 | 10^6 | 4 | 1.99109838385 |
 
-These alternatives all have a positive exact margin, but
+These six alternatives all have a positive exact margin, but
 are not installed as alternative production certificates.
+The referee additionally verified that six slots still close
+(approximately 1.99844), whereas seven slots (2.00204),
+D=2 (2.055) and cutoff 380 (2.0017) do not. These rounded
+values are referee diagnostics; the regression checks the
+exact comparisons. Failed upper envelopes are not counterexamples.
+Four traversal orders give the same 25 assignments; retaining
+the full table closure gives a superset of 43 pairs, all closed.
+A separate closure using SymPy factorizations reproduced the
+pinned counts. These are independent referee checks.
 The cutoff-400 result alone does not assert a new finite
 replay at 400. No minimal parameter claim is made.
 Test-only sensitivity also cross-checks the tail against
@@ -345,6 +362,15 @@ The one-row certificate takes the verified arithmetic theorem
 as a premise. The gate preserves the earlier trust boundary:
 it verifies the required assumption subsets and submitted
 linear combination, not canonical provenance of all fields.
+The new row has nonzero coefficients, but is redundant (vacuous
+as a further restriction) in slices k=0,1,3: k=0,1 are already
+infeasible under the prior imported eligible-min bound, and
+k=3 already forces all three nonordinary primes to be residue
+one. It is informative in k=2 and the unsplit model. The
+optional verify_canonical_certificate helper checks the exact
+canonical single-row certificate serialization against a rebuilt
+model and then applies the unchanged gate with explicit assent.
+It is intentionally not a generic certificate authenticator.
 Reconstruct the canonical row and replay the arithmetic.
 
 Standalone Python exact trial-division and rational arithmetic
@@ -353,12 +379,22 @@ Exploratory SymPy factorization was used only to discover
 witnesses, never for production acceptance. The local
 repository clone failed DNS, so the integrated suite is
 submitted to the existing Python 3.10/3.12 CI workflow.
-No integrated pass is claimed until the actual workflow
-results are retrieved. Author-written independent-style
-regressions are not Claude's independent referee tests.
+The reviewed head 1febee627ac5bf9dc75da947280101ad07a81de6
+passed 1424 tests with one skipped and zero failures in both
+Python 3.10 (195.49 s) and 3.12 (117.89 s), in
+[CI run 51997742553](https://github.com/wdjoyner/opn-sigma-graphs/actions/runs/51997742553).
+Claude independently reported the same counts on Python 3.12.3
+and 3.13.18; the supplied 82-test file is now committed unchanged.
+The revised combined suite has separate CI. The earlier ad hoc
+JavaScript cross-check is not a retained reproducibility artifact
+and is not relied on as verification evidence; use the committed
+Python replay and independent referee file instead.
+The witness verifier now rechecks both mutable tables each time;
+only primality results (functions of integer inputs) are cached.
 
     python -m sigmagraph.restricted_h2_ordinary_three_refined
     python -m pytest tests/test_restricted_h2_ordinary_three_refined.py -q
+    python -m pytest tests/test_restricted_h2_ordinary_three_refined_referee.py -q
     python -m pytest -q
 
 Literature: Ochem--Zelinsky, [arXiv:2607.19746v1](https://arxiv.org/html/2607.19746v1),

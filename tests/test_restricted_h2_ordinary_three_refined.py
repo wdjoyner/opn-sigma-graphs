@@ -154,3 +154,53 @@ def test_model_and_gate(k):
     target['scope']='restricted_opn_necessary_condition'
     with pytest.raises(ValueError):
         verify_certificate_record(bad,accepted_assumptions=model.assumptions)
+
+
+def test_witness_mutation_after_success_is_rechecked(monkeypatch):
+    committed=m.record()
+    assert m.verify_witnesses() and m.verify_record(committed)
+    # The first successful call must not mask a later invalid witness.
+    with monkeypatch.context() as patch:
+        patch.setitem(m.WITNESSES,104670301,(7,))
+        assert not m.verify_witnesses()
+        assert not m.verify_record(committed)
+    with monkeypatch.context() as patch:
+        patch.setitem(m.CYCLOTOMIC_WITNESSES,(31,1),(13,))
+        assert not m.verify_witnesses()
+        assert not m.verify_record(committed)
+    assert m.verify_witnesses() and m.verify_record(committed)
+
+
+def test_check_lower_and_survive_diagnostic_branches():
+    # Neither input is asserted realizable. 17 has no outgoing entry.
+    reason,seen=m.check(541,(17,))
+    assert reason=='lower' and seen==(13,17,541)
+    reason,seen=m.check(541)
+    assert reason=='survive' and seen==(13,541)
+
+
+@pytest.mark.parametrize('params',[{'slots':7},{'degree':2},{'limit':380}])
+def test_weakened_envelope_fails(params):
+    _,_,_,A,T=m.envelope(**params)
+    assert not A<2*(1-T)
+
+
+def test_six_slots_still_close():
+    _,_,_,A,T=m.envelope(slots=6)
+    assert T<1 and A<2*(1-T)
+
+
+@pytest.mark.parametrize('k',[None,0,1,2,3])
+def test_canonical_single_row_helper(k):
+    model,c,b,w=m.ordinary_three_refined_problem(eligible_count=k)
+    record=model.certificate_record(c,b,w)
+    accepted=model.assumptions
+    assert m.verify_canonical_certificate(record,eligible_count=k,
+                                          accepted_assumptions=accepted)
+    assert not m.verify_canonical_certificate(record,eligible_count=k)
+    bad=copy.deepcopy(record)
+    row=next(r for r in bad['rows'] if r['identifier']==model.rows[-1].identifier)
+    row['rhs']='1'
+    bad['bound']='1'
+    assert not m.verify_canonical_certificate(bad,eligible_count=k,
+                                              accepted_assumptions=accepted)
