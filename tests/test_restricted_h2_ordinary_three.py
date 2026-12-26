@@ -46,18 +46,18 @@ def test_record_and_tampering():
 
 
 @lru_cache(maxsize=None)
-def independent_tail(p,known,unknown):
+def independent_tail(p,known,unknown,degree=DEGREE,scale=SCALE):
     # Independent vector enumeration, not the author's recursive routine.
     # Use the same rational rounding grid to check the recorded tree.
     q=known+unknown
-    r=tuple(F(isqrt(SCALE*SCALE//v)+1,SCALE) for v in q)
+    r=tuple(F(isqrt(scale*scale//v)+1,scale) for v in q)
     # Check each rational rounded reciprocal square root exactly.
     assert all(v*t*t>1 for v,t in zip(q,r))
     C=F(p+1,p)**2
     total=F(0)
     head=F(0)
-    for a in product(range(DEGREE+1),repeat=len(q)):
-        if sum(a)>DEGREE:
+    for a in product(range(degree+1),repeat=len(q)):
+        if sum(a)>degree:
             continue
         weight=prod(t**i for t,i in zip(r,a))
         head+=weight
@@ -88,12 +88,15 @@ def test_tail_reconstructed(p,known,unknown):
     assert actual<=_regular_sum(p,known,unknown)
 
 
-@pytest.mark.parametrize("case",CASES)
-def test_independent_branch_replay(case):
+def independent_replay(case, *, degree=DEGREE, scale=SCALE,
+                       slot_extra=0, tail_multiplier=1, u_extra=0,
+                       cutoff=None):
     # Iterative search with SymPy, independently enumerated tail vectors,
     # independent status sets and separate local upper/lower products.
     name,k,e2,L=case
-    U=2-int(e2)
+    if cutoff is not None:
+        L=cutoff
+    U=2-int(e2)+u_extra
     ps=tuple(map(int,primerange(5,L+1000)))
     stop=sum(p<=L for p in ps)
     I=lambda p: F(p**3-1,(p-1)*p*p)
@@ -132,7 +135,7 @@ def test_independent_branch_replay(case):
         if lo>2:
             counts["lower"]+=1
             continue
-        slots=3-len(nonord)+3*U-len(o1)-sum(inc[v] for v in o1)
+        slots=3-len(nonord)+3*U-len(o1)-sum(inc[v] for v in o1)+slot_extra
         extra=tuple(v for v in ps[i:] if v not in forced)[:slots-len(forced)]
         assert len(extra)==slots-len(forced)
         up=base*prod(F(v,v-1) for v in high)
@@ -141,12 +144,13 @@ def test_independent_branch_replay(case):
         p=ps[i]
         if up<2:
             unknown=tuple(v for v in ps[i:] if v%3==1)[:k-len(q)]
-            T=independent_tail(p,q,unknown)
+            T=tail_multiplier*independent_tail(p,q,unknown,degree,scale)
             if T<1 and up<2*(1-T):
                 counts["upper"]+=1
                 continue
         if i==stop:
-            pytest.fail("unresolved branch: "+repr((ordinary,high,euler,pending)))
+            counts["survive"]+=1
+            continue
         # Build allowed statuses independently from the author's recursion.
         allowed={0,1,2,3}
         if p in inc:
@@ -176,6 +180,13 @@ def test_independent_branch_replay(case):
             stack.append((i+1,absent,ordinary,high+(p,),euler,inc))
         if 3 in allowed:
             stack.append((i+1,absent,ordinary,high,p,inc+eu[p]))
+    return counts
+
+
+@pytest.mark.parametrize("case",CASES)
+def test_independent_branch_replay(case):
+    counts=independent_replay(case)
+    assert not counts["survive"]
     assert tuple(sorted(counts.items()))==replay(case)[0]
 
 
@@ -237,3 +248,87 @@ def test_scope_and_mutations(name,k):
         bad["multipliers"][new]=bad["multipliers"].pop(old)
         with pytest.raises(ValueError):
             verify_certificate_record(bad,accepted_assumptions=a)
+
+
+# These deliberately weaker or alternate parameters are diagnostics, not
+# alternative installed certificates. Each surviving leaf is unresolved.
+# Adapted from the referee's reported experiments; not his test file.
+SUBSTANTIVE_CASES = (CASES[0], CASES[1], CASES[4], CASES[5])
+
+
+def test_pinned_parameters():
+    assert (DEGREE, SCALE)==(10,10**6)
+    assert tuple(c[3] for c in CASES)==(1000,2000,300,300,300,300)
+
+
+@pytest.mark.parametrize("options,expected",[
+    (dict(degree=6,scale=10**4),2),
+    (dict(u_extra=1),3),
+    (dict(degree=12),0),
+])
+def test_referee_parameter_sensitivity(options,expected):
+    counts=[independent_replay(c,**options) for c in SUBSTANTIVE_CASES]
+    assert sum(bool(c["survive"]) for c in counts)==expected
+
+
+def test_slot_and_tail_sensitivity():
+    assert independent_replay(CASES[1],slot_extra=2)["survive"]>0
+    for case in CASES[4:]:
+        assert independent_replay(case,tail_multiplier=3)["survive"]>0
+
+
+@pytest.mark.parametrize("cutoff,unresolved",[(1000,3),(1200,3),(1500,2),
+                                               (1800,0),(3000,0)])
+def test_euler5_cutoff_sensitivity(cutoff,unresolved):
+    counts=independent_replay(CASES[1],cutoff=cutoff)
+    assert counts["survive"]==unresolved
+    if cutoff==3000:
+        assert tuple(sorted(counts.items()))==replay(CASES[1])[0]
+
+
+@pytest.mark.parametrize("p,known,lower,actual",[
+    (5,(),(7,13),(13,31)),
+    (5,(),(7,13,19),(7,13,31)),
+    (101,(),(7,13),(19,61)),
+    (101,(7,13),(103,),(103,)),
+    (101,(13,),(19,31),(31,61)),
+    (1009,(19,61),(),()),
+    (2003,(13,61),(2017,),(2029,)),
+    (307,(13,),(313,),(337,)),
+])
+def test_tail_dominates_actual_larger_support(p,known,lower,actual):
+    # Enumerate prime sources directly and repeatedly divide F(s) by the
+    # actual support. This does not use exponent-vector enumeration or
+    # integer factorization, and the actual unknown labels can differ
+    # from the lower labels in the upper envelope.
+    from sympy import isprime
+    assert len(lower)==len(actual)
+    assert all(b<=q for b,q in zip(lower,actual))
+    support=known+actual
+    assert len(support)==len(set(support))
+    assert all(isprime(q) and q%3==1 for q in support)
+    total=F(0)
+    for s in map(int,primerange(p,400001)):
+        if s%6!=5:
+            continue
+        n=s*s+s+1
+        for q in support:
+            while n%q==0:
+                n//=q
+        if n==1:
+            total+=F(s+1,s*s)
+    assert total<=_regular_sum(p,known,lower)
+    # F(5)=31, F(191)=7*13^2*31, F(2819)=19^4*61.
+    # These checks ensure several cases have genuine positive terms.
+    if (p,known,actual) in ((5,(),(13,31)),(5,(),(7,13,31)),
+                           (101,(),(19,61)),(1009,(19,61),())):
+        assert total>0
+
+
+def test_default_partition_vacuity():
+    m=build_ordinary_three_model(eligible_count=3)
+    for name in ("ordinary5-absent","euler2-five"):
+        row=m.row_index[m.two_prefix+name]
+        assert not row.coefficients and row.rhs==0
+    for name in ("contains5or7","euler2-minexp","contains7"):
+        assert m.row_index[m.two_prefix+name].coefficients
