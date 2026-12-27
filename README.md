@@ -1098,9 +1098,10 @@ assert u.verify_bound(v, prev, old, accepted_premises=PREMISES)
 
 [Design report](notes/m7b-7-design-report.md) ·
 [Arithmetic record](notes/m7b-7-arithmetic-record.json) ·
-[Independent review packet](notes/m7b-7-referee-packet.md)
+[Independent review packet](notes/m7b-7-referee-packet.md) ·
+[Response to Claude](notes/m7b-7-referee-response.md)
 
-Proposed for review. Eleven additional divisors of f+1 are excluded,
+Eleven additional divisors of f+1 are excluded,
 including 197, 199, 211 and 223. Divisibility by 13, 71 or 103 forces
 f>100000000. With the earlier premises **H=2 implies f≥240**.
 The first open index is 241. For H=2 with 3 high, the ordinary

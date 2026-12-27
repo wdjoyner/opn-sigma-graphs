@@ -185,3 +185,15 @@ def test_envelope():
     assert V["count"] == 890748 and len(V["retained"]) == 322
     with pytest.raises(ValueError):
         m.interval({}, set(), 50, 50)
+
+
+def test_free_branches_without_outside_vertices():
+    """Section 5 comparison with only targets through the graph cutoff."""
+    edges, _ = m.graph(m.LIMIT)
+    halves = {s: m.prior.factor_list((s + 1) // 2) for s in edges if s % 4 == 1}
+    free = [row for row in V["branches"] if not row["p"]]
+    assert [row["d"] for row in free] == [13, 71, 103]
+    for row in free:
+        reduced, _ = m.branch(row["d"], 0, row["r"], edges, halves, U["small"])
+        assert (reduced["ordinary"], reduced["eulers"]) == (1500, 234)
+        assert (row["ordinary"], row["eulers"]) == (560, 74)

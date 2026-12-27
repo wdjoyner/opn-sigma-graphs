@@ -1,7 +1,8 @@
 # M7b.7 — Recursive exclusions and interval sieves
 
 27 December 2026. Editor David Joyner. Mathematical and programming
-author ChatGPT. Base 1432571. Proposed for independent review.
+author ChatGPT. Base 1432571. Claude recommended acceptance with minor
+revisions at d35c38c. See the [response](m7b-7-referee-response.md).
 
 ## 1. Results
 
@@ -90,14 +91,23 @@ All logarithms are natural. Put L=log D. For L≥6 we claim
 
 where χ₃ is the nonprincipal character mod 3. The harmonic sum H(y)
 through floor(y) is ≥log y+0.30 for y≥1 with an extra 0.14 for y≥3.
-Indeed H(k)−log(k+1) increases, so check k=1,3. Consequently the
-double harmonic sum T(D) is at least
+Indeed H(k)−log(k+1) increases, so check k=1,3. Apply this bound
+to H(D/a) in the double harmonic sum. The extra .14 occurs for a≤D/3.
 
-    ∫₁ᴰ H(t)dt/t + .30 H(D) + .14 H(D/3)
-    ≥ L²/2 + .60 L + .28(L−log 3).
+    T(D) = Σ_{a≤D} H(D/a)/a
+         ≥ ∫₁ᴰ H(t)dt/t + .30 H(D) + .14 H(D/3).
 
-Here the integral sums log(D/a)/a. In particular T(y)≥log²(y)/2
-for y≥1. Pairing 1/(3j+1)−1/(3j+2) gives lower bounds .5,.55,.575,.590
+The integral equals Σ_{a≤D} log(D/a)/a by integrating each 1/a
+from a to D against dt/t. Inside the integral apply the harmonic
+bound again, including the extra .14 from 3 onward. For the two
+remaining terms it suffices to use H(y)≥log y. Thus
+
+    ∫₁ᴰ H(t)dt/t          ≥ L²/2 + .30 L + .14(L−log 3),
+    .30 H(D) + .14 H(D/3) ≥        .30 L + .14(L−log 3).
+
+Adding gives T(D)≥L²/2 + .60 L + .28(L−log 3). The weaker
+T(y)≥log²(y)/2 holds for all y≥1 by using H(t)≥log t throughout.
+Pairing 1/(3j+1)−1/(3j+2) gives lower bounds .5,.55,.575,.590
 for the character sum with reciprocal weights starting at cutoffs
 1,5,11,23 respectively. Hence W dominates
 
@@ -245,10 +255,12 @@ over the union only after checking each forced chain consistently.
 In each free row the inside (O,E) counts after strict rounds are
 (2201,1180), (625,293), (567,92), (562,87). The common-role and
 capacity search then removes ordinary 6229 and 13103 and 13 more
-Euler candidates, leaving (560,74), least Euler 3217. In a comparison
-run omitting the outside vertices and edges to them, the corresponding
-ordinary count after closure was 1500. This last diagnostic is not
-used in the proof. The record stores each round as total deletions
+Euler candidates, leaving (560,74), least Euler 3217. Omitting the
+outside vertices and edges to them gives (1500,234) after closure in
+each free branch. The author test
+`test_free_branches_without_outside_vertices` reproduces this
+comparison. No exclusion depends on the comparison.
+The record stores each round as total deletions
 in O,E followed by remaining inside counts. The digest covers the
 two sorted lists of inside survivors.
 
@@ -300,9 +312,18 @@ roots of the bases are ≤x,y, respectively,
 
     I(s²)−1 ≤ min((Y+1)/Y², 2((Y+1)/Y)² x^i y^j).
 
-Sum the minimum through degree twelve, then sum the second term
-geometrically for higher degrees. Double the sum for the two choices
-at 3. This gives a regular log bound below .000000457.
+To see the slack in the second term, write M for the monomial.
+Since M≤F(s)<(s+1)²,
+
+    I(s²)−1 = ((s+1)/s)²/(s+1) ≤ ((Y+1)/Y)²/√M
+             ≤ ((Y+1)/Y)² x^i y^j.
+
+The factor 2 inside the minimum is therefore optional. We keep it
+to reproduce the reviewed certificate exactly. Sum the minimum
+through degree twelve, then sum the second term geometrically for
+higher degrees. The separate doubling of this sum accounts for
+both F(s)=M and F(s)=3M.
+This gives a regular log bound below .000000457.
 Let u be this exact upper estimate plus 1+1/Y times the irregular
 reciprocal bound. For 0≤u<1, exp(u)≤1+u+u²/(2(1−u/3)) by successive
 term ratios. Multiply that rational bound by the two rounded products
@@ -325,9 +346,19 @@ B and .5a–d eliminate C at k=3. See [5d §1](m7b-3b-5d-design-report.md)
 and the [classical citation audit](m7a-referee-response.md), including
 the secondary-source Nagell premise. These proofs are accepted inputs.
 
-The previous 46 exclusions plus the 11 in §1 leave only 13,71,103,241
-among odd indices 9 through 241. The first three violate §6. For all
-higher indices retain the 57 nondivisibilities and the earlier
+M7b.6 already gives f≥222, hence n≥223. The previous 46 exclusions
+plus the 11 in §1 leave only 241 among odd indices 223 through 241.
+In particular, 225 is divisible by 9, 231 by 11, 235 by 47 and 237 by
+79. The new trees exclude 223,227,229,233,239 directly. Thus f≥240
+without invoking the new bound in §6. None of 13,71,103 divides an
+odd index in this interval. The separate result f>10⁸ for those
+families uses the earlier role and seed restrictions and applies
+independently of the small-valuation reductions. The software gate
+checks the entire record, including this separate result.
+
+Over the wider range of odd indices 9 through 241 the same 57
+divisors leave 13,71,103,241. For all higher indices retain the
+57 nondivisibilities and the earlier
 restrictions. Either none of 13,71,103 occurs or just one occurs
 (disjoint high choices), with the corresponding §4–6 conditions.
 In particular that divisor occurs only to the first power for 13

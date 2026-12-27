@@ -356,9 +356,10 @@ ordinary intermediates under a common Euler choice. H=1 is separate.
 ### M7b.7 — Recursive exclusions and interval sieves
 
 [Proof](m7b-7-design-report.md) · [Record](m7b-7-arithmetic-record.json) ·
-[Review packet](m7b-7-referee-packet.md)
+[Review packet](m7b-7-referee-packet.md) ·
+[Response to Claude](m7b-7-referee-response.md)
 
-Proposed for independent review. Added 11 uniform exclusions for
+Added 11 uniform exclusions for
 57 total. Recursive ordinary and Euler propagation with common-role
 closure and translated interval counts gives f>100000000 at 13,71,103.
 Under the earlier premises H=2 implies f≥240. The reciprocal-tail
