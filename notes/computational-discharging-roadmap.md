@@ -341,3 +341,14 @@ Combining with M7b.4 and its earlier premises (Nagell via secondary
 sources) gives H=2 ⇒ f≥162. Next investigate effective finite
 sieve sums and ordered suppliers, especially when both roles are
 free. Index 163 and the general unbounded case remain open.
+
+### M7b.6 — Full squarefree sum and sieved padding
+
+[Proof](m7b-6-design-report.md) · [Record](m7b-6-arithmetic-record.json) ·
+[Review packet](m7b-6-referee-packet.md)
+
+Proposed uniform reciprocal tail 94/log x for x≥exp(24) when H=2
+and 3 is high. Seven new uniform exclusions and six bounded families
+through f=50000 yield f≥222 under the M7b.5 premises. The first open
+index is 223. Further M7b work could propagate absent targets through
+ordinary intermediates under a common Euler choice. H=1 is separate.

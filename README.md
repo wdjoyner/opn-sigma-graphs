@@ -1066,3 +1066,29 @@ assert ext.verify_bound(new, old, accepted_premises=PREMISES)
 ```
 
 These calls replay arithmetic. The analytic proof requires human review.
+
+## M7b.6 — Uniform sieve and irregular ordinary sources
+
+[Design report](notes/m7b-6-design-report.md) ·
+[Arithmetic record](notes/m7b-6-arithmetic-record.json) ·
+[Independent review packet](notes/m7b-6-referee-packet.md)
+
+For H=2 with 3 high, the proposed reciprocal tail bound above x is
+94/log x for x≥exp(24), including irregular sources. This proof
+requires human review. Seven more divisors of f+1 are excluded,
+including 163. Divisibility by 13,71,103,197,199 or 211 forces
+f>50000. With the preceding premises **H=2 implies f≥222**.
+Index 223 and the general H=1 and H=2 questions remain open.
+
+```python
+import json
+from pathlib import Path
+from sigmagraph import restricted_h2_uniform as u
+from sigmagraph.restricted_h2_layers import PREMISES
+
+v, prev, old = [json.loads(Path(f"notes/m7b-{name}.json").read_text())
+                for name in ("6-arithmetic-record", "5-arithmetic-record", "4-sieve")]
+assert u.verify_sieve(v, prev, accepted_premises=u.ext.prior.SIEVE_PREMISES)
+# Only after accepting the reviewed earlier reductions and classical inputs
+assert u.verify_bound(v, prev, old, accepted_premises=PREMISES)
+```
