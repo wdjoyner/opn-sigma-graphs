@@ -252,3 +252,20 @@ six specified high pairs. The unknown-label branches remain
 open. M7b.3b.5b should investigate them using rigorously
 covered finite disjunctions and unbounded-label envelopes,
 after independent review. No M7b.4/M7c/M8 work is begun.
+
+
+### M7b.3b.5b: Case C k=3, Euler-97 exclusion (26 December 2026)
+
+Proposed after merged and independently reviewed PR #21:
+[design report](m7b-3b-5b-design-report.md),
+[arithmetic record](m7b-3b-5b-arithmetic-record.json),
+[referee packet](m7b-3b-5b-referee-packet.md).
+The residual Euler97 branch with high7 and an unknown high
+label s closes: s=13,61 by two fixed-support searches (52 nodes);
+other s by the forced ordinary13/61 one-unit capacity, 39
+compatible seeds, 109 candidates and an unbounded complement.
+The finite candidate and all-large bounds are exact, strictly
+below two, with no exceptional exponent cap. Next proposed
+increment after independent review: M7b.3b.5c, Euler13.
+The six unknown-Euler high pairs remain open as well.
+No new typed row, M7b.4/M7c/M8.
