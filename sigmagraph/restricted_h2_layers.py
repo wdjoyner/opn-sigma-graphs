@@ -45,7 +45,7 @@ def witnesses(n):
     return tuple(used), n
 
 
-def replay(labels, seed=None, p=0, r=0):
+def replay(labels, seed=None, p=0, r=0, *, factor_witnesses=None):
     """Incoming witnesses from 3 (or Phi_5(r) in a fixed p=5 trial).
 
     seed is an additional ordinary source, with NO fictitious incoming edge.
@@ -54,7 +54,7 @@ def replay(labels, seed=None, p=0, r=0):
     counts, live, events, unused, lower = Counter(), [], [], set(), []
 
     def expand(n):
-        factors, rest = witnesses(n)
+        factors, rest = (factor_witnesses or witnesses)(n)
         if rest > 1:
             unused.add((n, rest))
         return Counter(factors)
