@@ -367,3 +367,17 @@ constants are now 67 generally with 3 high and 40 on these families.
 The f-independent product estimate remains too large. Index 241,
 unrestricted exceptional assignments and the separate H=1 problem
 remain open.
+
+### M7b.8 — Remaining cofactors and exceptional exponents
+
+[Design report](m7b-8-design-report.md) ·
+[Arithmetic record](m7b-8-arithmetic-record.json) ·
+[Independent review packet](m7b-8-referee-packet.md)
+
+Proposed for review. If 13, 71 or 103 divides f+1 then f>350000000
+and 3 does not divide a+1. In both fixed Euler branches all prime
+factors of a+1 and (e+1)/2 are at least 37. For H=2 with 3 high,
+the ordinary reciprocal tail above x≥exp(24) is ≤59.1/log x,
+improved to 35.35/log x on the three families. The uniform product
+bound remains insufficient. The earlier conditional f≥240 stands,
+with index 241 open.
