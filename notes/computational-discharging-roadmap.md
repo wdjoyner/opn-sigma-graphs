@@ -352,3 +352,17 @@ and 3 is high. Seven new uniform exclusions and six bounded families
 through f=50000 yield f≥222 under the M7b.5 premises. The first open
 index is 223. Further M7b work could propagate absent targets through
 ordinary intermediates under a common Euler choice. H=1 is separate.
+
+### M7b.7 — Recursive exclusions and interval sieves
+
+[Proof](m7b-7-design-report.md) · [Record](m7b-7-arithmetic-record.json) ·
+[Review packet](m7b-7-referee-packet.md)
+
+Proposed for independent review. Added 11 uniform exclusions for
+57 total. Recursive ordinary and Euler propagation with common-role
+closure and translated interval counts gives f>100000000 at 13,71,103.
+Under the earlier premises H=2 implies f≥240. The reciprocal-tail
+constants are now 67 generally with 3 high and 40 on these families.
+The f-independent product estimate remains too large. Index 241,
+unrestricted exceptional assignments and the separate H=1 problem
+remain open.
