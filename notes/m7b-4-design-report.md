@@ -1,20 +1,23 @@
 # M7b.4 — A divisor sieve for the exponent of 3
 
 27 December 2026. David Joyner, editor. ChatGPT, mathematical and
-programming author. Base 2c98f1f (PR #24). Proposed for independent review.
+programming author. Base 2c98f1f (PR #24). Revised after independent review of 4e04bce. See the [response](m7b-4-referee-response.md).
 
 ## 1. Theorem and scope
 
 Let N be odd and perfect with exactly two nonspecial components of
-exponent at least four. Write f = v₃(N), n = f+1. Assume f ≥ 8.
-Then **none** of the following integers divides n:
+exponent at least four. Write f = v₃(N), n = f+1.
+**Standalone sieve.** None of the following integers divides n:
 
-    D = {9,11,15,17,19,21,23,25,29,31,35,37,39,41,47,49,53}.
+    D = {9,11,15,17,19,21,23,25,29,31,35,37,39,41,43,47,49,53}.
 
-Moreover if 13 or 43 divides n, then f > 80. In particular **f ≥ 58**.
-These statements are computer-assisted. The new step from f ≥ 8 uses
-Euler form, elementary arithmetic and exact odd valuation balance.
-It needs no external estimate on the number of primes or smooth values.
+Moreover if 13 divides n, then f > 80. For any index d tested here,
+d|n already implies f≥d−1≥8. Thus 3 is high in every divisor proof.
+The sieve uses Euler form, elementary arithmetic and exact odd
+valuation balance alone.
+
+**Conditional corollary.** Under the earlier exclusions below, H=2
+implies **f ≥ 58**.
 
 For the implication H=2 ⇒ f≥58, assume the reviewed chain in
 [M7b.3b.5d §1](m7b-3b-5d-design-report.md). Specifically, Euler parity
@@ -142,7 +145,7 @@ indices remain an obstruction to any inference of bounded f.
 
 ## 5. Reproducible tree proof
 
-For each d in D∪{13,43}, the record gives a multiset of primes whose
+For each d in (D∖{43})∪{13}, the original record gives a multiset of primes whose
 product divides (3^d−1)/2. This number divides σ(3^f) whenever d|n,
 by a geometric sum. Start the incoming counter with this multiset.
 A record row uses only its own d. Adding rows for different divisors
@@ -180,31 +183,63 @@ role twice is impossible. The tree can close before the second label
 is assigned. In particular the ordinary chain at 13 can intervene
 first. The d=9 replay has 129 splits, five capacity leaves, 31
 abundant leaves and no open leaf. It applies unchanged to every 9|n.
-All 17 rows of D have zero open leaves. The only open assignments
-in the other two rows, written (p,r), are
+The 17 tree rows in D other than 43 have zero open leaves.
+For 13 the only open (p,r) assignments are (free,797161) and
+(797161,398581). A free label need not occur in any finite list.
+In particular 13|n rules out k=0.
 
-| Divisor | Necessary alternatives |
-|---|---|
-| 13 | (free,797161) or (797161,398581) |
-| 43 | (free,431) |
+### Direct proof for 43
 
-Here free still requires Euler form and distinctness. In particular
-13|n rules out k=0. A free p need not occur in any finite list.
+Claude observed that the unused cofactor in the original 43 row
+is prime. Here is a proof independent of the earlier partial tree.
+Write Q₄₃ = 380808546861411923 and b = 402546032623057. Then
 
-## 6. Closing the two gaps for f≤80
+    (3^43−1)/2 = 431 Q₄₃,
+    Q₄₃−1 = 2·11·43·b,    b−1 = 2⁴·3·7·167·1811·3961333.
 
-First p cannot be 5 in either row. Only r can supply it since 3
-has order four modulo 5 and ordinary sources cannot supply 5.
-Both free-branch high labels are 1 mod 5. Thus 5|a+1 and Φ₅(r)
-divides σ(r^a). In the fixed p=5 replay use the selected factors
-5,2671 for r=797161 and 5,71,191,510101 for r=431. Keep the
-Euler input and omit the original layer inputs, a relaxation.
-Both trees close by strict lower products. In particular p≥13.
+For (m,g)=(b,13) and then (Q₄₃,2), modular powering gives
+g^(m−1) ≡ 1 mod m and g^((m−1)/ℓ) ≢ 1 mod m for every distinct
+prime ℓ in the displayed factorization of m−1. The small primes
+are checked by trial division. Thus g has order m−1, so all m−1
+nonzero residues are units and m is prime. The function proof43
+checks these computations exactly.
+
+Suppose 43|n. Both 431 and Q₄₃ occur, and both are 3 mod 4.
+At least one is ordinary. The following divisibilities suffice:
+
+    7·67·397 | F(431),        7·19·79 | F(Q₄₃),
+    7²·31 | F(67),            7² | F(79).
+
+Hence 7 occurs. If 7 is ordinary, each ordinary source among
+431 and Q₄₃ forces respectively 67 or 79. These intermediate
+primes cannot be Euler. If one large source is high, the other
+source and its intermediate are ordinary. If both sources are
+ordinary, at least one intermediate is ordinary. Either way 7
+receives at least 1+2 units, a contradiction.
+
+Thus 7 is high. Both large labels are now ordinary. Every forced
+prime 3 mod 4 other than 3 and 7 is ordinary. In particular 67
+supplies 31, and the chain 19 → 127 → 5419 → 31 supplies a
+second unit. Also 31 → 331 → 5233, while 431 supplies 397.
+At most one of 397 and 5233 is Euler, and both F values are
+divisible by 31. This gives a third unit at ordinary 31, again
+impossible. The arrows mean prime divisibility of F at ordinary
+sources. This completes the uniform exclusion without a gap
+estimate for 43.
+
+## 6. Closing the 13 gap for f≤80
+
+If p=5 then r=797161. Only r can supply 5 since 3 has order four
+modulo 5 and ordinary sources cannot supply 5. As r≡1 mod 5,
+5|a+1 and Φ₅(r) divides σ(r^a). In the fixed p=5 replay use the
+selected factors 5,2671. Keep the Euler input and omit the original
+layer inputs, a relaxation. The tree closes by a strict lower
+product. In particular p≥13.
 
 Now test each prime s in [5,800] as an additional ordinary source
-in each original layer tree, even if already forced. Assign s once,
+in the 13 tree, even if already forced. Assign s once,
 add F(s)'s witnesses once and give it no artificial incoming unit.
-Of 137 trials per divisor only 41 and 383 reach any open leaf.
+Of 137 trials only 41 and 383 reach any open leaf.
 Their complete assignments are in the record. In particular 41
 allows a free Euler prime, and 383 permits Euler 7210204801.
 Both small sources are retained in the upper product regardless of
@@ -221,7 +256,8 @@ Each actual component is assigned to only one class.
 
 For the last class F(t) is a monomial in Q, with at most one t per
 exponent vector by monotonicity. Sorted bases are at least 13 and
-431, with absent coordinates padded at exponent zero. Put x=7/25,
+431 (we retain the weaker reviewed constant since r≥398581),
+with absent coordinates padded at exponent zero. Put x=7/25,
 y=1/20, L=809 the first prime above 800, C=((L+1)/L)² and z=(L+1)/L².
 Then x²·13>1, y²·431>1. Since √F(t)<t+1,
 
@@ -249,21 +285,19 @@ over all tree tests is
 
 Adding eight padding primes still gives about 1.9995102, nine give
 2.0002574 and fail. Reducing the seed limit to 200 with the same cap
-leaves f=12,42 open in the target interval. These are failures of
+leaves f=12 open in the target interval. These are failures of
 the chosen envelope. No optimality is claimed.
 
 ## 7. Residual disjunction and limits
 
-Among odd n from 9 through 57 the only ones avoiding D are 13 and
-43. Section 6 excludes both. For every remaining candidate:
+Among odd n from 9 through 57 only 13 avoids D. Section 6 excludes
+it. For every remaining candidate:
 
 * f is even and ≥58, and no d in D divides f+1.
-* If neither 13 nor 43 divides f+1, retain k=0,1,2 subject to
+* If 13 does not divide f+1, retain k=0,1,2 subject to
   Section 3 and Euler form. The first index left is 59.
 * If 13 divides f+1, retain f>80 and the two assignments in Section 5,
   with p≥13 and ordinary primes ≤800 confined to {41,383}.
-* If 43 divides f+1, retain f>80, r=431, p≥13 and the same small
-  restriction. Both divisors together are impossible by the r lists.
 
 This is an exhaustive outer disjunction. It does not imply realizability.
 The sieve removes infinitely many arithmetic instances of unbounded
@@ -277,7 +311,16 @@ role. Do not infer uniformity from a finite scan of prime indices.
 
 ## 8. Replay
 
-Run from the repository root:
+The [revised sieve record](m7b-4-sieve.json) pins the retained
+transcripts and exact margins. The original arithmetic record
+preserves all detailed rows including the superseded 43 gap.
+The revised verifier computes only the 13 gap. Run from the root:
+
+    python -m sigmagraph.restricted_h2_sieve > /tmp/sieve.json
+    diff -u notes/m7b-4-sieve.json /tmp/sieve.json
+    python -m pytest -q tests/test_restricted_h2_sieve.py
+
+To reproduce the previously reviewed version:
 
     python -m sigmagraph.restricted_h2_layers > /tmp/layers.json
     diff -u notes/m7b-4-arithmetic-record.json /tmp/layers.json

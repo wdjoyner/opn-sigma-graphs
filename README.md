@@ -1004,29 +1004,34 @@ any external claim. Earlier certificates and APIs are unchanged.
 ## M7b.4 — Divisors of the exceptional index
 
 [Design and proof](notes/m7b-4-design-report.md) ·
-[Exact record](notes/m7b-4-arithmetic-record.json) ·
-[Independent review packet](notes/m7b-4-referee-packet.md)
+[Revised sieve record](notes/m7b-4-sieve.json) ·
+[Detailed arithmetic](notes/m7b-4-arithmetic-record.json) ·
+[Response to review](notes/m7b-4-referee-response.md)
 
-Proposed conditional result, pending independent review. Assume Euler
-form, exact odd valuation balance, Nielsen (2015), the classical
-M7a/M7b.1 small-support exclusions (Nagell via secondary sources)
-and the reviewed reductions through M7b.3b.5d including M7b.3c.
-Then **H=2 implies v₃(N)≥58**. Starting from f=v₃(N)≥8, a tree
-using only ordinary capacities and lower products excludes 17 divisors
-of f+1 uniformly. For divisors 13 and 43 an additional disjoint
-upper product excludes f≤80. The first index left is f+1=59.
+For H=2, **18 divisors of f+1 are excluded uniformly**, where
+f=v₃(N). If 13 divides f+1 then f>80. Each divisor under test
+already forces f≥8. These claims use Euler form and exact odd
+valuation balance with elementary arithmetic. Claude identified the
+additional divisor 43 during independent review.
+
+**Conditional corollary.** H=2 implies f≥58, assuming also Nielsen
+(2015), the classical M7a/M7b.1 small-support exclusions (Nagell via
+secondary sources) and the reviewed reductions through M7b.3b.5d
+including M7b.3c. The first remaining index is f+1=59.
 Neither a bound above on f nor H≥3 follows.
 
 ```python
 import json
 from pathlib import Path
-from sigmagraph import restricted_h2_layers as layers
+from sigmagraph import restricted_h2_sieve as sieve
+from sigmagraph.restricted_h2_layers import PREMISES
 
-value = json.loads(Path("notes/m7b-4-arithmetic-record.json").read_text())
-assert not layers.verify_record(value)
-# Use only after accepting the dependencies in the design report.
-assert layers.verify_record(value, accepted_premises=layers.PREMISES)
+value = json.loads(Path("notes/m7b-4-sieve.json").read_text())
+assert sieve.verify_sieve(value, accepted_premises=sieve.SIEVE_PREMISES)
+assert not sieve.verify_bound(value, accepted_premises=sieve.SIEVE_PREMISES)
+# Only after accepting the earlier dependencies
+assert sieve.verify_bound(value, accepted_premises=PREMISES)
 ```
 
-The verifier replays the new arithmetic only. No existing typed row,
-certificate API or earlier result changes.
+The verifier replays the new arithmetic only. The earlier two-gap
+record and API remain available for reproducing the independent review.
