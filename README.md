@@ -1040,7 +1040,8 @@ record and API remain available for reproducing the independent review.
 
 [Proof and dependencies](notes/m7b-5-design-report.md) ·
 [Exact record](notes/m7b-5-arithmetic-record.json) ·
-[Independent review packet](notes/m7b-5-referee-packet.md)
+[Independent review packet](notes/m7b-5-referee-packet.md) ·
+[Response to Claude](notes/m7b-5-referee-response.md)
 
 For H=2 with 3 high, ordinary primes above x have reciprocal sum
 at most 15000000/log x for x≥exp(24), uniformly in the exceptional

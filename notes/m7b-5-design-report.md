@@ -1,7 +1,7 @@
 # M7b.5 — Small targets, large ordinary primes and the exceptional index
 
 27 December 2026. David Joyner, editor. ChatGPT, mathematical and
-programming author. Base 7c52cbf. Proposed for independent review.
+programming author. Base 7c52cbf. Revised after [independent review](m7b-5-referee-response.md).
 
 ## 1. Results and dependencies
 
@@ -16,9 +16,10 @@ All valuations below are at odd primes, so the input to a target
 is its exponent by σ(N)=2N (Draft 19, L1). We use the same identity
 for products via I(N)=2.
 
-* **Uniform tail.** For x≥exp(24) the ordinary primes above x have
-  reciprocal sum ≤ 15000000/log x. This includes
-  irregular primes, with no restriction on f,a,e. Section 3 gives
+* **Uniform tail.** Assume H=2 and f≥4 in the displayed form, with
+  every ordinary exponent exactly two. For x≥exp(24) the ordinary
+  primes above x have reciprocal sum ≤ 15000000/log x. This includes
+  irregular primes, with no upper bounds on f,a,e. Section 3 gives
   a self-contained proof and an abundancy version. The constant is
   too large for the numerical argument.
 * **Supplier cut.** If neither r nor p is 1 mod 3, then r divides
@@ -114,7 +115,8 @@ M7b.1 §7.2 family (all 2U inputs internal), even without identifying
 the labels. It does not bound the corresponding LP slope with a
 constant number of added suppliers. No new general LP row is asserted.
 
-**Reusable overload test.** In a graph of certified F edges with
+**Remark on overloads (unused in the computation).** The following
+criterion is a hand argument, separate from the replay. In a graph of certified F edges with
 multiplicity, mark forced roots. For each choice of at most one high
 and at most one distinct Euler vertex (1 mod 4), allow either outside
 the graph. Starting at the roots, stop expansion at those two vertices
@@ -127,7 +129,10 @@ on subgraphs, so edges can be deleted greedily while the test holds.
 A local instance uses two distinct forced 3 mod 4 roots, each supplying
 u and a distinct 3 mod 4 intermediate supplying u twice. Assume all
 five labels distinct and above 3. One intact pair survives the high
-choice, so u must be exceptional. If u≡3 mod 4 it is high. These
+choice, so u must be exceptional. If u≡3 mod 4 it is high.
+Distinct intermediates matter.
+With a shared intermediate, making it high can stop both paths
+after just two units at u. These
 edges only require the two root congruences of F modulo the targets
 or their squares. This is the first half of Claude's 43 obstruction.
 Once high is fixed, two guaranteed units at an ordinary target plus
@@ -143,8 +148,9 @@ and q∉Q, both roots of F mod q. There are exactly two in that
 case by cyclicity of the multiplicative group. Let ρ(q) be the
 number forbidden. At most z ordinary primes are lost to the zero
 classes. A nonzero hit forces q into N, hence into the ordinary
-targets by construction. The local cut above loses at most 2z
-more sources. Write S for the remaining set.
+targets by construction. The local cut loses at most z more
+sources since there are at most z/2 odd primes up to z, each
+taking at most two units. We retain the looser 3z total below. Write S for the remaining set.
 
 Here are details of the large sieve estimate to specify every
 constant. Use squarefree d≤D supported on primes ≤z, including 1.
@@ -267,8 +273,11 @@ For each of the five possible r forget p and all inputs from 3.
 Try every prime seed 5≤s≤1500 except r as ordinary, expanding F(s)
 once and giving s no artificial incoming unit. The 1,184 trials
 (21,997 nodes) leave only 41,383,839,1093,1097,1217,1483 in union.
-The two additional possibilities 1093 and 1217 occur for r=398581
-when freeing the Euler assignment. Keep both. Record every live
+Both 1093 and 1217 survive for r=398581 even with p=797161 fixed
+and the 13-layer input included. Indeed F(1093)=3·398581, so
+1093 is regular. From 1217 the selected witnesses give the chain
+1217 → 1482307 → 732411841519 → 1093. The last arrow uses only
+a partial factorization of F(732411841519). Keep both seeds. Record every live
 assignment even when a label exceeds the cutoff.
 
 Use [M7b.4 §6](m7b-4-design-report.md) with f≤160. Above 1500
@@ -312,7 +321,10 @@ of the 18 earlier divisors leaves exactly
 
 The uniform rows include both 65 and 91. The two other gaps in
 this interval, 71 and 103, have f≤160. This leaves 163 as the
-first untested index. For every survivor f is even ≥162, and
+first untested index. The standalone 13 result is redundant for
+this interval. Its only odd multiples here are 65 and 91 covered
+directly, 117 divisible by 9 and 143 divisible by 11.
+For every survivor f is even ≥162, and
 none of the combined 39 divisors divides n. Either no gap divisor
 occurs (all k subject to Section 2), or exactly one occurs with
 its listed roles, p≥13, the seed restriction and k=1 or 2.

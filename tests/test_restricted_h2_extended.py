@@ -106,3 +106,17 @@ def test_seed_union():
     assert VALUE['small'] == [41, 383, 839, 1093, 1097, 1217, 1483]
     assert '1093' in VALUE['scans'][1]['live']
     assert '1217' in VALUE['scans'][1]['live']
+
+
+def test_fresh_bound_without_json_round_trip():
+    fresh = x.record()
+    assert x.verify_bound(fresh, PREV, accepted_premises=t.PREMISES)
+    assert x.verify_bound(fresh, x.prior.sieve_record(), accepted_premises=t.PREMISES)
+
+
+@pytest.mark.parametrize('seed', [1093, 1217])
+def test_fixed_euler_seed(seed):
+    trial = t.replay((797161,), seed=seed, p=797161, r=398581)
+    assert trial['live']
+    assert all(1093 in ordinary for _, _, ordinary in trial['live'])
+    assert t.phi(1093) == 3*398581

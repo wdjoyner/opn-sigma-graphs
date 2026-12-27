@@ -174,7 +174,7 @@ def verify_bound(value, previous, *, accepted_premises=()):
             return False
         return (value['cap'] == 160 and
                 [n for n in range(59, 164, 2)
-                 if all(n % d for d in previous['excluded'] + value['uniform'])
+                 if all(n % d for d in list(previous['excluded']) + list(value['uniform']))
                  and (n > 161 or all(n % int(d) for d in value['roles']))] == [163])
     except (TypeError, ValueError, KeyError, ArithmeticError):
         return False
