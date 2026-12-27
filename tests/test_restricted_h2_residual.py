@@ -114,3 +114,55 @@ def test_sampling():
     assert list(m.weights(levels)) == [
         m.prior.prior.finite_sieve(m.Y, d, 0)["scaled_G"] for d in levels
     ]
+
+
+def test_open_roots_and_level_rounding():
+    from math import isqrt
+
+    opened = []
+    for row in W["exponents"]:
+        for k, trial in row["trials"].items():
+            if trial["counts"].get("open"):
+                assert not row["p"] and row["base"] == row["r"]
+                assert trial["labels"] == [] and trial["counts"] == {"open": 1}
+                opened.append((row["d"], int(k)))
+    assert opened == [(13, 17), (71, 7), (103, 5)]
+    blocks = V["upper"]["blocks"] + W["upper"]["extra"]
+    assert len(blocks) == 20
+    for j, (a, d, _, _) in enumerate(blocks):
+        square = 1600**2 << j
+        assert a == m.Y << j and 0 < d <= m.Y
+        if j < 9:
+            assert (2*d - 1)**2 < 4*square < (2*d + 1)**2
+        else:
+            assert d == isqrt(square)
+
+
+def test_target_feedback():
+    """Diagnostic only. Propagate lost ordinary roles, protecting exceptions."""
+    values = m.residuals(set(V["retained"]), m.Y)
+    live = {s for s, q in values.items()
+            if q == 1 or (q > m.Y and m.viable(q) and pow(2, q - 1, q) == 1)}
+    assert m.t.digest(sorted(live)) == W["middle"]["digest"]
+    lost = values.keys() - live
+    sizes = []
+    while lost:
+        removed = set()
+        for q in lost:
+            if q % 3 != 1 or q in m.HIGHS:
+                continue
+            if q % 4 == 1 and all((q + 1) % u for u in m.ABSENT):
+                continue
+            a = next(x for b in range(2, q) if (x := pow(b, (q - 1) // 3, q)) != 1)
+            for root in (a, q - 1 - a):
+                for s in range(root, m.Y + 1, q):
+                    if s in live:
+                        removed.add(s)
+        live -= removed
+        lost = removed
+        sizes.append(len(live))
+    acc = m.SCALE
+    for s in sorted(live):
+        acc += -(-acc // (s - 1))
+    assert sizes == [229908, 229714, 229712, 229712]
+    assert acc == 1021870137533439276 < W["middle"]["rounded"]

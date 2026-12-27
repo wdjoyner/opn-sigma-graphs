@@ -372,9 +372,10 @@ remain open.
 
 [Design report](m7b-8-design-report.md) ·
 [Arithmetic record](m7b-8-arithmetic-record.json) ·
-[Independent review packet](m7b-8-referee-packet.md)
+[Independent review packet](m7b-8-referee-packet.md) ·
+[Response to Fable](m7b-8-referee-response.md)
 
-Proposed for review. If 13, 71 or 103 divides f+1 then f>350000000
+If 13, 71 or 103 divides f+1 then f>350000000
 and 3 does not divide a+1. In both fixed Euler branches all prime
 factors of a+1 and (e+1)/2 are at least 37. For H=2 with 3 high,
 the ordinary reciprocal tail above x≥exp(24) is ≤59.1/log x,

@@ -1,7 +1,8 @@
 # M7b.8 — Forcing a prime from the remaining cofactor
 
 27 December 2026. Editor David Joyner. Mathematics and programming
-by ChatGPT. Base 4614a8d (merged PR #28). For independent review.
+by ChatGPT. Base 4614a8d (merged PR #28). Fable recommended acceptance
+with minor revisions at 88760f2. See the [response](m7b-8-referee-response.md).
 
 ## 1. Results and assumptions
 
@@ -15,10 +16,13 @@ I(m)=σ(m)/m. Split means 1 mod 3. All odd inputs balance by σ(N)=2N.
   is at most **59.1/log x**, improved to **35.35/log x** when any
   of 13,71,103 divides n. These include irregular sources.
 * In those three families **f>350000000**. The previous bound was
-  100000000. Also **3 does not divide a+1**. In both fixed Euler
-  branches all prime factors of a+1 and (e+1)/2 are ≥37.
-  Thus a≥36 and either e=1 or e≥73 there. Further exclusions follow
-  from the table below. Each exclusion persists without a cap on f.
+  100000000. Also **3 does not divide a+1** in all five branches.
+* **Only in the two fixed Euler branches** do we prove that every
+  prime factor of a+1 and (e+1)/2 is ≥37. Hence a≥36 and either
+  e=1 or e≥73 in those branches. When p is free, the tests leave
+  17, 7 or 5 respectively as a possible divisor of a+1 among the ten
+  tested primes. We do not test e in these three branches.
+  All exponent exclusions in §2 hold without an upper bound on f.
 * The general conditional bound remains f≥240, with index 241 open.
   None of the three families is completely eliminated. No H≥3 claim.
 
@@ -64,7 +68,11 @@ available exceptional role. Each source expands once, with all known
 multiplicities and returns counted. Only excess ordinary input or
 strict lower abundancy above two closes a branch. The 70 trials use
 883 nodes and close 67 hypotheses. The digest covers the ordered
-events under the M7b.4 convention. Open trials give no existence claim.
+events under the M7b.4 convention. Each open trial ends at the root.
+For (d,k)=(13,17),(71,7),(103,5) with p free, the witness routine
+returns no certified factors of the geometric sum on r. Its entire
+value remains unused, so the trial forces no new label. A certified
+factor could enable further pruning. Openness gives no existence claim.
 
 In particular the high r contributes nothing at 3 by the geometric
 sum modulo 3. In the fixed branches p is split and 3 does not divide
@@ -116,6 +124,21 @@ gives **1.022702908006110815**, down from 1.073951257579503078.
 The test through 120001 factors the values directly. Upper products
 may include incompatible options, which only increases them.
 
+### Additional diagnostic after review
+
+Fable suggested replacing S in the target union by the surviving
+ordinary labels. The author regression `test_target_feedback` starts
+with the 241702 survivors. When a split label loses its ordinary
+role, first retain it if it could be high or pass the Euler filter.
+Otherwise it is absent, so delete all remaining sources in its two
+root classes. This is equivalent to dropping that target from the
+stripping step for surviving sources. Any source hitting it must be
+rejected, and all other remainders stay unchanged. Iterate on newly
+deleted labels. The counts after successive rounds are 229908, 229714,
+229712 and 229712. The rounded product becomes 1.021870137533439276.
+This author check was added after the review. The certificate and
+both §5 bounds still use the original 241702 survivors.
+
 ## 4. Integrating different sampling levels
 
 M7b.7 §§2–3 give count bounds C x/log² x with C=67 generally and
@@ -144,9 +167,14 @@ are 591/10 and 707/20. At z=32 the family integral is ≤169/160.
 
 ## 5. Two envelopes
 
-Use the nine reviewed cumulative interval blocks from M7b.7 §6.
-For an f-independent bound extend through block j=19 with A=Y·2^j
-and D=floor(1600·√(2^j)). Compute the same squarefree sum by one
+For A=Y·2^j, let D* = 1600·√(2^j). The nine reviewed M7b.7 §6
+blocks (j=0,…,8) use the nearest integer to D*. In particular,
+4525.483… rounds down to 4525, while 2263, 9051 and 18102 round up.
+For the eleven new blocks (j=9,…,19) use D=floor(D*) by integer
+square root. The sampling estimate allows any of these integer
+levels with 1≤D≤Y. Each block uses its actual D in both the sum
+and the sampling error. Keeping the inherited values allows exact
+replay of M7b.7. Compute the new squarefree sums by one
 Eratosthenes sieve, zeroing repeated factors and flooring each local
 multiplication at 10¹⁸. Apply the same (616/619)² omission factor.
 Each block contributes at most
