@@ -1000,3 +1000,33 @@ minor revisions. The [response](notes/m7b-3b-5d-referee-response.md)
 explains the cutoff-450 failures and the recommendation for human
 review of the chain, especially the Nagell–Ljunggren step, before
 any external claim. Earlier certificates and APIs are unchanged.
+
+## M7b.4 — Divisors of the exceptional index
+
+[Design and proof](notes/m7b-4-design-report.md) ·
+[Exact record](notes/m7b-4-arithmetic-record.json) ·
+[Independent review packet](notes/m7b-4-referee-packet.md)
+
+Proposed conditional result, pending independent review. Assume Euler
+form, exact odd valuation balance, Nielsen (2015), the classical
+M7a/M7b.1 small-support exclusions (Nagell via secondary sources)
+and the reviewed reductions through M7b.3b.5d including M7b.3c.
+Then **H=2 implies v₃(N)≥58**. Starting from f=v₃(N)≥8, a tree
+using only ordinary capacities and lower products excludes 17 divisors
+of f+1 uniformly. For divisors 13 and 43 an additional disjoint
+upper product excludes f≤80. The first index left is f+1=59.
+Neither a bound above on f nor H≥3 follows.
+
+```python
+import json
+from pathlib import Path
+from sigmagraph import restricted_h2_layers as layers
+
+value = json.loads(Path("notes/m7b-4-arithmetic-record.json").read_text())
+assert not layers.verify_record(value)
+# Use only after accepting the dependencies in the design report.
+assert layers.verify_record(value, accepted_premises=layers.PREMISES)
+```
+
+The verifier replays the new arithmetic only. No existing typed row,
+certificate API or earlier result changes.
