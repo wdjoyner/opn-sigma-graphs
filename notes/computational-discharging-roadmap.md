@@ -325,3 +325,19 @@ with additional certified layer factors, and can ordinary-source
 compatibility bound the irregular contribution independently of f?
 The unbounded family and the distinct H=1 question remain open here.
 No M7c or M8 implementation.
+
+### M7b.5 — Capacity sieve and extension to f≥162
+
+[Design report](m7b-5-design-report.md) · [Review packet](m7b-5-referee-packet.md)
+
+The proposed extension counts at most two hits per small ordinary
+target, giving a uniform O(1/log x) reciprocal tail. Increasing edges
+among ordinary residue-one vertices form paths and rule out the
+exact M7b.1 §7.2 support. For k=0 the other high prime divides the
+repunit. No unconditional new typed inequality is installed.
+
+The arithmetic adds 21 forbidden divisors and three bounded gaps.
+Combining with M7b.4 and its earlier premises (Nagell via secondary
+sources) gives H=2 ⇒ f≥162. Next investigate effective finite
+sieve sums and ordered suppliers, especially when both roles are
+free. Index 163 and the general unbounded case remain open.

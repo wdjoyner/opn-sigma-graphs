@@ -1035,3 +1035,33 @@ assert sieve.verify_bound(value, accepted_premises=PREMISES)
 
 The verifier replays the new arithmetic only. The earlier two-gap
 record and API remain available for reproducing the independent review.
+
+## M7b.5 — An ordinary-prime tail bound and 21 more forbidden divisors
+
+[Proof and dependencies](notes/m7b-5-design-report.md) ·
+[Exact record](notes/m7b-5-arithmetic-record.json) ·
+[Independent review packet](notes/m7b-5-referee-packet.md)
+
+For H=2 with 3 high, ordinary primes above x have reciprocal sum
+at most 15000000/log x for x≥exp(24), uniformly in the exceptional
+exponents. This theoretical estimate is separate from the computation.
+The new sieve excludes 21 more divisors of f+1 and forces f>160
+on multiples of 13, 71 or 103. Together with the earlier results
+and their premises, **H=2 implies f≥162**. Index 163 remains open.
+The H=1 question is separate. Nagell remains a secondary-source input
+to the earlier chain.
+
+```python
+import json
+from pathlib import Path
+from sigmagraph import restricted_h2_extended as ext
+from sigmagraph.restricted_h2_layers import PREMISES
+
+new = json.loads(Path("notes/m7b-5-arithmetic-record.json").read_text())
+old = json.loads(Path("notes/m7b-4-sieve.json").read_text())
+assert ext.verify_sieve(new, accepted_premises=ext.prior.SIEVE_PREMISES)
+# Requires acceptance of the full earlier chain
+assert ext.verify_bound(new, old, accepted_premises=PREMISES)
+```
+
+These calls replay arithmetic. The analytic proof requires human review.
