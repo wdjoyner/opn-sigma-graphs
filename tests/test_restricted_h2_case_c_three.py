@@ -15,7 +15,7 @@ def abundance(q,a=2):
     return F(q**(a+1)-1,(q-1)*q**a)
 
 
-@pytest.mark.parametrize('Q,nodes',zip(m.FIXED,EXPECTED))
+@pytest.mark.parametrize('Q,nodes',list(zip(m.FIXED,EXPECTED)))
 def test_fixed_support(Q,nodes):
     row=m.replay(Q,500,16,10**6)
     assert row['stats']['nodes']==nodes
