@@ -269,3 +269,18 @@ below two, with no exceptional exponent cap. Next proposed
 increment after independent review: M7b.3b.5c, Euler13.
 The six unknown-Euler high pairs remain open as well.
 No new typed row, M7b.4/M7c/M8.
+
+### M7b.3b.5c — Euler 13 (27 December 2026)
+
+Proposed after merged PR #22, pending independent review.
+The [design report](m7b-3b-5c-design-report.md) derives
+gcd(e+1,105)=1 and a supplier obstruction at 191. The
+[arithmetic record](m7b-3b-5c-arithmetic-record.json) covers
+155, 123 and 73 finite supports for first high 7, 19 and 127
+respectively, plus all three unbounded complements. See the
+[referee packet](m7b-3b-5c-referee-packet.md).
+
+Conditional on review, Case C with k=3 remains open only for
+Euler outside {13,61,97} with high pair (13,7), (13,19),
+(13,127), (61,7), (61,19) or (97,7). This milestone leaves
+all six untouched. No complete f=2 exclusion or new typed row.
