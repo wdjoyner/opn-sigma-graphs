@@ -10,7 +10,19 @@ Assume the reviewed M7b.3b.5a residual Case C k=3 disjunction,
 with H=2, v3(N)=2, 5 absent, 7 present and three nonordinary
 labels all residue one modulo 3. The earlier theorem is an
 explicit premise of the new arithmetic verifier, including its
-own earlier imports. No additional literature theorem is invoked.
+own earlier imports. For clarity, the five premises inherited
+from M7b.3b.5a are:
+
+1. Nielsen (2015): omega(N) >= 10.
+2. M7a: the reviewed classical prime-power exclusions.
+3. M7b.3b: the exact f=2 branch exclusions.
+4. M7b.3b.2: the exact Euler-5 exclusion.
+5. M7b.3b.3: the Case C label reduction.
+
+Acceptance of M7b.3b.5a includes these premises; the new
+verifier's single explicit premise is unchanged. Neither that
+reduction nor its imports were independently re-proved in the
+present review. No additional literature theorem is invoked.
 
 **Proposed theorem:** the Euler prime cannot be 97.
 
@@ -111,6 +123,14 @@ It is not a claim that s<=L, nor an exhaustive upper bound
 on prime labels. The code explicitly refuses to close the
 all-large complement using this argument if any free seed
 is found. A diagnostic weaker search retains unresolved cases.
+The independent referee found no free seed below 20000 either.
+No actual seed through L=1000 exercises the free-seed or v61>=2
+rejection branches. The committed independent tests therefore
+retain synthetic F(11) substitutions: 7*97 (free regular),
+61*7 (free irregular), 61^2*1009 (rejected) and 61*1009
+(accepted). These test both the unresolved all-large flag and
+lowering the finite-candidate irregular floor. They are software
+regressions, not asserted arithmetic values of F(11).
 
 ## 4. Regular-source envelope
 
@@ -169,6 +189,21 @@ point approximations. The complete candidate rows can be
 reconstructed using finite_rows(*seed_data(1000),1000,16,10**6).
 The record pins their exact deterministic SHA-256 digest.
 
+The referee identified the source of the tightest bound:
+F(17)=307, so 17 is a regular prefix source for s=307. Its
+exact finite factor A_s is 2108676562448239/1054466205003648;
+the tail is approximately 2.0e-7 and the strict margin
+2(1-T_tail)-A_s is approximately 2.42e-4. At the pinned
+D=16 and grid, an irregular floor of 907 closes this row,
+whereas 887 fails; hence 907 is the minimum prime floor
+for this particular envelope (no prime lies between them).
+The production floor 1009 is not excessively conservative.
+At the production floor and grid, D=8 gives an upper ratio
+approximately 2.00073, so D must exceed 8 for this row under
+the stated envelope. We do not claim D=16 is the least
+successful degree. These sensitivity statements concern the
+chosen bounds, not mathematical restrictions on actual labels.
+
 ## 6. All-large complement
 
 Here s>=m=1009 and every nonfixed ordinary residue-two
@@ -197,6 +232,15 @@ A<2(1-T), with A/(1-T) approximately 1.9944697888.
 The entire unbounded complement is excluded. Thus no
 remaining Euler-97 case survives.
 
+Parameter sensitivity: the independent replay leaves this
+complement open at L=900, with ratio approximately 2.00196,
+even though all the finite rows at that cutoff close. At
+L=800, both the all-large complement and the s=307 row
+remain open. Thus L=1000 is a reasonably tight successful
+choice for this proof, not a claimed minimal cutoff. The
+weaker-run tests require explicit reporting of unresolved
+finite rows, the all-large complement and special-search leaves.
+
 ## 7. Reproducibility and scope
 
 The pinned record includes the 109 candidates, 39 seed
@@ -218,7 +262,22 @@ arithmetic; tests use SymPy for an independent seed
 factorization check. The source, test and record Git
 blob hashes match the locally tested files. The author
 container lacks a usable repository clone; full integrated
-suite and independent review are still pending.
+suite was not run locally by the author. The independent referee
+reproduced the exact 109 rows, both special search transcripts,
+the all-large envelope and canonical JSON. The referee reported
+1826 passed, 1 skipped, 0 failed on each of Python 3.10.20,
+3.12.3 and 3.13.18, including the 73 independent tests.
+GitHub Actions run 52033551320 completed successfully on
+Python 3.10 and 3.12 for reviewed head
+a7799265b76739cfd4109210ccbe1c6eb0abb4b7.
+The independent tests are committed unchanged, with their Git
+blob hash checked against the supplied attachment. These include
+synthetic capacity regressions and weaker-parameter checks
+covering omitted unresolved finite rows, special leaves and
+incorrect finite tail pruning. The production code and canonical
+arithmetic record are unchanged by review. The revised-head
+integrated CI is distinct from the reviewed-head result.
+See [referee response](m7b-3b-5b-referee-response.md).
 
     python -m sigmagraph.restricted_h2_case_c_euler97
     python -m pytest tests/test_restricted_h2_case_c_euler97.py -q
