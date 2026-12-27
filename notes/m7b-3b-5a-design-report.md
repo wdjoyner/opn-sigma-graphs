@@ -90,8 +90,14 @@ then 7 and13 are ordinary, and F(7) forces ordinary19,
 again a contradiction. Hence the other high belongs to
 {7,13,19}.
 
-The six resulting unordered pairs (some with 7 high)
-are exactly the p=97 rows of the fixed-support replay.
+Taking the union gives five distinct unordered pairs requiring
+search: {7,19}, {13,19}, {19,61}, {7,127}, {13,127}.
+The pair {19,127} is already excluded on paper by the first
+disjunction: 7 and13 would be ordinary and F(13) would force
+ordinary61, a third ordinary residue-one label. We retain
+(97,19,127) as a redundant one-node regression check. Thus
+seven of the eight fixed-support searches are needed by the
+stated reductions; the eighth is a redundant check.
 The remaining p=97 case has 7 high (by the B0 intersection)
 and neither 19 nor127 high. The second high label is not
 bounded by this argument.
@@ -131,7 +137,11 @@ Put B=10^6 and x_q=(isqrt(floor(B^2/q))+1)/B. Then
 of the 968 nonzero vectors of total degree <=16.
 For each, solve the quadratic exactly via the discriminant.
 Retain t>=11 with t=5 mod6 and t not divisible by5.
-No primality test is required at this point: including
+The threshold excludes the absent prime 5; the divisibility
+filter excludes proper multiples of5 because they are composite,
+not because 5 is absent. For example F(35)=13*97, and 35
+would pass the threshold and residue filter but is composite.
+No full primality test is required at this point: including
 other composites weakens the upper bound.
 
 The two admissible prefix solutions across the eight
@@ -217,6 +227,10 @@ from padding. Insufficient padding raises an error rather
 than reducing the bound.
 
 Prune only if 0<=T<1 and A<2*(1-T), since I(N)<=A/(1-T).
+The independent referee also verified that all eight searches
+close with up to four additional artificial padding slots.
+The pinned slot formula is unchanged; the sensitivity check
+does not assert that the bound is optimal.
 Equality is not pruned. Minimum assigned abundancies use
 I(q^2), I(q^4), I(q) for ordinary, high and Euler labels,
 respectively. The first prime beyond the cutoff triggers
@@ -248,7 +262,12 @@ status, counter, and applicable arithmetic witness).
 The digest is a reproducibility check, not an authentication
 of the theorem. The verifier regenerates the record and
 requires explicit acceptance of all prior premises. It
-rejects a record claiming complete Case C exclusion.
+rejects a record claiming complete Case C exclusion. The
+verifier independently pins the eight fixed-support tuples,
+the three excluded outside-Euler high pairs, and both triples
+A0 and B0, in addition to LIMIT, DEGREE and GRID. A self-consistent
+record regenerated with a shortened or altered support list
+is not accepted.
 
 A diagnostic cutoff of 11 retains open leaves (seven of
 the eight assignments); no mathematical implication is
@@ -256,7 +275,7 @@ drawn from failure of a weaker envelope. Production
 parameters are pinned, not claimed minimal.
 
 The module and 19 author-written tests passed together
-in a standalone local Python 3.13.5 run. The tests include
+in a standalone local Python 3.13.5 run before review. The tests include
 a second enumeration of the prefix by total degree with
 bisection rather than the discriminant, exact geometric
 tails, paper arithmetic, terminal counts, canonical JSON,
@@ -265,7 +284,18 @@ A separate exploratory SymPy implementation also reproduced
 all eight node counts. The production module and tests
 do not use SymPy. A full local integrated suite was not
 run; the repository clone was unavailable in the author
-container. Integrated CI is submitted for verification.
+container. The independent referee reproduced all eight searches,
+exact terminal witnesses, transcript digests, and canonical JSON,
+and reported 1730 passed, 1 skipped, 0 failed on each of Python
+3.10.20, 3.12.3 and 3.13.18 (including 87 independent tests).
+GitHub Actions run 52020331202 completed successfully on Python
+3.10 and 3.12 for reviewed head e6cd00a5fe02b1525262e554217ca55f5dedb067.
+These results refer to the reviewed head and the referee's local
+suite, not to the subsequent revised head. See the
+[referee response](m7b-3b-5a-referee-response.md) for revisions.
+The committed referee suite includes the strengthened structural
+negative regression; the author test parametrization uses a list
+rather than a bare zip.
 
 Reproduction commands:
 
