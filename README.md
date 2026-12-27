@@ -1,5 +1,12 @@
 # sigmagraph — σ-graphs of integers and odd perfect numbers
 
+**Research paper · Draft 1.** [Odd perfect numbers with two large even exponents](notes/two-large-exponents-draft1.pdf)
+([LaTeX source](notes/two-large-exponents-draft1.tex)).
+Run `python -m examples.two_large_exponents` from the repository root to
+check the finite implication H = 2 and v₃(N) ≥ 8 ⇒ v₃(N) ≥ 240.
+Section 5 lists the earlier exclusions needed to remove the hypothesis on v₃(N).
+
+
 Companion code and notes for **"Odd Perfect Numbers as Edge-Weighted
 Digraphs"** (David Joyner, working notes prepared with Claude, Gemini and
 ChatGPT). The notes are in [`notes/`](notes/):
