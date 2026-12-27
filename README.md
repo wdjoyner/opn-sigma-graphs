@@ -920,3 +920,27 @@ The verifier records the remaining unknown-label support disjunction
 and does not certify complete Case C exclusion. The conclusion
 H=2 implies v3(N)>=8 is still open. No new typed row or change to
 earlier APIs; no Nazarov or Singh premise.
+
+
+## M7b.3b.5b: Case C k=3, Euler-97 exclusion
+
+After merged PR #21, the [design report](notes/m7b-3b-5b-design-report.md)
+proposes exclusion of the remaining Euler-97 branch. For high7
+and s other than13,61, the forced ordinary labels13 and61
+leave only one unit of ordinary-target capacity. Exact seed
+factorizations give 109 finite candidates (largest 830833);
+all close by strict rational abundance bounds, the tightest
+approximately 1.999758. A uniform all-large envelope closes
+the unbounded complement below 1.994470. The two special
+supports s=13,61 close in 29 and23 nodes. No exponent cap.
+
+```python
+from sigmagraph.restricted_h2_case_c_euler97 import record, verify_record, PREMISES
+assert verify_record(record(), accepted_premises=PREMISES)
+```
+
+See the [arithmetic record](notes/m7b-3b-5b-arithmetic-record.json)
+and [referee packet](notes/m7b-3b-5b-referee-packet.md).
+Pending independent review, Euler13 and Euler outside {13,61,97}
+remain open. No complete Case C exclusion, new typed-model row,
+or new imported theorem is claimed.
