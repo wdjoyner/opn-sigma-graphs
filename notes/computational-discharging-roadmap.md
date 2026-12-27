@@ -272,7 +272,8 @@ No new typed row, M7b.4/M7c/M8.
 
 ### M7b.3b.5c — Euler 13 (27 December 2026)
 
-Proposed after merged PR #22, pending independent review.
+Based on merged PR #22. Independent review recommended acceptance
+with minor revisions. See the [response](m7b-3b-5c-referee-response.md).
 The [design report](m7b-3b-5c-design-report.md) derives
 gcd(e+1,105)=1 and a supplier obstruction at 191. The
 [arithmetic record](m7b-3b-5c-arithmetic-record.json) covers
@@ -280,7 +281,7 @@ gcd(e+1,105)=1 and a supplier obstruction at 191. The
 respectively, plus all three unbounded complements. See the
 [referee packet](m7b-3b-5c-referee-packet.md).
 
-Conditional on review, Case C with k=3 remains open only for
+Under the reviewed premises, Case C with k=3 remains open only for
 Euler outside {13,61,97} with high pair (13,7), (13,19),
 (13,127), (61,7), (61,19) or (97,7). This milestone leaves
 all six untouched. No complete f=2 exclusion or new typed row.

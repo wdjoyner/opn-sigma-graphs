@@ -1,8 +1,9 @@
 # M7b.3b.5c — Case C with Euler prime 13
 
 27 December 2026. Editor David Joyner. Mathematics and programming by
-ChatGPT. Proposed for independent review against merged PR #22,
-1304ceff5a3f556deedbbd0b2763840cc9676427.
+ChatGPT. Based on merged PR #22, 1304ceff5a3f556deedbbd0b2763840cc9676427.
+Claude recommended acceptance with minor revisions at 7bb7898.
+See the [response to review](m7b-3b-5c-referee-response.md).
 
 ## 1. Conditional result
 
@@ -142,6 +143,17 @@ its entire abundance in the complement even when absent and take
 no credit for the consumed slot. For finite supports the ordinary
 scan treats it like every other source.
 
+The prime 653 illustrates why the free-seed list is local to the
+cutoff. It is 2 modulo 3 and F(653)=7*13^2*19^2. For r=19 or
+127 this factorization does not identify s. In the r=19 branch
+7 is ordinary, so 653 consumes an irregular slot at 7. In the
+r=127 branch 19 is ordinary and has already received one unit
+from F(7). Two more from 653 would exceed its capacity of two.
+Thus 653 is covered in the complement even though it exceeds
+500. The fixed-support scan reaches 653 unless the path already
+closed. In either branch e=1 would independently forbid the two
+additional units at 13.
+
 ## 4. A uniform bound for regular sources
 
 A regular ordinary residue-two prime t has F(t)=13^i r^j s^k with
@@ -219,8 +231,10 @@ exceptional components. Multiply by I(q^2) for the smallest
 
     2-|O| + 4-sum_(q in O)c(q)
 
-distinct unassigned primes. This is valid by Section 2 and monotonicity,
-including when fewer labels occur. Padding may overlap possible
+distinct unassigned primes. Every finite-slot label here is ordinary
+because both high primes and the Euler prime are already assigned.
+Thus I(q^2)=1+1/q+1/q^2 is the appropriate decreasing factor, and
+extra padding factors exceed one when fewer labels occur. Padding may overlap possible
 regular labels, but the actual classes are disjoint. Apply Section 4
 to the remaining regular sources. Equality never closes an abundance
 test. After the last scan decision repeat all tests and retain any
@@ -238,6 +252,42 @@ with ordinary 3,7,31 assigned present. Its finite upper factor
 1777393960666197758114113/888122003028556503733680 already
 exceeds two. At 800 all 285 nodes of this search resolve. No
 minimality of the successful parameters is asserted.
+
+### Closest upper bounds and sensitivity
+
+For each r the following terminal maximizes A/(1-T) over the
+fixed-support upper stops in that branch. The ordinary column
+omits the common 3. All three regular prefixes are empty, so T
+is exactly the degree-10 tail bound from Section 4. The displayed
+decimals are rounded for comparison only.
+
+| r | s | e | ordinary | padding | T | A/(1-T) |
+|---:|---:|---|---|---|---:|---:|
+| 7 | 43 | 1 | 23,79 | 239,241,251,257 | 0.000263420625 | 1.9999561100 |
+| 19 | 331 | >=21 | 7,31 | 691,701,709 | 0.000007976587 | 1.9999913062 |
+| 127 | 1327 | >=21 | 7,19 | 61,67 | 0.000002007682 | 1.9999863867 |
+
+To recover A, multiply I(3^2), the two high upper factors,
+I(13) for the first row or 13/12 otherwise, and I(q^2) for
+every ordinary and padding entry shown. In the first row 79
+has received one unit, leaving one residue-one and three
+irregular slots. In the second, 7 has received one unit and 31
+none. Both residue-one labels are assigned, leaving three
+irregular slots. In the third, 7 and 19 have each received
+one unit, leaving two irregular slots.
+
+In particular the second row gives the exact finite factor
+
+    A = 12567701409775314537672067/6283928144456789045844240.
+
+The margin 2-A/(1-T) is about 0.000008694, comparable to T.
+The replay uses the strict fraction comparison A<2(1-T).
+Changing one parameter at a time in this e>=21 tree gives one
+open leaf at scan limit 700, two at degree 6 and two with an
+extra padding slot at every node. A failed upper bound does
+not imply realizability. Independently, omitting the order-191
+test leaves open trees for (r,s)=(7,31),(7,331),(19,31), all
+with e>=21.
 
 ## 7. Replay and scope
 
@@ -257,7 +307,7 @@ agreement and absence of open cases. A digest checks reproducibility,
 not the truth of an imported theorem. Synthetic tests replace F(11)
 or add a hypothetical free seed only in test code.
 
-Pending review, the remaining Case C k=3 alternative is Euler outside
+After independent review, the remaining Case C k=3 alternative is Euler outside
 {13,61,97} with unordered high pair in
 {(13,7),(13,19),(13,127),(61,7),(61,19),(97,7)}. None is asserted
 realizable. This does not establish H=2 implies v3(N)>=8. No new

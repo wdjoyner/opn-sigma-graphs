@@ -947,7 +947,7 @@ or new imported theorem is claimed.
 
 ## M7b.3b.5c — Case C with Euler prime 13
 
-Under the reviewed reductions, the [proposed proof](notes/m7b-3b-5c-design-report.md)
+Under the reviewed reductions, the [proof](notes/m7b-3b-5c-design-report.md)
 excludes Euler 13. The Euler index is prime to 105, so the exponent
 is 1 or at least 21. Multiplicative orders rule out 191 on four
 supports. The three first-high branches give 351 finite supports
@@ -960,6 +960,8 @@ assert verify_record(record(), accepted_premises=PREMISES)
 ```
 
 See the [arithmetic record](notes/m7b-3b-5c-arithmetic-record.json)
-and [referee packet](notes/m7b-3b-5c-referee-packet.md). Pending
-independent review, the six unknown-Euler high pairs remain open.
+and [referee packet](notes/m7b-3b-5c-referee-packet.md). Claude
+recommended acceptance with minor revisions. See the
+[response](notes/m7b-3b-5c-referee-response.md).
+The six unknown-Euler high pairs remain open.
 The implication H=2 implies v3(N)>=8 remains unproved.
