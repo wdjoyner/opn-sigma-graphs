@@ -895,3 +895,28 @@ The exact replay is standalone and does not change earlier LP rows or
 certificate APIs. Pending independent review, Case C k=3 remains the
 sole open f=2 branch; no conclusion H=2 implies v3(N)>=8 is yet proved.
 No Nazarov or Singh premise is used.
+
+
+## M7b.3b.5a: Case C k=3, fixed-support exclusions
+
+After the independently reviewed Case B exclusion (merged PR #20),
+the [design report](notes/m7b-3b-5a-design-report.md) proposes a
+partial Case C k=3 exclusion. Euler 61 is impossible; Euler 97 is
+impossible when 19 or127 is high; and for Euler outside {13,61,97},
+three of the nine high pairs are excluded by ordinary residue-one
+capacity. Eight fixed-support searches close with 226 nodes and
+zero open leaves. The exact three-label regular-source envelope
+covers the infinite tail; prefix solution 2819 beyond the cutoff
+is retained. No exceptional exponent cap is assumed.
+
+```python
+from sigmagraph.restricted_h2_case_c_three import record, verify_record, PREMISES
+assert verify_record(record(), accepted_premises=PREMISES)
+```
+
+See the [arithmetic record](notes/m7b-3b-5a-arithmetic-record.json)
+and [independent referee packet](notes/m7b-3b-5a-referee-packet.md).
+The verifier records the remaining unknown-label support disjunction
+and does not certify complete Case C exclusion. The conclusion
+H=2 implies v3(N)>=8 is still open. No new typed row or change to
+earlier APIs; no Nazarov or Singh premise.
