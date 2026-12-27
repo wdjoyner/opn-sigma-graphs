@@ -963,5 +963,32 @@ See the [arithmetic record](notes/m7b-3b-5c-arithmetic-record.json)
 and [referee packet](notes/m7b-3b-5c-referee-packet.md). Claude
 recommended acceptance with minor revisions. See the
 [response](notes/m7b-3b-5c-referee-response.md).
-The six unknown-Euler high pairs remain open.
-The implication H=2 implies v3(N)>=8 remains unproved.
+At the end of 5c the six unknown-Euler high pairs remained open.
+The next section addresses the resulting conditional bound.
+
+## M7b.3b.5d — Unknown Euler prime
+
+**Proposed conditional theorem, pending independent review.** If an
+odd perfect number has exactly two nonspecial exponents at least four,
+then it is divisible by 3^8. The [proof and dependency summary](notes/m7b-3b-5d-design-report.md)
+combine the reviewed exclusions for valuations 0, 4 and 6 with the
+completed valuation-2 case.
+
+For the last six pairs, closure of small ordinary labels gives 276
+pair-candidate combinations and six unbounded complements. Factoring
+(p+1)/2 and closing its targets leaves 11 finite combinations for
+exact abundance bounds. All 17 bounds are strictly below two.
+
+```python
+import json
+from pathlib import Path
+from sigmagraph.restricted_h2_case_c_unknown import PREMISES, verify_record
+
+value = json.loads(Path("notes/m7b-3b-5d-arithmetic-record.json").read_text())
+# After accepting the earlier results listed in the proof
+assert verify_record(value, accepted_premises=PREMISES)
+```
+
+See the [record](notes/m7b-3b-5d-arithmetic-record.json) and
+[review packet](notes/m7b-3b-5d-referee-packet.md). The replay checks
+the new arithmetic only. Earlier certificates and APIs are unchanged.

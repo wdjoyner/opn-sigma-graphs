@@ -285,3 +285,18 @@ Under the reviewed premises, Case C with k=3 remains open only for
 Euler outside {13,61,97} with high pair (13,7), (13,19),
 (13,127), (61,7), (61,19) or (97,7). This milestone leaves
 all six untouched. No complete f=2 exclusion or new typed row.
+
+### M7b.3b.5d — Unknown Euler prime (27 December 2026)
+
+After merged PR #23, the proposed [proof](m7b-3b-5d-design-report.md)
+closes the six remaining Case C families. It uses the ordinary seed
+chains twice, first to identify possible Euler primes and then to
+bound the small ordinary labels at each fixed Euler prime. Euler
+divisor closure includes residue-two labels. The [exact replay](m7b-3b-5d-arithmetic-record.json)
+has no open cases, including the six unbounded complements.
+
+Subject to [independent review](m7b-3b-5d-referee-packet.md) and the
+listed premises, this completes f=2. With M7b.2 (f=0), M7b.3a
+(f=4 and part of f=6), M7b.3c (remaining f=6) and Euler parity,
+it gives H=2 implies v3(N)>=8. No new typed row or work on
+M7b.4, M7c or M8 is included.
