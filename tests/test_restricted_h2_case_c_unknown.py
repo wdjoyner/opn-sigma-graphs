@@ -78,6 +78,7 @@ def test_prefix_and_margins(result):
 @pytest.mark.parametrize('args,failed', [
     ({'degree': 6}, [[], [37], [], [], [], []]),
     ({'limit': 400}, [[], [37], ['complement', 37], [], ['complement'], []]),
+    ({"limit": 450}, [[], [37], ["complement"], [], ["complement"], []]),
     ({'extra': 1}, [[], [37], ['complement', 37], [], ['complement'], []]),
 ])
 def test_weaker(args, failed):

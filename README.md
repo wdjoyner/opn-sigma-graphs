@@ -968,7 +968,10 @@ The next section addresses the resulting conditional bound.
 
 ## M7b.3b.5d — Unknown Euler prime
 
-**Proposed conditional theorem, pending independent review.** If an
+**Conditional theorem.** Assume Euler form, exact odd valuation
+balance, Nielsen (2015), the M7a/M7b.1 classical prime-power
+exclusions and the reviewed reductions in M7b.2, M7b.3a, M7b.3b
+through 5c and M7b.3c. If an
 odd perfect number has exactly two nonspecial exponents at least four,
 then it is divisible by 3^8. The [proof and dependency summary](notes/m7b-3b-5d-design-report.md)
 combine the reviewed exclusions for valuations 0, 4 and 6 with the
@@ -991,4 +994,9 @@ assert verify_record(value, accepted_premises=PREMISES)
 
 See the [record](notes/m7b-3b-5d-arithmetic-record.json) and
 [review packet](notes/m7b-3b-5d-referee-packet.md). The replay checks
-the new arithmetic only. Earlier certificates and APIs are unchanged.
+the new arithmetic and requires explicit premise acceptance. It does
+not rerun earlier certificates. Claude recommended acceptance with
+minor revisions. The [response](notes/m7b-3b-5d-referee-response.md)
+explains the cutoff-450 failures and the recommendation for human
+review of the chain, especially the Nagell–Ljunggren step, before
+any external claim. Earlier certificates and APIs are unchanged.

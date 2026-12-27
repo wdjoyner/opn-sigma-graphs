@@ -288,15 +288,24 @@ all six untouched. No complete f=2 exclusion or new typed row.
 
 ### M7b.3b.5d — Unknown Euler prime (27 December 2026)
 
-After merged PR #23, the proposed [proof](m7b-3b-5d-design-report.md)
+After merged PR #23, the [proof](m7b-3b-5d-design-report.md)
 closes the six remaining Case C families. It uses the ordinary seed
 chains twice, first to identify possible Euler primes and then to
 bound the small ordinary labels at each fixed Euler prime. Euler
 divisor closure includes residue-two labels. The [exact replay](m7b-3b-5d-arithmetic-record.json)
 has no open cases, including the six unbounded complements.
 
-Subject to [independent review](m7b-3b-5d-referee-packet.md) and the
-listed premises, this completes f=2. With M7b.2 (f=0), M7b.3a
-(f=4 and part of f=6), M7b.3c (remaining f=6) and Euler parity,
-it gives H=2 implies v3(N)>=8. No new typed row or work on
-M7b.4, M7c or M8 is included.
+Claude recommended acceptance with minor revisions. See the
+[review packet](m7b-3b-5d-referee-packet.md) and
+[response](m7b-3b-5d-referee-response.md). At cutoff 450 three
+bounds remain open. The reviewed computation uses 500.
+
+Assume Euler form, exact odd valuation balance, Nielsen (2015),
+the classical M7a/M7b.1 prime-power exclusions and the M7b.3b
+reductions through 5c. This completes f=2. With M7b.2 (f=0),
+M7b.3a (f=4 and part of f=6), M7b.3c (remaining f=6) and Euler
+parity, the conditional conclusion is H=2 implies v3(N)>=8.
+The verifier requires acceptance of prior results without replaying
+them. Human review of the chain, especially the Nagell–Ljunggren
+step, is recommended before external use. No new typed row or
+work on M7b.4, M7c or M8 is included.

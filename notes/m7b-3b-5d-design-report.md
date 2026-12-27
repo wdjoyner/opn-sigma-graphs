@@ -1,11 +1,18 @@
 # M7b.3b.5d — The six remaining Euler-prime families
 
 27 December 2026. Editor David Joyner. Mathematics and programming
-by ChatGPT. Base 8a1bf30 (merged PR #23). Proposed for independent review.
+by ChatGPT. Base 8a1bf30 (merged PR #23).
+Claude recommended acceptance with minor revisions at b272b5d.
+See the [response to review](m7b-3b-5d-referee-response.md).
 
 ## 1. Conditional theorem and dependencies
 
-**Theorem (computer-assisted, conditional on the results below).**
+**Premises.** Assume Euler form, exact odd valuation balance, Nielsen
+(2015), the M7a/M7b.1 classical prime-power exclusions and the
+reviewed reductions M7b.2, M7b.3a, M7b.3b through 5c and M7b.3c
+specified below.
+
+**Conditional theorem (computer-assisted).**
 If N is odd and perfect and exactly two nonspecial exponents are at
 least four, then 3^8 divides N.
 
@@ -37,7 +44,13 @@ the following four values.
   Sections 2–6 below exclude the entire remaining disjunction.
 
 The verifier requires acceptance of these earlier results. It replays
-only the new arithmetic. The classical inputs behind the small-support
+only the new arithmetic. It does not rerun the earlier verifiers.
+Claude checked how the earlier statements fit together. Each
+computer-assisted link has had one AI referee. Before any external
+claim, a human reader should audit the chain, especially the
+Nagell–Ljunggren inputs and the coefficient-three citation.
+
+The classical inputs behind the small-support
 count are the exclusions for prime t,q in F(t)=q^j (j>1) and
 F(t)=3q^j (j>2), as used in M7b.1. See the
 [M7a citation check](m7a-referee-response.md) for Bugeaud–Mihăilescu,
@@ -266,7 +279,19 @@ At degree 6 only (13,19,37) remains unresolved. At L=400, or
 separately with one extra slot, the unresolved cases are p=37
 at (13,19) and (13,127), and the complements at (13,127) and
 (61,19). These runs retain failed bounds and give no theorem.
-No assertion of minimal parameters is intended.
+
+At L=450 the next prime is 457. Three bounds still fail the strict
+test. The values below are rounded after exact comparison.
+
+| pair | Euler branch | A/(1-T) |
+|---|---|---:|
+|13,19|37|2.00001738|
+|13,127|complement|2.00355203|
+|61,19|complement|2.00223142|
+
+The fourth failure at 400, (13,127) with Euler 37, now closes at
+1.99892375. The regression test checks the entire unresolved list.
+The production cutoff remains 500. No minimality claim is intended.
 
 ## 7. Replay
 
