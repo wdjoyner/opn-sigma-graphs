@@ -1093,3 +1093,30 @@ assert u.verify_sieve(v, prev, accepted_premises=u.ext.prior.SIEVE_PREMISES)
 # Only after accepting the reviewed earlier reductions and classical inputs
 assert u.verify_bound(v, prev, old, accepted_premises=PREMISES)
 ```
+
+## M7b.7 — Recursive exclusions and interval sieves
+
+[Design report](notes/m7b-7-design-report.md) ·
+[Arithmetic record](notes/m7b-7-arithmetic-record.json) ·
+[Independent review packet](notes/m7b-7-referee-packet.md) ·
+[Response to Claude](notes/m7b-7-referee-response.md)
+
+Eleven additional divisors of f+1 are excluded,
+including 197, 199, 211 and 223. Divisibility by 13, 71 or 103 forces
+f>100000000. With the earlier premises **H=2 implies f≥240**.
+The first open index is 241. For H=2 with 3 high, the ordinary
+reciprocal tail is ≤67/log x for x≥exp(24), improved to 40/log x
+in the three remaining families. H=1 and H=2 remain open.
+
+```python
+import json
+from pathlib import Path
+from sigmagraph import restricted_h2_recursive as rec
+
+v, u, prev, old = [json.loads(Path(f"notes/m7b-{name}.json").read_text())
+                   for name in ("7-arithmetic-record", "6-arithmetic-record",
+                                "5-arithmetic-record", "4-sieve")]
+assert rec.verify_sieve(v, u, prev, accepted_premises=rec.prior.ext.prior.SIEVE_PREMISES)
+# Only after accepting the earlier reductions and imported results
+assert rec.verify_bound(v, u, prev, old, accepted_premises=rec.t.PREMISES)
+```
