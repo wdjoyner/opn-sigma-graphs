@@ -67,7 +67,7 @@ def test_failed_gap_guards(monkeypatch):
     monkeypatch.setattr(t, 'replay', lambda labels: rows[labels])
     monkeypatch.setattr(t, 'gap', lambda d, limit: data['gaps'][str(d)])
     monkeypatch.setattr(t, 'envelope', lambda *args: data['upper'])
-    for field, bad in [('live', [[5, 797161, []]]), ('roles', []), ('closed', False)]:
+    for field, bad in [('live', [[5, 797161, []]]), ('roles', [[0, 797161, []]]), ('closed', False)]:
         if field == 'live':
             obj, key = data['gaps']['13']['five'], 'live'
         elif field == 'roles':
