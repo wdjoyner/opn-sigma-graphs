@@ -60,6 +60,9 @@ def test_failed_gap_guards(monkeypatch):
     # Reuse a reviewed record to isolate each guard, even when the other
     # conditions and the final product would all succeed.
     data = json.loads((Path(__file__).parents[1]/'notes/m7b-4-arithmetic-record.json').read_text())
+    # replay() returns the traversal only. record() adds the layer metadata.
+    for row in data['layers'].values():
+        del row['labels'], row['unused']
     rows = {t.LAYERS[int(d)]: row for d, row in data['layers'].items()}
     monkeypatch.setattr(t, 'replay', lambda labels: rows[labels])
     monkeypatch.setattr(t, 'gap', lambda d, limit: data['gaps'][str(d)])
