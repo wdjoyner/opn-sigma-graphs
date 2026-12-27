@@ -37,3 +37,12 @@ The original M7b.4 referee file was recovered from the editor’s saved
 files and added unchanged in 0097348. It checks the historical two-gap
 record, including the separate observation about 43. All 37 tests
 passed locally alongside the 57 revised M7b.5 author tests.
+
+## Independent M7b.5 tests
+
+The editor subsequently supplied Claude’s
+[test file](../tests/test_restricted_h2_extended_referee.py).
+The sole compatibility change removes the strict expected-failure
+decorator on test_in_memory_record_passes_bound_gate because f24d08a
+fixed the list/tuple defect. The assertions and independent replay
+are unchanged. All 46 tests passed locally on Python 3.12.16.
