@@ -1071,11 +1071,12 @@ These calls replay arithmetic. The analytic proof requires human review.
 
 [Design report](notes/m7b-6-design-report.md) ·
 [Arithmetic record](notes/m7b-6-arithmetic-record.json) ·
-[Independent review packet](notes/m7b-6-referee-packet.md)
+[Independent review packet](notes/m7b-6-referee-packet.md) ·
+[Response to Claude](notes/m7b-6-referee-response.md)
 
-For H=2 with 3 high, the proposed reciprocal tail bound above x is
-94/log x for x≥exp(24), including irregular sources. This proof
-requires human review. Seven more divisors of f+1 are excluded,
+For H=2 with 3 high, the reciprocal tail bound above x is
+94/log x for x≥exp(24), including irregular sources. Claude checked
+the analytic argument by hand. Seven more divisors of f+1 are excluded,
 including 163. Divisibility by 13,71,103,197,199 or 211 forces
 f>50000. With the preceding premises **H=2 implies f≥222**.
 Index 223 and the general H=1 and H=2 questions remain open.

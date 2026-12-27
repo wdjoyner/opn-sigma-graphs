@@ -1,7 +1,8 @@
 # M7b.6 — A uniform sieve for irregular sources
 
 27 December 2026. David Joyner, editor. ChatGPT, mathematical and programming
-author. Based on c5e05bc, pending independent review.
+author. Based on c5e05bc. Claude recommended acceptance with minor
+revisions at 085b2a3. See the [response](m7b-6-referee-response.md).
 
 ## 1. Results and scope
 
@@ -18,7 +19,8 @@ of the t. Put Q={r,p} intersected with the primes 1 mod 3.
 * **None of 163,167,173,179,181,191,193 divides n.** Each row stands
   alone. For **13,71,103,197,199,211**, divisibility implies **f>50000**.
   We use the M7b.5 role restrictions for the first three. Each divisor
-  hypothesis forces f≥4. The upper estimate in §5 uses direct finite
+  hypothesis d|n gives f=n−1≥d−1≥12, so the starting lower bound
+  I(3^8) in §4 applies. The upper estimate in §5 uses direct finite
   residue sieving and a convergent regular tail. It does not depend
   on the analytic constant.
 * Conditional on the earlier results in §6, **H=2 implies f≥222**.
@@ -83,8 +85,13 @@ nonprincipal character mod 3. Consider the finite sum
     W = Σ_{abc≤D} χ(c)/(abc) ≥ (log D)²/4.
 
 Indeed every partial sum of χ(c)/c through a real cutoff ≥1 is
-at least 1/2 by consecutive pairs. The remaining double harmonic sum
-dominates ∫₁ᴰ log(D/t) dt/t by decreasing integrands.
+at least 1/2 by consecutive pairs. For each integer a≤D, the inner harmonic sum through floor(D/a)
+is at least log(D/a) by integration of 1/t through floor(D/a)+1.
+Put h(t)=log(D/t)/t and M=floor(D). On [1,D] this function is
+nonnegative and decreasing. For a<M, h(a) covers the integral on
+[a,a+1]. The last term h(M) covers the integral on [M,D] since
+D−M<1. Thus the double harmonic sum dominates
+∫₁ᴰ h(t) dt=(log D)²/2, including for nonintegral D.
 
 Group W by integer abc. The formal local factors with variable u
 are (1−u)^−3 at split primes, (1−u)^−1(1−u²)^−1 at inert primes,
@@ -102,6 +109,8 @@ Sum those multipliers without truncation. The inverse losses are
 * at least (6/7)²(12/13)² at the two possible split exceptions.
 
 Consequently G≥(3/5)(2/3)(72/91)²(log D)²/4 ≥ (log D)²/16.
+The exact coefficient is 2592/41405 = (1/16)(1+67/41405).
+The relative margin above 1/16 is only about 0.162%.
 No assertion of absolute convergence at 1 for the original series
 is involved.
 
@@ -196,7 +205,11 @@ trials (39591 nodes) leave as possible small ordinary labels only
 For Euler p≤1500 we now require p≥13 and all prime factors of
 (p+1)/2 to lie among 3, these seven labels and the nine high
 choices. Trial division leaves 17,53,1237. Thus p≥17, r≥349.
-The only possible split targets ≤1500 are 349,619,1093,1237,1483.
+In fact (1237+1)/2=619. This prime is absent from the ordinary
+list and can be high only at d=103 with p already fixed to
+(3^103−1)/2. Thus 1237 cannot be Euler in these families.
+We retain it in the relaxed filter to reproduce the reviewed bound.
+The split targets retained through 1500 are 349,619,1093,1237,1483.
 This union allows incompatible assignments, which is safe for an
 upper bound. Every other split prime through 1500 is absent, so
 even a single hit is impossible. Strike the two root classes for
@@ -237,7 +250,10 @@ The full upper bound is
        · 1.199225825824267724 / (1−T) < 1.99548 < 2.
 
 The exact margin is upper.margin. The least lower excess over the
-new layer rows, five-trials and seed scans is about 0.00001222.
+new layer rows, Euler-5 trials and seed scans is about 0.00001222,
+attained in the seed scan for r=349. Replacing the padding list by
+the first 150000 primes above 1500 without striking any roots gives
+an upper bound above two, as checked in the independent tests.
 Thus f>50000 on these families. The argument uses f to count slots
 and cannot discard that hypothesis. With unbounded f the fixed list
 of absent primes alone supplies no such padding length.
@@ -283,7 +299,7 @@ separate obstacle.
 
     python -m sigmagraph.restricted_h2_uniform > /tmp/m7b6.json
     diff -u notes/m7b-6-arithmetic-record.json /tmp/m7b6.json
-    python -m pytest -q tests/test_restricted_h2_uniform.py
+    python -m pytest -q tests/test_restricted_h2_uniform*.py
     python -m pytest -q
 
 Transcript conventions follow M7b.4 §8. Padding hashes the increasing
