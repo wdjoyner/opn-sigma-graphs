@@ -59,8 +59,9 @@ def I(q, a=2):
 def regular_bound(Q, degree, grid):
     """Exact finite prefix and bound for *all* larger degree vectors.
 
-    Prefix excludes t=5 and multiples of 5 (5 absent). Other
-    composites are allowed conservatively. No bound on t is assumed.
+    The lower threshold excludes the absent prime 5; the divisibility
+    filter excludes proper multiples of 5 because they are composite.
+    Other composites are allowed conservatively. No bound on t is assumed.
     """
     if (tuple(Q) not in FIXED or type(degree) is not int or degree < 0
             or type(grid) is not int or grid < 2):
@@ -209,6 +210,13 @@ def record():
 def verify_record(value,*,accepted_premises=()):
     """Verify the partial result only, with explicit prior-premise acceptance."""
     try:
+        # Check the reviewed support lists independently of record(),
+        # so a self-consistent replay of a shortened search cannot pass.
+        if (FIXED != ((61, 7, 31), (61, 7, 331), (97, 7, 19), (97, 13, 19),
+                      (97, 19, 61), (97, 7, 127), (97, 13, 127), (97, 19, 127))
+                or OUTSIDE_EXCLUDED != ((61, 127), (97, 19), (97, 127))
+                or A0 != (13, 61, 97) or B0 != (7, 19, 127)):
+            return False
         expected = record()
         return ((LIMIT,DEGREE,GRID) == (500,16,10**6)
                 and set(PREMISES) <= set(accepted_premises)
