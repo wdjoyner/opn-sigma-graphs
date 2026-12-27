@@ -309,3 +309,19 @@ The verifier requires acceptance of prior results without replaying
 them. Human review of the chain, especially the Nagell–Ljunggren
 step, is recommended before external use. No new typed row or
 work on M7b.4, M7c or M8 is included.
+
+### M7b.4 — Divisor sieve after independent review
+
+The [proof](m7b-4-design-report.md), [sieve](m7b-4-sieve.json)
+and [response](m7b-4-referee-response.md) incorporate Claude's
+additional exclusion of 43. Under H=2, no multiple of 9, 11, 15, 17,
+19, 21, 23, 25, 29, 31, 35, 37, 39, 41, 43, 47, 49 or 53 can be f+1.
+If 13 divides f+1 then f>80. These tests stand alone. Combining
+them with M7b.3b.5d under its documented assumptions gives f≥58.
+Retain the secondary citation qualification for Nagell.
+
+Next M7b question after review: can the cases f+1=59,61 be closed
+with additional certified layer factors, and can ordinary-source
+compatibility bound the irregular contribution independently of f?
+The unbounded family and the distinct H=1 question remain open here.
+No M7c or M8 implementation.
