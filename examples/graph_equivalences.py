@@ -1,8 +1,8 @@
-"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture".
+"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture", Draft 2.
 
-Run from the repository root:  python examples/graph_equivalences.py [limit]
+Run from the repository root:  python examples/graph_equivalences.py
 
-Needs SymPy.  Uses the rank routines of examples/orientation_rank.py.
+Needs SymPy.  Uses examples/orientation_rank.py to build the sigma-graph.
 """
 import itertools
 import os
@@ -14,31 +14,65 @@ from sympy import Matrix, divisor_sigma, factorint
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from orientation_rank import setup  # noqa: E402
 
+TEN = (6, 28, 496, 8128, 120, 672, 30240, 32760, 523776, 2178540)
+
+
+def sigma(n):
+    return int(divisor_sigma(n))
+
 
 def val(x, primes):
     fn, fd = factorint(x.numerator), factorint(x.denominator)
     return [fn.get(p, 0) - fd.get(p, 0) for p in primes]
 
 
+def is_circuit(rows):
+    M = Matrix(rows)
+    if M.rank() != M.rows - 1:
+        return False
+    return all(
+        Matrix([M.row(i) for i in range(M.rows) if i != j]).rank() == M.rows - 1
+        for j in range(M.rows)
+    )
+
+
 def circuit_check(n):
-    """Theorem 4.1: the valuation vectors of I(q^a) and of the multiplier form a circuit."""
+    """Theorems 4.1 and 4.11 for n with sigma(n) = k n, the multiplier k replacing 2."""
     fn = factorint(n)
-    k = Fr(int(divisor_sigma(n)), n)
-    primes = sorted(set(fn) | set(factorint(int(divisor_sigma(n)))))
-    X = [val(Fr(int(divisor_sigma(q**a)), q**a), primes) for q, a in fn.items()]
+    k = Fr(sigma(n), n)
+    primes = sorted(set(fn) | set(factorint(sigma(n))))
+    X = [val(Fr(sigma(q**a), q**a), primes) for q, a in sorted(fn.items())]
     target = val(k, primes)
     assert [sum(c) for c in zip(*X)] == target
-    M = Matrix(X + [target])
-    assert M.rank() == len(X)
-    for j in range(M.rows):
-        assert Matrix([M.row(i) for i in range(M.rows) if i != j]).rank() == M.rows - 1
+    assert is_circuit(X + [target])
+    m = len(X)
+    aux = [[0] * (m + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        aux[i][i] += 1
+        aux[i][(i + 1) % (m + 1)] -= 1
+    Y = [[-c for c in target] + aux[0]] + [X[i] + aux[i + 1] for i in range(m)]
+    assert is_circuit(Y)
+
+
+def enlarged_circuit_fails(n):
+    """Theorem 4.11 for a number that is not perfect: the enlarged vectors are independent."""
+    fn = factorint(n)
+    primes = sorted(set(fn) | set(factorint(sigma(n))) | {2})
+    X = [val(Fr(sigma(q**a), q**a), primes) for q, a in sorted(fn.items())]
+    m = len(X)
+    aux = [[0] * (m + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        aux[i][i] += 1
+        aux[i][(i + 1) % (m + 1)] -= 1
+    Y = [val(Fr(1, 2), primes) + aux[0]] + [X[i] + aux[i + 1] for i in range(m)]
+    return Matrix(Y).rank() == m + 1
 
 
 def arborescence_check(n):
     """Theorem 4.4: the kernel of diag(in-degree) - W is spanned by arborescence counts."""
     fn = factorint(n)
     S = sorted(fn)
-    W = {(s, r): factorint(int(divisor_sigma(s**fn[s]))).get(r, 0) for s in S for r in S}
+    W = {(s, r): factorint(sigma(s**fn[s])).get(r, 0) for s in S for r in S}
     indeg = [sum(W[(s, r)] for s in S) for r in S]
     L = Matrix(len(S), len(S), lambda i, j: (indeg[i] if i == j else 0) - W[(S[i], S[j])])
     (ker,) = L.nullspace()
@@ -68,7 +102,7 @@ def arborescence_check(n):
 
 
 def reduced(D, A, q=0):
-    """The q-reduced divisor linearly equivalent to D (Dhar's burning algorithm)."""
+    """The q-reduced divisor linearly equivalent to D on a connected multigraph (Dhar)."""
     m, D, deg = len(D), list(D), [sum(r) for r in A]
     while True:
         bad = [v for v in range(m) if v != q and D[v] < 0]
@@ -95,46 +129,134 @@ def reduced(D, A, q=0):
                 D[u] += A[v][u]
 
 
+def components(A):
+    m, seen, out = len(A), set(), []
+    for i in range(m):
+        if i in seen:
+            continue
+        comp, stack = [i], [i]
+        seen.add(i)
+        while stack:
+            v = stack.pop()
+            for u in range(m):
+                if A[v][u] and u not in seen:
+                    seen.add(u)
+                    comp.append(u)
+                    stack.append(u)
+        out.append(sorted(comp))
+    return out
+
+
+def principal(diff, A):
+    """Whether diff = L f for an integer f, component by component."""
+    for comp in components(A):
+        d = [diff[i] for i in comp]
+        if sum(d):
+            return False
+        if len(comp) > 1 and any(reduced(d, [[A[i][j] for j in comp] for i in comp])):
+            return False
+    return True
+
+
 def linear_equivalence_census(limit):
-    """Proposition 5.4: integers whose orientation divisor is equivalent to A(n)."""
-    hits = []
+    """Proposition 5.4: n whose orientation divisor is equivalent to A(n)."""
+    connected, disconnected = [], []
     for n in range(2, limit):
         V, A, indeg, _ = setup(n)
         if 2 not in V:
             continue
         f2 = factorint(2 * n)
-        if sum(indeg) != sum(f2.values()):
-            continue
-        seen, stack = {0}, [0]
-        while stack:
-            v = stack.pop()
-            for u in range(len(V)):
-                if A[v][u] and u not in seen:
-                    seen.add(u)
-                    stack.append(u)
-        if len(seen) < len(V):
-            continue
         diff = [indeg[i] - f2.get(V[i], 0) for i in range(len(V))]
-        if not any(reduced(diff, A)):
-            hits.append(n)
-    return hits
+        if principal(diff, A):
+            (connected if len(components(A)) == 1 else disconnected).append(n)
+    return connected, disconnected
+
+
+def cut_data(n):
+    """Theorem 5.6 and Example 5.8.  None if the closure assumptions fail;
+    otherwise (condition (i), condition (ii)) on the multigraph on the primes of n."""
+    fn, fs = factorint(n), factorint(sigma(n))
+    S = sorted(fn)
+    if n % 2:
+        if fs.get(2, 0) != 1 or any(p != 2 and p not in fn for p in fs):
+            return None
+        target = [fn[q] for q in S]
+    else:
+        if any(p not in fn for p in fs):
+            return None
+        target = [fn[q] + (q == 2) for q in S]
+    k = len(S)
+    W = [[factorint(sigma(s**fn[s])).get(r, 0) for r in S] for s in S]
+    A = [[W[i][j] + W[j][i] for j in range(k)] for i in range(k)]
+    indeg = [sum(W[i][j] for i in range(k)) for j in range(k)]
+    equivalent = principal([indeg[j] - target[j] for j in range(k)], A)
+    cuts = all(
+        sum(target[j] for j in U) > sum(W[i][j] for i in U for j in U)
+        for size in range(1, k)
+        for U in itertools.combinations(range(k), size)
+    )
+    return equivalent, cuts
+
+
+def cut_census(limit):
+    table = {}
+    for n in range(2, limit):
+        data = cut_data(n)
+        if data is not None:
+            table.setdefault((n % 2, data), []).append(n)
+    return table
+
+
+def spoof_checks():
+    """Proposition 6.1 for the Descartes spoof."""
+    labels = {3: 2, 7: 2, 11: 2, 13: 2, 22021: 1}
+    local = {q: (22022 if q == 22021 else q * q + q + 1) for q in labels}
+    D = 3**2 * 7**2 * 11**2 * 13**2 * 22021
+    assert 22021 == 19**2 * 61 and 22022 == 2 * 7 * 11**2 * 13
+    product = Fr(1)
+    for q, a in labels.items():
+        product *= Fr(local[q], q**a)
+    assert product == 2
+    small = [d for d in range(1, 3**2 * 7**2 * 11**2 * 13**2 + 1)
+             if (3**2 * 7**2 * 11**2 * 13**2) % d == 0]
+    formal = small + [22021 * d for d in small]
+    assert len(set(formal)) == 162 and sum(formal) == 2 * D
+    primes = [2, 3, 7, 11, 13, 19, 61]
+    vectors = [val(Fr(local[q], q**a), primes) for q, a in labels.items()]
+    assert [sum(c) for c in zip(*vectors)] == [1, 0, 0, 0, 0, 0, 0]
+    received = {}
+    for q in labels:
+        assert local[q] % 22021
+        for r, e in factorint(local[q]).items():
+            received[r] = received.get(r, 0) + e
+    assert received == {2: 1, 3: 2, 7: 2, 11: 2, 13: 2, 19: 2, 61: 1}
 
 
 if __name__ == "__main__":
-    for n in (6, 28, 496, 8128, 120, 672, 30240, 32760, 523776, 2178540):
+    for n in TEN:
         circuit_check(n)
-    print("circuit form holds for ten perfect and multiperfect numbers")
+    assert all(enlarged_circuit_fails(n) for n in range(3, 2000, 2))
+    print("circuit forms (Theorems 4.1, 4.11) hold for ten perfect and multiperfect numbers")
     for n in (28, 120, 672, 30240):
         print("arborescence counts", n, *arborescence_check(n))
+    assert Fr(sigma(135), 135) == Fr(sigma(819), 819) == Fr(16, 9)
+    print("135 and 819 have abundancy index 16/9")
+    spoof_checks()
+    print("Descartes spoof: product 2, formal divisors sum to 2D, label 22021 receives no edge")
 
-    def I(q, a):
-        return Fr(sum(q**j for j in range(a + 1)), q**a)
+    connected, disconnected = linear_equivalence_census(60000)
+    perfect = [n for n in connected + disconnected if sigma(n) == 2 * n]
+    assert (len(connected), len(disconnected)) == (2007, 85)
+    assert perfect == [6, 28, 496, 8128] and disconnected[:5] == [605, 726, 1210, 2645, 2989]
+    print("linear equivalence below 60000:", len(connected), "connected,",
+          len(disconnected), "disconnected; perfect:", perfect)
 
-    assert I(3, 2) * I(7, 2) * I(11, 2) * I(13, 2) * Fr(22022, 22021) == 2
-    assert 22021 == 19**2 * 61 and 22022 == 2 * 7 * 11**2 * 13
-    print("Descartes product is exactly 2")
-    limit = int(sys.argv[1]) if len(sys.argv) > 1 else 60000
-    hits = linear_equivalence_census(limit)
-    perfect = [n for n in hits if int(divisor_sigma(n)) == 2 * n]
-    print("linear equivalence below", limit, ":", len(hits), "integers; perfect among them:", perfect)
-    print("first few:", hits[:12])
+    table = cut_census(300000)
+    assert not any(parity for parity, _ in table)
+    assert table[(0, (True, True))] == [6, 28, 496, 8128]
+    assert table[(0, (True, False))] == [3276, 24948]
+    assert len(table[(0, (False, True))]) == 15 and sum(map(len, table.values())) == 1465
+    print("cut form below 300000: 1465 even n with closed support, no odd n;")
+    print("  (i) and (ii):", table[(0, (True, True))])
+    print("  (i) only:", table[(0, (True, False))])
+    print("  (ii) only:", table[(0, (False, True))])
