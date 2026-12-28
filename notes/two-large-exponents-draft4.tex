@@ -1,0 +1,1356 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Odd perfect numbers with two large even exponents}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\src}[2]{\href{https://github.com/wdjoyner/opn-sigma-graphs/blob/7d36efa47fb59b5b380fb8fa9fc748e43471e2b2/notes/#1}{#2}}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Odd perfect numbers with two large even exponents}
+\author{ChatGPT (OpenAI) and Fable (Claude, Anthropic)\\\small Edited by David Joyner}
+\date{\normalfont\small Draft 4, December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper was written by the AI models ChatGPT and Claude (credited
+as Fable), with David Joyner as editor. See the Acknowledgments for
+details.
+Suppose that exactly two primes occur to even exponents exceeding two
+in an odd perfect number $N$. Write $f=v_3(N)$. We give a
+computer-assisted proof that $f\ge8$ implies $f\ge240$.
+The proof excludes 57 divisors of $f+1$ by following prime factors
+of local divisor sums, then settles three remaining small indices by a
+short product estimate. Combined with the project's earlier small-valuation
+exclusions, this gives $3^{240}\mid N$. If $13$, $71$ or $103$ divides
+$f+1$, a second sieve gives $f>350\,000\,000$. We also bound the sum
+of reciprocals of primes occurring to exponent two above $x$ by
+$59.1/\log x$ for $x\ge\exp(24)$ when $3$ has exponent at least four.
+The latter estimate needs no upper bound on any exponent.
+A final section views the divisor-sum graph as an oriented multigraph
+and records what the Riemann--Roch theorem for graphs says about it.
+\end{abstract}
+
+\section{Introduction}
+
+An odd perfect number is an odd positive integer $N$ satisfying
+$\sigma(N)=2N$, where $\sigma(m)=\sum_{d\mid m}d$. None is known.
+Steuerwald \cite{S1937} showed that the even exponents in the prime
+factorization of $N$ cannot all equal two. In a recent preprint, Ochem
+and Zelinsky \cite{OZ2026} show that if exactly one even exponent
+exceeds two, then $3^{23\,000\,000\,000}$ divides $N$. The next case
+is the natural test of how far such methods reach. What can be said
+if we allow a second such exponent? This change gives each forced prime
+factor one more possible role. In particular, three incoming factors at
+the same prime need no longer force the Euler prime, even if $3$
+already has a large exponent.
+
+\subsection{Notation}\label{notation}
+
+Put $I(m)=\sigma(m)/m$, so that $N$ is perfect exactly when $I(N)=2$.
+We write $v_q(m)$ for the exponent of the prime $q$ in $m$, and
+$\omega(m)$ for the number of distinct primes dividing $m$.
+Euler's form gives a unique prime $p$ occurring in $N$ to an
+odd exponent $e$, with $p\equiv e\equiv1\pmod4$. Call $p$ the Euler prime.
+Among the other prime divisors call those of exponent two \emph{ordinary}
+and those of exponent at least four \emph{high}. Put
+\[
+ H=H(N)=\#\{q\mid N:q\text{ prime},\ q\ne p,\ v_q(N)\ge4\},
+ \qquad f=v_3(N),\qquad n=f+1.
+\]
+Since $3\ne p$, the valuation $f$ is even and the \emph{index} $n$ is odd.
+The prime $3$ is high as soon as $f\ge4$. When $H=2$ and $f\ge4$ the
+second high prime is $r$, with exponent $a$, and $\calS$ is the set of
+ordinary primes. Throughout,
+\[
+ F(t)=t^2+t+1=\sigma(t^2),\qquad M_d=\frac{3^d-1}{2}\quad(d\text{ odd}),
+ \qquad \calE=\{13,71,103\}.
+\]
+A prime is \emph{split} if it is $1\bmod3$. A short glossary is in
+Appendix~\ref{glossary}.
+
+\subsection{Results}
+
+\begin{theorem}[Finite gap]\label{gap}
+If $H=2$, then either $f\in\{0,2,4,6\}$ or $f\ge240$.
+\end{theorem}
+
+\begin{corollary}[Conditional]\label{main}
+Assume the four exclusions specified in Section~\ref{small}.
+Then $H=2$ implies $3^{240}\mid N$. Assume in addition the result of
+the preprint of Ochem and Zelinsky \cite{OZ2026} quoted above.
+Then every odd perfect number satisfies
+\[
+                    3^{240}\mid N\qquad\text{or}\qquad H(N)\ge3 .
+\]
+\end{corollary}
+\begin{proof}
+The exclusions remove precisely the first alternative in Theorem~\ref{gap}.
+For the second assertion consider $H=0,1,2$ in turn, using
+\cite{S1937} for $H=0$ and \cite{OZ2026} for $H=1$.
+\end{proof}
+
+Theorem~\ref{gap} has a short computational verification. The larger
+computations in the second half of this paper answer a different question.
+For instance, $n=13$ is one of the three cases which the divisor table
+alone misses. What if $13$ divides an arbitrarily large $n$?
+
+\begin{theorem}[Three families]\label{families}
+Let $H=2$. If some $d\in\calE$ divides $n$,
+then exactly one does, $f>350\,000\,000$, and the other high prime
+$r$ has exponent $a$ satisfying $3\nmid a+1$.
+\end{theorem}
+
+\begin{theorem}[Uniform reciprocal estimate]\label{uniform}
+If $H=2$, $f\ge4$ and $x\ge\exp(24)$, then
+\[
+ \sum_{\substack{s>x\\s\ {\rm ordinary}}}\frac1s
+ \le \frac{C}{\log x},\qquad
+ C=\begin{cases}35.35&\text{if some }d\in\calE\text{ divides }n,\\
+                  59.1&\text{otherwise.}\end{cases}
+\]
+The logarithm of the corresponding product of $I(s^2)$ is bounded by
+$(1+1/x)C/\log x$.
+\end{theorem}
+
+All three theorems are computer-assisted. Theorem~\ref{gap} and all
+three assertions of Theorem~\ref{families} depend on finite exact
+computations that are described here and can be rerun from the
+accompanying repository \cite{J2026}. In Theorem~\ref{uniform} the
+constant $59.1$ needs only the elementary rational arithmetic of
+Section~\ref{sieve}. The constant $35.35$ uses in addition
+Proposition~\ref{div} and Lemma~\ref{smallprimes}, which show that
+every split exceptional prime is at least $619$ in the three families.
+Neither theorem excludes $H=2$.
+Section~\ref{open} quantifies what is missing.
+
+\subsection{Related work}
+
+Our approach combines factor chains with a large sieve, following
+the general line of Yamada \cite{Y2005} and Fletcher, Nielsen and Ochem
+\cite{FNO2012}. Here the least prime is already known once $f>0$.
+Instead we bound the aggregate contribution of the ordinary primes.
+Nazarov \cite{Na2026} reports related computer-assisted exclusions for
+$3\nmid N$ and $f=2,4,6$. We use no assertion from that preprint.
+Our comparison is limited to the available abstract and author summary.
+We make no claim of priority.
+
+\subsection{Outline}
+
+Section~\ref{graph} sets up the divisor-sum graph and its capacities.
+Section~\ref{layers} excludes 57 divisors of $n$ by a finite tree of
+role assignments. Section~\ref{short} proves Theorem~\ref{gap}.
+Section~\ref{small} states the imported exclusions for $f\le6$.
+Section~\ref{sieve} proves Theorem~\ref{uniform}. Sections~\ref{prop}
+and~\ref{large} prove Theorem~\ref{families}. Section~\ref{orient}
+is independent of the proofs. It restates the divisor-sum graph as an
+oriented multigraph. Appendix~\ref{replay} explains how to rerun the
+calculations.
+
+\section{The divisor-sum graph and its capacities}\label{graph}
+
+For the rest of the proof of Theorem~\ref{gap} assume $H=2$ and $f\ge8$.
+More generally the following notation applies whenever $H=2$ and $f\ge4$.
+Write
+\[
+ N=3^f r^a p^e\prod_{s\in\calS}s^2,\qquad
+ a\ge4\text{ even},
+\]
+with all displayed prime labels distinct. Form a directed graph on the
+primes of $N$. Put weight $v_q(\sigma(t^{v_t(N)}))$ on the edge from $t$
+to $q$, omitting zero weights. Multiplicativity and perfection give
+\begin{equation}\label{balance}
+ \sum_{t\mid N,\ t\ {\rm prime}}v_q(\sigma(t^{v_t(N)}))=v_q(N)
+ \qquad(q\mid N,\ q\ {\rm prime}).
+\end{equation}
+Every odd prime divisor of a local sum must occur in this graph.
+An ordinary vertex has room for exactly two units of incoming weight.
+Here a unit is one unit of edge weight, that is, one prime factor of a
+local sum counted with multiplicity.
+
+A prime $q\ne3$ dividing $F(s)$ is split, since $s$ has order three
+modulo $q$. Indeed, $s^3-1=(s-1)F(s)$ and a common divisor of $s-1$ and
+$F(s)$ divides three. Substitution gives $v_3(F(s))=1$ for split $s$ and
+zero otherwise. Let $U$ count split ordinary primes, so $U\le f$ by
+\eqref{balance} at $q=3$. Write $Q$ for the split primes among $r,p$.
+
+\begin{lemma}\label{capacity}
+Call an ordinary source regular if $F(s)$ has all its prime factors
+in $\{3\}\cup Q$, and irregular otherwise. There are at most $2f$
+irregular sources.
+\end{lemma}
+\begin{proof}
+An irregular source sends at least one unit to a split ordinary target.
+The $U$ such targets receive $2U$ units altogether. More precisely,
+if $B$ units come from $3,r,p$ and $J$ counts the excess over one
+unit per irregular source at these targets, the number of irregular
+sources is $2U-B-J$.
+\end{proof}
+
+\begin{example}\label{ex:graph}
+Suppose $7$ and $19$ are ordinary. Since $F(7)=3\cdot19$ and
+$F(19)=3\cdot127$, the vertex $7$ sends one unit to $3$ and one to $19$,
+and $19$ sends one unit to $3$ and one to $127$. Both sources are split,
+so each uses one of the $f$ units available at $3$. The source $7$ is
+irregular unless $19\in Q$, which is impossible here as $19$ is ordinary.
+By contrast $F(1093)=3\cdot398581$, so $1093$ is a regular source
+whenever $398581$ is the second high prime. This case occurs in
+Table~\ref{roles}.
+\end{example}
+
+\section{A sieve on the index}\label{layers}
+
+For odd $d>1$ the point of using the index $n$ is the implication
+\[
+                  d\mid n\ \Longrightarrow\ M_d\mid \sigma(3^f).
+\]
+One finite contradiction can therefore exclude an entire progression
+of exponents. We work with one $d$ at a time to avoid counting shared
+factors of overlapping sums twice.
+
+\begin{proposition}[Divisor sieve]\label{div}
+If $H=2$, no member of the following set divides $n$.
+\begin{align*}
+\calD=\{&9,11,15,17,19,21,23,25,29,31,35,37,39,41,\\
+ &43,47,49,53,59,61,65,67,73,79,83,89,91,97,\\
+ &101,107,109,113,127,131,137,139,149,151,157,\\
+ &163,167,169,173,179,181,191,193,197,199,211,\\
+ &213,223,227,229,233,239,309\}.
+\end{align*}
+For $d\in\calE$ dividing $n$, the only possibilities are in
+Table~\ref{roles}. A star leaves $p$ unrestricted by the initial tree.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Necessary assignments and subsequent small-prime tests. The last
+column counts ordinary candidates after propagation in Section~\ref{prop}.}
+\label{roles}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & $r$ & $p$ & ordinary $\le1500$ & count through $10^5$\\
+\midrule
+13&797161&$*$&none&560\\
+13&398581&797161&1093&448\\
+71&$M_{71}$&$*$&none&560\\
+103&$M_{103}$&$*$&none&560\\
+103&619&$M_{103}$&none&447\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Computer-assisted proof]
+Each divisor hypothesis forces $f\ge d-1\ge8$, so $3$ is high. Choose a
+multiset of certified prime factors of $M_d$, verifying that their product
+divides $M_d$. Initialize the incoming counts with this multiset and
+a lower product with $I(3^8)$. A label is pending if its count is
+positive and it has no role yet. For the least pending label $t\ne3$
+make each applicable assignment below.
+\[
+\begin{array}{llll}
+\toprule
+\text{role}&\text{condition}&\text{multiply by}&\text{expand factors of}\\
+\midrule
+\text{ordinary}&\text{always}&I(t^2)&F(t)\\
+\text{Euler}&p\text{ free},\ t\equiv1\pmod4&I(t)&(t+1)/2\\
+\text{high}&r\text{ free}&I(t^4)&1\\
+\bottomrule
+\end{array}
+\]
+Here $(p+1)/2\mid \sigma(p^e)/2$ since $e$ is odd. Record each
+selected prime factor with its multiplicity. Expand a source once,
+counting all subsequent returns to it. Close a node if any ordinary
+count exceeds two or the lower product exceeds two. Otherwise a node
+with no pending label is open.
+
+The lower product is valid because $I(t^b)=\sum_{i=0}^b t^{-i}$
+increases with $b$. By \eqref{balance} any realization follows at
+least one child and cannot meet either closing condition. Omitting a
+cofactor merely discards information. Termination follows because the
+witness routines admit only primes below $10^{14}$ and finitely many
+specified additional labels, with no repeated assignment on a path.
+
+The accompanying replay uses 18, 21, 7 and 11 excluded rows respectively
+from the four groups of witnesses described in Appendix~\ref{replay}.
+All close. In the three additional rows the surviving exceptional
+assignments are precisely the first three columns of Table~\ref{roles}.
+Their high choices are disjoint across distinct $d$.
+\end{proof}
+
+\begin{example}\label{ex:nine}
+We have $M_9=13\cdot757$. If 13 is ordinary, then
+$F(13)=3\cdot61$ forces 61. If 61 is ordinary as well,
+$F(61)=3\cdot13\cdot97$ supplies a second unit at 13. A third unit
+there will close this branch. This illustrates why the tree keeps
+multiplicities even when every vertex involved is already present.
+At the other extreme $M_{223}$ has a 26-digit prime factor and an
+81-digit complementary prime. Both enter the initial multiset.
+Primality of such inputs is certified by complete predecessor
+factorizations and order witnesses, as described in the appendix.
+\end{example}
+
+\begin{example}\label{ex:fortythree}
+The row $d=43$ can be followed by hand. Here
+$M_{43}=431\cdot380808546861411923$, both prime. Write $q$ for the
+larger factor. Both are $3\bmod4$, so neither is the Euler prime.
+If $431$ is high, then $q$ is ordinary. The primes $7$, $19$ and $79$
+divide $F(q)$ and are $3\bmod4$, so each is ordinary, the high role
+being taken. But $F(79)=3\cdot7^2\cdot43$ then gives $7$ three incoming
+units, one from $q$ and two from $79$. The remaining branches, in which
+$431$ is ordinary, close in the tree.
+\end{example}
+
+\begin{remark}\label{primeMd}
+The integers $M_{13}=797161$, $M_{71}$ and $M_{103}$ are prime, and
+$13$, $71$, $103$ are the only primes $d$ with $9\le d\le240$ for which
+$M_d$ is prime. This is why $M_d$ enters Lemma~\ref{smallprimes} as a
+single certified prime. Since $39=3\cdot13$, $213=3\cdot71$ and
+$309=3\cdot103$ belong to $\calD$, we have $3\nmid n$ in all three
+families. The entry $309$ is not needed for Theorem~\ref{gap}.
+\end{remark}
+
+\section{A short proof of the finite gap}\label{short}
+
+\begin{lemma}\label{smallprimes}
+Under any of the five assignments in Table~\ref{roles}, $r\ge619$,
+$p>1500$, and the fourth column contains every possible ordinary
+prime through 1500.
+\end{lemma}
+\begin{proof}
+For each assignment run the tree with the input $M_d$ (a single
+certified prime in each case). For each prime $5\le s\le1500$
+distinct from the assigned labels, impose $s$ as ordinary and expand
+$F(s)$, assigning no fictitious input to $s$. The open trials give
+the fourth column. The exceptional survivor is understandable since
+$F(1093)=3\cdot398581$.
+
+It remains to exclude a small Euler prime in the three rows where $p$
+is free. Try each prime $q\equiv1\pmod4$ through 1500 other than $r$
+as the Euler prime, expanding $(q+1)/2$. Most trials close. For every
+trial left open the replay verifies the following.
+\begin{itemize}
+\item $q\equiv2\pmod3$. Hence no ordinary source supplies $q$, since
+every prime factor of $F(s)$ other than $3$ is split.
+\item $3^{(q-1)/2}\equiv-1\pmod q$. Hence $3$ has even order modulo $q$,
+and $q$ does not divide $\sigma(3^f)=(3^n-1)/2$, as $n$ is odd.
+\end{itemize}
+Since $q$ divides $N$, equation~\eqref{balance} forces
+$q\mid\sigma(r^a)=(r^{a+1}-1)/(r-1)$. Let $h$ be the order of $r$
+modulo $q$. If $h>1$, then $h$ divides the odd integer $a+1$, so $h$ is
+odd. The replay raises $r$ to the odd part of $q-1$ modulo $q$. If the
+result is not one, $h$ is even and the trial is closed. In every
+remaining trial the replay checks $r\equiv1\pmod q$, so no trial
+with odd $h>1$ survives. Then
+$\sigma(r^a)\equiv a+1\pmod q$, hence $q\mid a+1$, and the
+geometric sum $(r^q-1)/(r-1)$ divides $\sigma(r^a)$.
+Starting the tree with certified factors of this sum, with Euler
+prime $q$ and high prime $r$, and forgetting the input from $3$,
+closes every such trial.
+\end{proof}
+
+\begin{example}\label{ex:five}
+Take $d=13$ with $p$ free and $r=797161$, and try $q=5$. We have
+$5\equiv2\pmod3$ and $3^2\equiv-1\pmod5$, so only $r$ can supply $5$.
+Since $797161\equiv1\pmod5$, this forces $5\mid a+1$ and
+$(r^5-1)/(r-1)$ divides $\sigma(r^a)$. This sum is divisible by
+$5\cdot2671$. The prime $2671$ is $3\bmod4$ and must be ordinary, and
+$7\mid F(2671)$ forces $7$ to be ordinary too. The lower product
+$I(3^8)I(5)I(r^4)I(2671^2)I(7^2)$ then exceeds $2.09$.
+In a separately written rerun this was the only trial reaching the
+last step of the proof.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Assume $8\le f<240$. Removing multiples of the 57 displayed divisors
+from the odd integers in $[9,241]$ leaves exactly
+\[
+                           13,\quad71,\quad103,\quad241.
+\]
+Thus $n\in\calE$ and $f\le102$. By Lemma~\ref{capacity} there are at
+most 204 irregular primes. For $s>1500$ write
+\[
+ b_s=I(s^2)-1=\frac{s+1}{s^2},\qquad \beta=\frac{1501}{1500^2}.
+\]
+Each $b_s\le\beta$. For a regular source write
+$F(s)=3^\epsilon q_1^iq_2^j$
+with $\epsilon=0,1$ and $i+j\ge1$, using the bases in $Q$ in
+increasing order. If there is one base, set $j=0$ and omit $q_2$.
+With no bases there are no regular sources. By Lemma~\ref{smallprimes}
+we have $q_1\ge619$ and, when present, $q_2\ge1501$. Set $\xi=1/24$,
+$\eta=1/38$, so that $619\xi^2>1$ and $1501\eta^2>1$.
+Since $\sqrt{F(s)}<s+1$,
+\begin{equation}\label{regular}
+ b_s=\frac{(1+1/s)^2}{s+1}
+ \le (1+1/1500)^2 \xi^i \eta^j .
+\end{equation}
+Each pair $(i,j)$ occurs at most twice by strict increase of $F$, once
+for each $\epsilon$. Use $\beta$ for the at most four terms of degree one
+and sum \eqref{regular} geometrically thereafter. Including the
+irregular terms gives
+\[
+ \sum_{s>1500,\ s\in\calS} b_s\le
+ \tau=208\beta+2(1+1/1500)^2
+ \left(\frac1{(1-\xi)(1-\eta)}-1-\xi-\eta\right)<0.1462 .
+\]
+The product of $1+b_s$ is at most $1/(1-\tau)$. Indeed its expansion
+is the sum of the elementary symmetric functions $e_k$ of the $b_s$,
+and $e_k\le\tau^k$. Since
+$I(q^b)<q/(q-1)$, Lemma~\ref{smallprimes} gives the contradiction
+\[
+ 2=I(N)\le \frac32\frac{619}{618}\frac{1501}{1500}
+ \frac{1093}{1092}\frac1{1-\tau}
+ =\frac{324080075256375}{183884866348547}<1.763.
+\]
+\end{proof}
+
+\begin{remark}[Robustness]\label{robust}
+The fourth column of Table~\ref{roles} uses the supplementary
+certified factors of Appendix~\ref{replay}. A separately written rerun
+that strips only primes below $10^6$ and accepts a cofactor passing a
+standard primality test
+closes all 57 rows of Proposition~\ref{div}, but leaves $383$ open in
+the three free rows and $1217$ open beside $1093$ in the second row.
+The conclusion does not depend on the difference. Granting $383$ and
+$1217$ as ordinary multiplies the final bound by at most
+$(383/382)(1217/1216)$, and the result is still below $1.769$.
+\end{remark}
+
+\section{The four small valuations}\label{small}
+
+We specify exactly what Corollary~\ref{main} imports from the
+accompanying research notes. The hypothesis is that the following
+four computer-assisted exclusions for $H=2$ hold. Theorem~\ref{gap}
+does not depend on them.
+
+\begin{description}
+\item[$f=0$.] The \src{m7b-2-design-report.md}{three-free argument}
+bounds products over smooth values and uses the largest ordinary source.
+\item[$f=4$.] The \src{m7b-3a-design-report.md}{first small-valuation
+search} starts from $M_5=11^2$ and closes the forced assignments.
+\item[$f=6$.] Here $M_7=1093$.
+The preceding search treats no split exceptional primes, and the
+\src{m7b-3c-design-report.md}{second search} treats one or two.
+\item[$f=2$.] Now $3$ is ordinary. The three exceptional primes
+are the two high primes and $p$. Nielsen's bound $\omega(N)\ge10$
+\cite{Ni2015} gives at least seven ordinary primes. At most four are
+irregular. With at most one split exceptional prime there can be
+at most two regular sources by the prime-power inputs below.
+The \src{m7b-3b-design-report.md}{remaining reduction} forces exactly
+one of $5,7$. It separates Euler 5, high 5, and the presence of 7.
+The \src{m7b-3b-5d-design-report.md}{final case analysis, Section 1}
+links the subsidiary proofs and the six last pairs.
+\end{description}
+
+The prime-power inputs used in that chain are that, for odd primes
+$s,q$ with $q>3$, $F(s)=q^j$ forces $j=1$ and $F(s)=3q^j$
+forces $j\le2$. See \cite{BM2007,R2000,BW1999} and the
+\src{m7a-referee-response.md}{citation audit}. The odd-prime step
+attributed to Nagell is taken from secondary sources. We have not
+verified the original publication. The finite replay in
+Appendix~\ref{replay} does not discharge these hypotheses.
+
+\begin{example}\label{ex:power}
+The bound $j\le2$ is attained: $F(313)=3\cdot181^2$. In counting
+regular sources the values $q$ and $3q$ cannot both occur. Indeed,
+suppose $F(s)=q$ and $F(t)=3q$ with $s,t$ odd primes. Both are roots
+of $F$ modulo $q$ and both are smaller than $q$. For $t$ this holds
+because $t^2<F(t)=3q<q^2$, as $q>3$. The two roots in
+$[1,q-1]$ are $s$ and $s^2$, since $s^3\equiv1$ and $s^2<F(s)=q$.
+Thus $t=s^2$, which is not prime.
+\end{example}
+
+\section{Counting ordinary sources on an interval}\label{sieve}
+
+A fixed list of absent primes can remove many residue classes but
+does not by itself give a summable reciprocal bound. We can let the
+list grow with the interval if we pay for the ordinary targets that
+are actually present. The cost follows from their small capacities.
+In outline, an ordinary source above $D$ must avoid the residue $0$
+modulo every prime up to $D$, and also the two roots of $F$ modulo
+every split prime up to $D$ that is absent from $N$ or already full.
+The large sieve converts these forbidden classes into an upper bound
+for the number of sources in an interval.
+
+\begin{lemma}\label{interval}
+Assume $H=2$ and $f\ge4$. For $D\ge2$ define $\rho(q)=3$ at split primes outside $Q$, and
+$\rho(q)=1$ otherwise. On squarefree integers put
+$g(d)=\prod_{q\mid d}\rho(q)/(q-\rho(q))$, including $g(1)=1$.
+Write $G(D)$ for their sum through $D$. Any interval of $m$
+consecutive integers contains at most
+\[
+                     2D+\frac{m+2D^2}{G(D)}
+\]
+ordinary primes.
+\end{lemma}
+\begin{proof}
+Discard sources at most $D$. Among the rest discard any hitting
+a split ordinary target at most $D$. These targets are odd primes,
+so their total capacity is at most $D$. The remaining set $\calP$ avoids
+zero modulo each prime $q\le D$, and the two roots of $F$ at each
+split $q\notin Q$ in that range. Such a target is either absent
+or one of those for which we have discarded all suppliers.
+
+Let $\mathrm e(t)=\exp(2\pi i t)$. On the allowed residues modulo
+$q$ put $1$, and on the forbidden residues put $-1/g(q)$.
+This function has mean zero and mean square $1/g(q)$. By the
+Chinese remainder theorem the product for $q\mid d$ has Fourier
+support on reduced fractions of denominator $d$ and squared
+coefficient norm $1/g(d)$. Summing over $\calP$ and applying Cauchy
+to the Fourier expansion for each $d$ gives
+\[
+ G(D)|\calP|^2\le\sum_\alpha
+       \left|\sum_{t\in \calP}\mathrm e(t\alpha)\right|^2 ,
+\]
+where $\alpha$ runs over the corresponding reduced fractions modulo
+one, including zero. Distinct frequencies are separated by $D^{-2}$.
+
+For completeness, translate the interval to $[1,m]$ and put
+$h=\lceil D^2\rceil$. Convolve the indicator of $[2-h,m]$ on the
+integers with uniform probability on $[0,h-1]$. The resulting
+nonnegative weight equals one on $[1,m]$ and has mass $m+h-1$.
+At nonintegral $\theta$ the two geometric sums bound its Fourier
+transform in modulus by $1/(4h\|\theta\|^2)$, where $\|\theta\|$
+is distance to the nearest integer. In either direction around
+the circle up to distance $1/2$, the $j$th neighbor is at least
+$j/D^2$ away. Thus each absolute off-diagonal row sum of the weighted
+Gram matrix is at most $D^4/h$, using $\sum j^{-2}\le2$.
+Expanding the quadratic form and using $2|ab|\le|a|^2+|b|^2$
+bounds the squared operator norm by $m+h-1+D^4/h\le m+2D^2$.
+The adjoint has the same norm. Apply it to the indicator of $\calP$,
+divide by $|\calP|$ if nonzero, and restore the discarded sources.
+\end{proof}
+
+\begin{example}\label{ex:interval}
+In the three families take $D=10^5$. A floating-point evaluation,
+given only for illustration, shows $G(10^5)>36.1$. The lemma then
+bounds the number of ordinary primes in any interval of $10^{12}$
+consecutive integers by $2.9\cdot10^{10}$. For comparison there are
+about $3.8\cdot10^{10}$ primes below $10^{12}$. The gain is modest
+at this scale and grows like $\log^2D$.
+\end{example}
+
+\subsection{A lower estimate for the squarefree sum}
+
+Let $\chi$ be the nonprincipal character modulo three, $L=\log D$,
+and put
+\[
+ W(D)=\sum_{abc\le D}\frac{\chi(c)}{abc},\qquad
+ T(D)=\sum_{ab\le D}\frac1{ab},\qquad
+ A(y)=\sum_{j\le y}\frac1j .
+\]
+For $y\ge1$,
+$A(y)\ge\log y+0.30+0.14\,\mathbf1_{y\ge3}$, since
+$A(k)-\log(k+1)$ increases for integer $k$ and one can check $k=1,3$.
+For $k=\lfloor y\rfloor$ we have $A(y)-\log y>A(k)-\log(k+1)$.
+Consequently, for $D\ge3$,
+\begin{align*}
+ T(D)&=\sum_{a\le D}A(D/a)/a\\
+ &\ge\int_1^D A(t)\,\frac{dt}{t}+0.30 A(D)+0.14 A(D/3)\\
+ &\ge L^2/2+0.60L+0.28(L-\log3).
+\end{align*}
+The integral equals $\sum_{a\le D}\log(D/a)/a$. In the last
+line it supplies $L^2/2+0.30L+0.14(L-\log3)$, and the remaining
+terms supply the second copy of the linear terms. We also have
+$T(y)\ge(\log y)^2/2$ for all $y\ge1$.
+
+Pairing $1/(3j+1)-1/(3j+2)$ bounds $\sum_{c\le y}\chi(c)/c$
+below by $0.50,0.55,0.575,0.590$ starting at $y=1,5,11,23$,
+respectively. For $L\ge6$ this gives
+\[
+ W(D)\ge .50T(D)+.05T(D/5)+.025T(D/11)+.015T(D/23)
+ \ge .295 L^2.
+\]
+Indeed the shifted squares lose at most
+$(.05\cdot1.62+.025\cdot2.4+.015\cdot3.14)L$,
+covered by $.44L-.14\cdot1.1$.
+
+Group $W$ by $abc$. The local series in a formal variable $u$ are
+$(1-u)^{-3}$ at split primes, $(1-u)^{-1}(1-u^2)^{-1}$
+at primes $2\bmod3$, and $(1-u)^{-2}$ at 3. All coefficients
+are nonnegative. Separate the factors $(1-u^2)^{-1}$, one copy
+of $(1-u)^{-1}$ at 3 and two copies at each prime of $Q$.
+Group the remaining terms by the product of their distinct prime
+divisors. Allow every positive exponent on that support. At $u=1/q$
+the nonconstant local sum $b(q)$ equals $g(q)$ for a single factor
+and $(1-1/q)^{-3}-1\le g(q)$ for a triple factor.
+Writing $G_b(D)$ for the corresponding squarefree sum with weights $b$,
+we obtain
+\[
+ G(D)\ge G_b(D)\ge K W(D),\quad
+ K=\frac23\prod_{q\equiv2\ (3)}(1-q^{-2})
+                    \prod_{q\in Q}(1-1/q)^2 .
+\]
+Indeed fixing a separated multiplier can only lower the remaining
+cutoff. The unrestricted sum of these multipliers is $1/K$.
+Only the separated series are summed without truncation here.
+The first product exceeds $.705$ by taking its primes through 500
+and all integers thereafter, whose product is $500/501$.
+The second product is at least $(72/91)^2$, from 7 and 13.
+
+In the three families every member of $Q$ is at least 619.
+For $q=7,13$ expand $g=b+(g-b)$ and retain also the terms
+using the surplus at just one of these primes. The $b$ sum through
+$D/q$ avoiding $q$ is at least $G_b(D/q)/(1+b(q))$ by separating
+multiples of $q$. The ratios $(g(q)-b(q))/(1+b(q))$ exceed
+$.10,.022$ respectively. When $L\ge10$, the shifted logarithms
+are at least $.8L,.74L$. Thus $G(D)\ge cL^2$ with
+\begin{align*}
+ c_0&=.295\cdot.705\cdot(2/3)(72/91)^2,\\
+ c_1&=.295\cdot.705\cdot(2/3)(618/619)^4
+                   (1+.10\cdot.8^2+.022\cdot.74^2)
+\end{align*}
+in the general and family cases respectively. Numerically
+$c_0>0.08679$ and $c_1>0.14823$.
+
+\subsection{Changing the sampling level}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+Let $P(v)$ count ordinary primes through $v$. At a threshold
+$\log v\ge l$ take $D=\sqrt v/k$ and let $\kappa\ge\log k$.
+Then $\log D\ge(1/2-\kappa/l)\log v\ge10$ for the entries below.
+Lemma~\ref{interval} and the decrease of $\log^2 v/\sqrt v$ give
+\[
+ \frac{P(v)\log^2 v}{v}
+ \le \frac{1+2/k^2}{c(1/2-\kappa/l)^2}+\frac{2l^2}{k\,2^{l/2}} .
+\]
+The last columns round this bound upward. They are evaluated from the
+exact rational values of $c_0,c_1$. The two decimal lower bounds just
+given also suffice for every entry.
+All decimal bounds are rational. For the logarithms it suffices
+to check $\sum_{j=0}^{19}\kappa^j/j!>k$.
+\[
+\begin{array}{rrrrr}
+\toprule
+ l&k&\kappa& C_0&C_1\\ \midrule
+24&5&1.62&67&40\\
+32&6&1.80&62&37\\
+48&8&2.08&57&34\\
+80&10&2.31&53&32\\
+160&12&2.49&50&30\\ \bottomrule
+\end{array}
+\]
+Integrate $P(v)/v^2$ from $x$ to infinity. Every prime above $x$
+contributes its reciprocal, and the earlier ones add nonnegative mass.
+Writing $z=\log x$, use the current constant $C_i$ divided by $z$
+and subtract each future drop divided by its threshold. After
+multiplication by $z$ this expression is continuous and nonincreasing.
+At $z=24$ the two values are respectively
+\[
+ 67-24(5/32+5/48+4/80+3/160)=59.1,\quad
+ 40-24(3/32+3/48+2/80+2/160)=35.35 .
+\]
+Finally $\log I(s^2)\le (1+1/x)/s$ for $s>x$.
+\end{proof}
+
+\section{Which small primes can occur?}\label{prop}
+
+We now prove Theorem~\ref{families}. The argument needs quantitative
+control of the product even for primes too small for the preceding
+estimate. We first explain how the last column of Table~\ref{roles}
+is obtained. The distinction between a forbidden role and an absent
+prime is essential.
+
+\begin{example}\label{ex:role}
+The prime $619$ cannot be ordinary in these families, yet it can be
+the high prime when $103\mid n$, as in the last row of
+Table~\ref{roles}. A test that deleted $619$ outright would therefore
+be unsound, while a test that forbids only its ordinary role is valid.
+\end{example}
+
+\subsection{Propagation with a common Euler prime}
+
+Propagation means repeatedly deleting a candidate prime as soon as one
+of the primes it forces has already been deleted. We make this precise
+as follows.
+
+Take $L_0=10^5$. For every prime $5\le s\le L_0$ divide $F(s)$
+by every split prime through $L_0$ with its full multiplicity,
+and remove the single 3 if present. A remaining factor above one
+must be prime since $F(s)<(L_0+1)^2$. Adjoin such outside vertices
+and record factors from 5 through 1500 of their ordinary sums
+and possible Euler halves. For inside vertices factor Euler halves
+completely. Ignore unrecorded inputs and impose no upper bound at 3.
+
+For each row let $O,E$ be the current ordinary and free Euler
+candidates. Start with the restrictions of Lemma~\ref{smallprimes},
+excluding fixed labels from $O$ and allowing in $E$ only primes
+$1\bmod4$ above 1500 distinct from $r$. For fixed $p$, take
+$E=\varnothing$. Delete simultaneously
+\begin{itemize}
+\item $s$ from $O$ if a recorded ordinary target is outside
+$O\cup E\cup\{3,r\}$ and is not the fixed $p$,
+\item $s$ from $E$ if a recorded half target is outside $O\cup\{3,r\}$.
+\end{itemize}
+In the second test $s$ itself would occupy the Euler role. These
+deletions preserve every actual assignment by induction. The map
+preserves inclusions and only deletes memberships, so it terminates
+at the greatest fixed point below the initial pair.
+
+Next force each remaining inside candidate in its proposed role.
+Expand each forced ordinary source once. At an unassigned target try
+each surviving role, retaining just one common Euler choice throughout
+the trial. Include the fixed Euler half once if applicable. Check all
+returns against capacity two at ordinary labels. A vacant Euler role
+at termination is allowed. For each of the three free rows the inside
+counts after
+the successive deletion rounds are
+\[
+ (2201,1180),\quad(625,293),\quad(567,92),\quad(562,87).
+\]
+The final search leaves $(560,74)$, with least Euler candidate 3217.
+The fixed rows leave 448 and 447 ordinary labels. Rounding upward at
+scale $10^{18}$ after every multiplication by $F(s)/s^2$, the largest
+of the five products is
+\[
+                          B_0=1.031441850772983347 .
+\]
+The union of possible split targets through $L_0$ in all roles
+contains 322 primes. Using a union here may count incompatible
+assignments, which enlarges an upper bound.
+
+\subsection{A prime forced by the remaining cofactor}
+
+Set $Y=10^8$. Strike from the primes in $(L_0,Y]$ the two root classes
+of $F$ at each split prime through $L_0$ outside the union. Call the
+remaining set $\calC$. It has 890748 elements. Let $\calA$ consist of
+primes from 5 through 1500 except 619 and 1093. Every member of $\calA$
+is absent by Table~\ref{roles} and Lemma~\ref{smallprimes}.
+
+Form a set $\calT$ of split primes through $Y$. Take the 322 small
+targets. Above $L_0$ retain a split prime $q$ if it lies in $\calC$,
+is a possible high label, or satisfies $q\equiv1\pmod4$ and
+$t\nmid q+1$ for every $t\in\calA$. This covers every split prime of
+$N$ through $Y$.
+
+\begin{lemma}\label{res}
+For $s\in\calC$ strip from $F(s)$ all factors in $\calT\cup\{3\}$,
+with multiplicity. If $s$ is ordinary, the remaining integer $R$
+is one or a prime of $N$ greater than $Y$.
+\end{lemma}
+\begin{proof}
+Every remaining prime divisor is split, divides $N$, and exceeds
+$Y$. Two such factors, even equal ones, would have product at least
+$(Y+1)^2>F(s)$.
+\end{proof}
+
+Keep $R=1$. Otherwise require $R>Y$, $2^{R-1}\equiv1\pmod R$
+and at least one possible role. A high label must be one of the
+five choices. An ordinary label requires $F(R)$ to have no prime
+factor in $\calA$. An Euler label requires $R\equiv1\pmod4$ and $R+1$
+to have no prime factor in $\calA$. Fermat's congruence is used only
+for rejection. Lemma~\ref{res} justifies these tests without asserting
+primality for a survivor.
+
+There are 241702 survivors, including 5605 with $R=1$.
+Multiplying $s/(s-1)$ over them in increasing order, rounding up
+at scale $10^{18}$ at every step, gives
+\[
+                         B_1=1.022702908006110815 .
+\]
+The additional deletion experiment in the
+\src{m7b-8-referee-response.md}{review response} is not needed.
+
+\section{The three exceptional families}\label{large}
+
+\subsection{The two other exponents}
+
+For each assignment test odd primes $k\le31$ dividing $a+1$.
+The corresponding forced factor is $\sum_{j=0}^{k-1}r^j$.
+For fixed $p$ test also $k\mid(e+1)/2$, using
+$\sum_{j=0}^{k-1}p^{2j}$. In the latter case the product of this
+sum and $(p+1)/2$ divides $\sigma(p^e)/2$, so both inputs may
+be counted even if they share prime factors. Drop the input from
+$3$ and apply the tree of Section~\ref{layers} to each trial.
+Of 70 trials, 67 close in a total traversal of 883 nodes.
+The only open trials concern $a+1$ in the free Euler rows, with
+$(d,k)=(13,17),(71,7),(103,5)$. In each the selected factor list
+is empty and the tree stops at its root.
+
+Thus $3\nmid a+1$ throughout. In the two fixed Euler rows every
+prime factor of $a+1$ and $(e+1)/2$ is at least 37, since both
+integers are odd. In these two rows $a\ge36$ and $e=1$ or $e\ge73$.
+Moreover $r,p$ are split, so $\sigma(r^a)\equiv a+1$ and
+$\sigma(p^e)\equiv e+1\pmod3$. Neither is divisible by three, since
+$3\nmid a+1$ and $3\nmid(e+1)/2$. Equation~\eqref{balance} then gives
+$f=U$.
+
+\begin{example}\label{ex:fixed}
+In the second row of Table~\ref{roles}, $r=398581$ and $p=797161$
+are both split. There the number of split ordinary primes equals $f$
+exactly. By Theorem~\ref{families} it exceeds $350\,000\,000$.
+\end{example}
+
+\subsection{The tail above the finite computation}
+
+For $A=2^jY$ bound the count in $(Y,v]$, $A\le v\le2A$, using
+Lemma~\ref{interval}. Compute a lower bound $G_j$ for $G(D_j)$ by
+first treating every split prime as nonexceptional. For each
+squarefree index start at $10^{18}$, multiply by the local weights
+in increasing prime order and floor after every step. Sum and divide
+by $10^{18}$. Multiply the result by $(616/619)^2$. Indeed deleting
+all terms containing a split prime $q$ costs at most the fraction
+$g(q)/(1+g(q))=3/q$, by pairing each such term with its quotient
+index. The same comparison holds after earlier deletions.
+There are at most two exceptions, each at least 619.
+
+Use nearest integers to $1600\sqrt{2^j}$ for $0\le j\le8$ and
+floors for $9\le j\le19$. Integrating the count bound
+$2D_j+(v-Y+2D_j^2)/G_j$ against
+$dv/v^2$ over the block costs at most
+\begin{equation}\label{block}
+ c_j=\frac{.694-Y/(2A)}{G_j}
+       +\frac{2D_j+2D_j^2/G_j}{2A},
+\end{equation}
+since $\log2<.694$. Each count starts at $Y$, not at $A$.
+For example the first eight blocks use
+$1600,2263,3200,4525,6400,9051,12800,18102$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{families}]
+Suppose $f\le350\,000\,000$. For irregular sources integrate
+\eqref{block} over the first eight blocks, then bound the count
+by $2f$ using Lemma~\ref{capacity}. The reciprocal sum above $Y$
+is at most
+\[
+                 V=\sum_{j=0}^7 c_j+\frac{700\,000\,000}{256Y}.
+\]
+For regular sources use the argument of \eqref{regular} with cutoff
+$Y$. To match the recorded bound, let $\gamma=2(1+1/Y)^2$,
+$\beta_Y=(Y+1)/Y^2$, $\xi=1/24$ and $\eta=1/38$. The factor two in
+$\gamma$ is slack. The outer factor two below allows both values of
+$\epsilon$. An upper bound for the regular logarithmic contribution is
+\[
+ W_{\rm reg}=2\left[
+ \gamma\left(\frac1{(1-\xi)(1-\eta)}-1\right)
+ -\sum_{\substack{i,j\ge0\\1\le i+j\le12}}
+             \max(0,\gamma\xi^i\eta^j-\beta_Y)\right].
+\]
+With $\lambda=(1+1/Y)V+W_{\rm reg}$ we have $0<\lambda<1$. Numerically
+$\lambda<0.2296$. The exponential series from
+degree two onward has successive ratios at most $\lambda/3$. Thus the
+recorded rational calculation gives
+\[
+ 2=I(N)\le\frac32\frac{619}{618}\frac{3217}{3216}B_0 B_1
+ \left(1+\lambda+\frac{\lambda^2}{2(1-\lambda/3)}\right)<1.99444 .
+\]
+Here $3217/3216$ bounds $I(p^e)$ in all five rows: a free Euler prime
+is at least $3217$ by Section~\ref{prop}, and both fixed Euler primes
+are larger. The assignment table proves uniqueness of $d$, and the
+preceding exponent tests give the remaining assertion.
+\end{proof}
+
+\section{What the uniform estimate leaves open}\label{open}
+
+Without an upper bound on $f$, use all twenty blocks for all ordinary
+sources. Since $2^{20}Y>\exp(32)$, the integrated full count
+thereafter contributes at most $37/32-3/48-2/80-2/160=169/160$.
+This includes the remaining mass of sources below $2^{20}Y$.
+The resulting log product above $Y$ is bounded by
+\[
+             (1+1/Y)\left(\sum_{j=0}^{19}c_j+169/160\right)<1.485 .
+\]
+With the present finite factors the desired upper bound would have
+to fall below
+\[
+       \log\left(\frac{2}{(3/2)(619/618)(3217/3216)B_0B_1}\right)
+       \simeq 0.23235 .
+\]
+This quantifies the obstacle even with a fixed list of high primes.
+
+\begin{example}\label{ex:obstacle}
+Theorem~\ref{uniform} alone gives a tail below $0.23235$ only when
+$35.35/\log x<0.23235$, that is, for $\log x>152$. A finite computation
+would then have to control every ordinary prime below about $10^{66}$.
+The sieve constant, not the cutoff, is what must improve.
+\end{example}
+
+The three families remain open, as does the first surviving index
+$n=241$ outside them. The arguments do not exclude $H=2$.
+
+\section{The divisor-sum graph as an oriented multigraph}\label{orient}
+
+This section is independent of the proofs above. It asks whether the
+directed graph of Section~\ref{graph} can be replaced by an undirected
+graph with an orientation, so that the divisor theory of Baker and
+Norine \cite{BN2007} applies. Background on divisors, chip-firing and
+harmonic morphisms of graphs is in \cite{JM2017,BN2009}. The answer is
+yes for multigraphs, and the translation is exact, but we do not obtain
+a new restriction on $N$ from it. In this section only,
+$\operatorname{rk}$ denotes the rank of a divisor and $m$ an arbitrary
+integer, to avoid the letters $r$ and $n$ used above.
+
+\subsection{Why a simple oriented graph is not enough}
+
+An oriented graph in the strict sense has at most one arc between two
+vertices. The divisor-sum graph has both parallel units and opposite
+arcs, and the proofs use them.
+
+\begin{example}\label{ex:notsimple}
+The arc from $79$ to $7$ has weight two, since $F(79)=3\cdot7^2\cdot43$.
+This weight closed the branch in Example~\ref{ex:fortythree}. The primes
+$13$ and $61$ form a two-cycle, since $F(13)=3\cdot61$ and
+$F(61)=3\cdot13\cdot97$. Every split ordinary prime $s$ sends a unit to
+$3$, and $3$ sends a unit back whenever $s$ divides $\sigma(3^f)$.
+\end{example}
+
+\subsection{Divisors on a multigraph}
+
+We recall the definitions of \cite{BN2007}. Let $\Gamma$ be a finite
+connected multigraph without loops. A divisor is a formal integer
+combination $D=\sum_vD(v)(v)$ of vertices, with degree $\sum_vD(v)$. It
+is effective if no coefficient is negative. Firing a vertex $v$ replaces
+$D$ by
+\[
+ D-\deg(v)\,(v)+\sum_{u\ne v}e(v,u)\,(u),
+\]
+where $e(v,u)$ is the number of edges joining $v$ and $u$. Two divisors
+are linearly equivalent, written $D\sim D'$, if one is obtained from
+the other by firing vertices, each an integer number of times.
+Equivalently, $D-D'$ lies in the image of the Laplacian of $\Gamma$.
+The genus is $g=|E|-|V|+1$, and the canonical divisor is
+$K=\sum_v(\deg v-2)(v)$. The rank $\operatorname{rk}(D)$ is $-1$ if $D$
+is not equivalent to an effective divisor. Otherwise it is the largest
+$k$ such that $D-E$ is equivalent to an effective divisor for every
+effective $E$ of degree $k$. For an orientation $O$ of $\Gamma$ put
+\[
+ D_O=\sum_v(\mathrm{indeg}_O(v)-1)(v).
+\]
+Its degree is $g-1$. The Riemann--Roch theorem for graphs
+\cite[Theorem 1.12]{BN2007} states
+\begin{equation}\label{RR}
+ \operatorname{rk}(D)-\operatorname{rk}(K-D)=\deg D+1-g .
+\end{equation}
+
+\begin{example}[The graph of $6$]\label{ex:six}
+The construction below, applied to the perfect number $6$, uses
+$\sigma(2)=3$ and $\sigma(3)=2^2$. There is one edge oriented from $2$
+to $3$ and there are two oriented from $3$ to $2$. So $\Gamma$ has two
+vertices and three edges, and $g=2$. The in-degrees are $2$ and $1$,
+giving
+\[
+ D_O=(2),\qquad D_{\overline O}=(3),\qquad K=(2)+(3).
+\]
+Firing the vertex $2$ moves three chips from $2$ to $3$. Hence the
+divisors equivalent to $a(2)+b(3)$ are $(a-3j)(2)+(b+3j)(3)$ with $j$
+an integer. The divisor $D_O$ is effective, and $D_O-(2)=0$ is too. But
+$D_O-(3)$ is equivalent only to the divisors $(1-3j)(2)+(3j-1)(3)$,
+none of which is effective. So $\operatorname{rk}(D_O)=0$. By symmetry
+$\operatorname{rk}(D_{\overline O})=0$, in agreement with \eqref{RR}.
+\end{example}
+
+\subsection{The multigraph of an odd perfect number}
+
+Let $N$ be an odd perfect number, with no restriction on $H$. Let
+$\Gamma$ be the undirected multigraph whose vertices are the primes
+dividing $2N$. For primes $t\mid N$ and $q\mid 2N$ join $t$ and $q$ by
+$v_q(\sigma(t^{v_t(N)}))$ edges, and orient each of them from $t$ to
+$q$. Call this orientation $O$ and its reverse $\overline O$. There are
+no loops, because $q\nmid\sigma(q^b)$. A two-cycle of the directed graph
+becomes a pair of oppositely oriented parallel edges. The vertex $2$
+has a single edge, from the Euler prime, because
+$v_2(\sigma(N))=1$ and $\sigma(q^b)$ is odd for $q$ odd and $b$ even.
+
+\begin{lemma}\label{connected}
+The multigraph $\Gamma$ is connected.
+\end{lemma}
+\begin{proof}
+Suppose a proper nonempty set $A$ of primes of $N$ has no edge to any
+other prime of $N$. Put $m=\prod_{q\in A}q^{v_q(N)}$. Every odd prime
+factor of $\sigma(m)$ lies in $A$, and by \eqref{balance} each $q\in A$
+receives all $v_q(N)$ of its units from $A$. Hence the odd part of
+$\sigma(m)$ is exactly $m$, and $\sigma(m)=2^jm$ with $j\le1$. Since
+$\sigma(m)>m$ we get $I(m)=2$. But $m$ is a proper unitary divisor of
+$N$, so $I(m)<I(N)=2$. Finally $2$ is joined to the Euler prime.
+\end{proof}
+
+Write $\Omega(m)$ for the number of prime factors of $m$ counted with
+multiplicity. We identify a positive integer $m$ whose prime factors
+are vertices with the divisor $\sum_qv_q(m)(q)$.
+
+\begin{proposition}[Orientation divisors of an odd perfect number]
+\label{dictionary}
+Let $N$ be an odd perfect number and $\Gamma$, $O$ as above.
+\begin{itemize}
+\item $\Gamma$ has $\Omega(N)+1$ edges and genus
+$g=\Omega(N)-\omega(N)+1$.
+\item $D_O=\sum_{q\mid N}(v_q(N)-1)(q)$. It is effective of degree
+$g-1$, and it is the divisor of the integer $N/\prod_{q\mid N}q$.
+\item $D_{\overline O}=K-D_O
+=\sum_{q\mid N}\bigl(\Omega(\sigma(q^{v_q(N)}))-1\bigr)(q)-(2)$.
+\item $\operatorname{rk}(D_O)=\operatorname{rk}(D_{\overline O})\ge0$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+The in-degree of $q$ is $v_q(\sigma(N))=v_q(2N)$ by perfection. This
+gives the edge count, the genus and the formula for $D_O$, whose
+coefficient at $2$ is zero. A prime $q\mid N$ has out-degree
+$\Omega(\sigma(q^{v_q(N)}))$, and $2$ has out-degree zero. The degree
+of a vertex is the sum of its in-degree and out-degree, so
+$D_O+D_{\overline O}=K$. Both divisors have degree $g-1$, so
+\eqref{RR} gives equal ranks. An effective divisor has nonnegative
+rank.
+\end{proof}
+
+In words, the divisor ``exponent minus one'' and the divisor ``number
+of prime factors of the local sum, minus one'' have the same rank. The
+second has coefficient $-1$ at the vertex $2$, so its equivalence to an
+effective divisor is not visible directly.
+
+\begin{example}[Two high primes]\label{ex:h2}
+Let $H=2$ and $f\ge4$, with $X$ ordinary primes. Then
+\[
+ g=f+a+e+X-2,\qquad
+ D_O=(f-1)(3)+(a-1)(r)+(e-1)(p)+\sum_{s\in\calS}(s),
+\]
+and the canonical divisor has coefficient $\Omega(F(s))$ at an ordinary
+prime $s$. The divisor $D_O$ identifies the ordinary primes by their
+coefficient one, but it does not encode their outgoing factorization
+patterns. These patterns are recorded in the oriented multigraph.
+\end{example}
+
+\subsection{What nonnegative rank means}
+
+The following observation, due to ChatGPT in its referee report on an
+earlier version of this section, shows that the inequality
+$\operatorname{rk}(D_O)\ge0$ carries little information. It is a
+special case of the dichotomy between sourceless and acyclic
+orientations in \cite{Ba2017}. We claim no novelty for it.
+
+\begin{proposition}\label{cycle}
+Let $O$ be an orientation of a finite connected multigraph without
+loops. Then $\operatorname{rk}(D_O)\ge0$ if and only if $O$ contains a
+directed cycle.
+\end{proposition}
+\begin{proof}
+If $O$ is acyclic, then $D_O$ is not equivalent to an effective
+divisor \cite[Section 3]{BN2007}. Conversely let $O$ contain a directed
+cycle $Z$, and let $A$ be the set of vertices reachable from $Z$ by
+directed paths. Every edge between $A$ and its complement is oriented
+into $A$. If $A$ is not the whole vertex set, reverse all these edges.
+This lowers the in-degree of each vertex of $A$ by the number of its
+edges leaving $A$ and raises the in-degrees outside $A$ accordingly,
+which is the effect on $D_O$ of firing every vertex of $A$ once. So the
+new orientation divisor is equivalent to $D_O$. The cycle $Z$ is
+untouched, and by connectedness at least one edge was reversed, so the
+set reachable from $Z$ is now strictly larger. After finitely many
+steps every vertex is reachable from $Z$. Then every vertex has an
+incoming edge, and the orientation divisor is effective.
+\end{proof}
+
+For an odd perfect number the orientation $O$ always contains a
+directed cycle, since every prime of $N$ has an incoming edge from
+another prime of $N$. So only a lower bound for
+$\operatorname{rk}(D_O)$ stronger than zero, set against an arithmetic
+upper bound, could give a restriction.
+
+\subsection{A computation with multiperfect numbers}
+
+The same construction applies to any integer $m>1$. The vertices are
+the primes of $m\sigma(m)$. For primes $t\mid m$ and $q\mid\sigma(m)$
+there are $v_q(\sigma(t^{v_t(m)}))$ edges oriented from $t$ to $q$, and
+$D_O=\sum_q(v_q(\sigma(m))-1)(q)$. If $\sigma(m)=km$ with $k$ an
+integer, then every vertex divides $\sigma(m)$, so $D_O$ is effective.
+Table~\ref{ranks} lists ranks for some perfect and multiperfect
+numbers, computed with Dhar's burning algorithm. The script also
+confirmed \eqref{RR} on 200 random divisors of the graph of $120$.
+
+\begin{table}[ht]
+\centering
+\caption{The orientation divisor for some integers with $\sigma(m)=km$.}
+\label{ranks}
+\begin{tabular}{@{}rrrlr@{}}
+\toprule
+$m$ & $k$ & $g$ & $D_O$ & $\operatorname{rk}(D_O)$\\
+\midrule
+6&2&2&$(2)$&0\\
+28&2&3&$2(2)$&0\\
+496&2&5&$4(2)$&0\\
+120&3&4&$2(2)+(3)$&1\\
+672&3&6&$4(2)+(3)$&1\\
+523776&3&10&$8(2)+(3)$&1\\
+30240&4&9&$6(2)+2(3)$&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the integers $2\le m<3000$, the graph is connected for 2838.
+Of these, 2501 have $\operatorname{rk}(D_O)=-1$, 316 have rank $0$ and
+21 have rank $1$. In agreement with Proposition~\ref{cycle}, the 2501
+graphs of rank $-1$ are exactly the acyclic ones. Nonnegative rank
+does not characterize perfection: $m=945$ has rank $0$, because
+$3\to5\to3$ is a directed cycle. The table and the census were
+reproduced by two referees, one by hand and one by a different
+algorithm.
+
+\begin{remark}[Scope and questions]\label{scope}
+Proposition~\ref{dictionary} is a translation. Linear equivalence on
+$\Gamma$ is defined by the undirected Laplacian, and we know no
+arithmetic meaning for it. The arithmetic of $N$ lies in the direction
+of the edges. We therefore claim no restriction on odd perfect numbers
+beyond the equalities stated. Three questions seem natural.
+\begin{itemize}
+\item Is $\operatorname{rk}(D_O)$ bounded below by a function of $H$
+that grows with $H$?
+\item Orientations up to cycle and cocycle reversal are studied in
+\cite{Ba2017}. Does the class of $O$ have an arithmetic description?
+\item Let $\omega^2+\omega+1=0$. For a split prime $q$ there are two
+primes $\mathfrak q,\overline{\mathfrak q}$ of $\mathbf Z[\omega]$
+above $q$, and $v_q(F(s))=v_{\mathfrak q}(s-\omega)
++v_{\mathfrak q}(s-\overline\omega)$, with $s-\omega$ and
+$s-\overline\omega$ lying in different ones. For a source
+$s\equiv2\pmod3$, which stays prime in $\mathbf Z[\omega]$, this lifts
+each edge from $s$ to $q$ to one edge to $\mathfrak q$ and one to
+$\overline{\mathfrak q}$. For a split source there are two primes
+above $s$, and we know no canonical rule assigning the two lifted
+edges to them. Any choice compatible with complex conjugation gives a
+graph on prime ideals whose quotient by conjugation is the ordinary
+part of $\Gamma$. We expect, but have not checked, that the quotient
+map is then a harmonic morphism in the sense of \cite{BN2009}. Is
+there a canonical arithmetic choice, and does pulling $D_O$ back to
+such a cover give a new constraint?
+\end{itemize}
+\end{remark}
+
+
+\appendix
+\section{Reproducing the calculations}\label{replay}
+
+The underlying data are frozen at commit
+\href{https://github.com/wdjoyner/opn-sigma-graphs/tree/7d36efa47fb59b5b380fb8fa9fc748e43471e2b2}{7d36efa}
+of \cite{J2026}. The short replay for Section~\ref{short} was added at
+commit
+\href{https://github.com/wdjoyner/opn-sigma-graphs/tree/56cf1ea}{56cf1ea}.
+From the repository root run
+\begin{verbatim}
+python -m pip install -e ".[test]"
+python -m examples.two_large_exponents
+python -m sigmagraph.restricted_h2_residual > /tmp/h2.json
+diff -u notes/m7b-8-arithmetic-record.json /tmp/h2.json
+python -m pytest -q
+\end{verbatim}
+The short replay verifies the divisor table, the small-prime trials
+and the exact fraction in Section~\ref{short}. It takes a few seconds.
+It uses the existing tree routines and a new organization of the
+checks. The following table identifies the witness groups. Module
+names are suffixes after \texttt{sigmagraph.restricted\_h2\_}.
+\[
+\begin{array}{llr}
+\toprule
+\text{Module}&\text{Data used}&\text{Excluded rows}\\ \midrule
+\texttt{sieve},\ \texttt{layers}&\text{first group including }43&18\\
+\texttt{extended}&\text{next group and five assignments}&21\\
+\texttt{uniform}&\text{indices }163\text{ through }193&7\\
+\texttt{recursive}&\text{additional composite and prime indices}&11\\
+\bottomrule
+\end{array}
+\]
+For 43 the short replay runs the tree with both $431$ and
+$380808546861411923$ after checking their certificates. To certify
+a large prime candidate $q$, recursively verify a complete prime
+factorization of $q-1$ and an integer $b$ satisfying
+$b^{q-1}\equiv1\pmod q$ and $b^{(q-1)/l}\not\equiv1\pmod q$ for
+each prime $l\mid q-1$. Its order forces $q-1$ units modulo $q$.
+Small leaves use trial division. The expansion routines strip trial
+primes below 20000, check small residual primes by division and
+use specified supplementary factors. They discard unverified
+quotients. No bound on an actual prime of $N$ is inferred.
+
+The 70 exponent trials of Section~\ref{large} are produced by the
+function \texttt{exponent\_rows} of the module run in the third
+command above. They appear under the key \texttt{exponents} of the
+record that the fourth command compares.
+
+The ranks in Table~\ref{ranks} and the census of
+Section~\ref{orient} are computed by a script added at commit
+\href{https://github.com/wdjoyner/opn-sigma-graphs/tree/23503a4}{23503a4}.
+It needs only SymPy. Run
+\begin{verbatim}
+python examples/orientation_rank.py
+\end{verbatim}
+
+For the larger replay see the
+\src{m7b-7-design-report.md}{propagation report} and
+\src{m7b-8-design-report.md}{cofactor report}. The latter's
+\texttt{verify\_sieve} takes records 8, 7, 6 and 5 in descending order
+and requires explicit acceptance of the elementary premises. Record
+digests detect changes. Mathematical verification still requires
+checking the algorithms and the analytic inequalities. The project
+contains separately written referee tests, including direct
+factorizations on smaller samples. Passing the tests does not prove
+the premises of Section~\ref{small}.
+
+\section{Glossary}\label{glossary}
+
+\begin{description}
+\item[Abundancy.] The ratio $I(m)=\sigma(m)/m$. It is multiplicative,
+and $I(q^b)=1+1/q+\dots+1/q^b$ increases with $b$ toward $q/(q-1)$.
+A number is perfect when its abundancy is exactly two, so a product
+of lower bounds above two, or of upper bounds below two, is a
+contradiction.
+\item[Euler prime.] The one prime $p$ of an odd perfect number with an
+odd exponent $e$. Euler showed $p\equiv e\equiv1\pmod4$. For example,
+$5$ and $13$ could be Euler primes but $7$ could not.
+\item[Ordinary and high primes.] A prime other than $p$ is ordinary if
+its exponent in $N$ is exactly two, and high if its exponent is at
+least four. The number of high primes is $H$. This paper studies
+$H=2$, where $3$ is one of the two high primes once $f\ge4$.
+\item[Index.] The odd integer $n=f+1$, where $f$ is the exponent of
+$3$. It matters because $\sigma(3^f)=(3^n-1)/2$, so every divisor $d$
+of $n$ contributes the factor $M_d=(3^d-1)/2$. For example $9\mid n$
+forces $13\cdot757$ to divide $\sigma(3^f)$.
+\item[Local divisor sum.] The factor $\sigma(q^b)$ contributed by one
+prime power $q^b$ exactly dividing $N$. For an ordinary prime $s$ it
+is $F(s)=s^2+s+1$. Every odd prime dividing a local sum must itself
+divide $N$, which is what drives the factor chains.
+\item[Divisor-sum graph.] The directed graph on the primes of $N$ with
+an edge from $t$ to $q$ of weight $v_q(\sigma(t^{v_t(N)}))$. Perfection
+says the total weight entering $q$ equals the exponent of $q$ in $N$.
+Elsewhere in the project this is called the $\sigma$-graph.
+\item[Capacity.] The total incoming weight a vertex can accept, namely
+its exponent in $N$. An ordinary prime has capacity two. If three
+units are forced into a prime, that prime cannot be ordinary.
+\item[Split prime.] A prime congruent to $1$ modulo $3$. Every prime
+factor of $F(s)$ other than $3$ is split, so only split primes can be
+targets of ordinary sources. For example $F(7)=3\cdot19$ and $19$ is
+split.
+\item[Regular and irregular sources.] An ordinary prime $s$ is regular
+if every prime factor of $F(s)$ is $3$ or a split exceptional prime,
+and irregular otherwise. An irregular source uses at least one unit of
+capacity at a split ordinary prime, so there are at most $2f$ of them.
+Regular sources are rare because $F(s)$ must be a product of powers of
+at most two fixed primes, up to a factor $3$.
+\item[Role tree.] The finite search of Section~\ref{layers}. Each forced
+prime is tried as ordinary, as the Euler prime, or as the second high
+prime, and a branch closes when a capacity is exceeded or a lower
+bound for the abundancy exceeds two. If every branch closes, the
+starting hypothesis is impossible.
+\item[Witness and certificate.] A witness is a prime factor of a local
+sum that the computation actually uses. A certificate is the data
+proving that a large witness is prime: a complete factorization of
+$q-1$ and a base of full order modulo $q$. Unverified cofactors are
+discarded, which can only weaken a conclusion.
+\item[Chip-firing and linear equivalence.] A divisor on a multigraph
+places an integer number of chips on each vertex. Firing a vertex sends
+one chip along each of its edges. Two divisors are linearly equivalent
+if one is reached from the other by firing vertices, possibly a
+negative number of times. For example, on the graph of $6$, which has
+three edges joining $2$ and $3$, firing $2$ turns $(2)$ into
+$-2(2)+3(3)$.
+\item[Effective divisor.] A divisor with no negative coefficient. The
+orientation divisor of an odd perfect number is effective because every
+prime of $N$ has exponent at least one.
+\item[Canonical divisor.] The divisor $K$ whose coefficient at a vertex
+is its degree minus two. It has degree $2g-2$. For any orientation, $K$
+is the sum of the orientation divisor and the divisor of the reversed
+orientation.
+\item[Orientation divisor.] For an undirected multigraph with an
+orientation $O$, the divisor $D_O$ whose coefficient at a vertex is its
+in-degree minus one. Its degree is always $g-1$. For the divisor-sum
+graph of an odd perfect number the in-degree of a prime is its exponent,
+so $D_O$ records the exponents minus one.
+\item[Genus of a graph.] The number $g=|E|-|V|+1$ of independent cycles
+of a connected multigraph. For the divisor-sum graph it equals
+$\Omega(N)-\omega(N)+1$. For example the graph of $6$ has two vertices
+and three edges, hence genus two.
+\item[Rank of a divisor.] Written $\operatorname{rk}(D)$. A measure of
+how many chips can be removed from a divisor, in any position, while it
+stays linearly equivalent to an effective divisor. Rank $-1$ means
+the divisor itself is not equivalent to such a divisor. The
+Riemann--Roch theorem for graphs relates the ranks of $D$ and $K-D$.
+\item[Large sieve.] An inequality bounding the size of a set of
+integers in an interval that avoids prescribed residue classes modulo
+many primes. Here the avoided classes are $0$ and the two roots of $F$
+modulo each split prime that is absent from $N$ or already full.
+Lemma~\ref{interval} is the form we use.
+\end{description}
+
+\section*{Acknowledgments}
+
+David Joyner directed and edited the project. ChatGPT (OpenAI) drafted
+the mathematical arguments of Sections 1 through~\ref{open} and wrote
+the software. Claude (Anthropic), credited as Fable, refereed the
+project stages on which Sections~\ref{layers} and
+\ref{sieve}--\ref{large} rest, supplying separately written tests for
+each, and refereed the first draft of this paper. It reran all 57 rows
+of Proposition~\ref{div} and the trials of Lemma~\ref{smallprimes} with
+its own tree code and primality tests, recomputed the exact fraction in
+Section~\ref{short}, and checked the constants of
+Sections~\ref{sieve}--\ref{open} numerically in floating point. It did
+not rerun the interval computations behind $B_0$, $B_1$ and the $G_j$.
+Claude wrote Section~\ref{orient}, using background from
+\cite{JM2017} and the editor's \texttt{alg-graph-thry} repository, and
+prepared the present text.
+
+Section~\ref{orient} and the rest of the paper were then refereed by
+ChatGPT and by Gemini (Google). Gemini verified
+Table~\ref{ranks} by hand and sharpened the last question of
+Remark~\ref{scope}. ChatGPT reproduced the ranks and the census by a
+different method and contributed Proposition~\ref{cycle} with its
+proof. Both reports led to corrections. These are recorded in the revision
+log kept beside this paper in \cite{J2026}, in the file
+\begin{center}
+\texttt{notes/two-large-exponents-revision-log.md}
+\end{center}
+which also lists sources not consulted. These reviews by AI models do
+not constitute independent human refereeing of this manuscript.
+
+\clearpage
+\begin{thebibliography}{FNO2012}\sloppy
+\bibitem[Ba2017]{Ba2017} S. Backman,
+Riemann--Roch theory for graph orientations,
+\emph{Adv. Math.} \textbf{309} (2017), 655--691,
+\href{https://arxiv.org/abs/1401.3309}{arXiv:1401.3309}.
+\bibitem[BN2007]{BN2007} M. Baker and S. Norine,
+Riemann--Roch and Abel--Jacobi theory on a finite graph,
+\emph{Adv. Math.} \textbf{215} (2007), 766--788.
+\bibitem[BN2009]{BN2009} M. Baker and S. Norine,
+Harmonic morphisms and hyperelliptic graphs,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2009}, no.~15, 2914--2955.
+\bibitem[BW1999]{BW1999} M.~A. Bennett and P.~G. Walsh,
+The Diophantine equation $b^2X^4-dY^2=1$,
+\emph{Proc. Amer. Math. Soc.} \textbf{127} (1999), 3481--3491, Theorem 1.2.
+\bibitem[BM2007]{BM2007} Y. Bugeaud and P. Mih\u{a}ilescu,
+\href{https://doi.org/10.7146/math.scand.a-15038}{On the Nagell--Ljunggren equation},
+\emph{Math. Scand.} \textbf{101} (2007), 177--183.
+\bibitem[FNO2012]{FNO2012} S.~A. Fletcher, P.~P. Nielsen and P. Ochem,
+\href{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{Sieve methods for odd perfect numbers},
+\emph{Math. Comp.} \textbf{81} (2012), 1753--1776, Sections 2--4.
+\bibitem[JM2017]{JM2017} W.~D. Joyner and C.~G. Melles,
+\emph{Adventures in Graph Theory}, Applied and Numerical Harmonic
+Analysis, Birkh\"auser, Cham, 2017.
+\bibitem[J2026]{J2026} D. Joyner, editor,
+\href{https://github.com/wdjoyner/opn-sigma-graphs}{Odd perfect numbers and sigma-graphs},
+research notes, Python source and certificates, December 2026.
+\bibitem[Na2026]{Na2026} R. Nazarov,
+\href{https://aixiv.online/abs/2612.05849}{On the number of prime divisors with high even exponents in odd perfect numbers},
+preliminary preprint, aiXiv:2612.05849 (2026), abstract.
+\bibitem[Ni2015]{Ni2015} P.~P. Nielsen,
+\href{https://doi.org/10.1090/S0025-5718-2015-02941-X}{Odd perfect numbers, Diophantine equations, and upper bounds},
+\emph{Math. Comp.} \textbf{84} (2015), 2549--2567.
+\bibitem[OZ2026]{OZ2026} P. Ochem and J. Zelinsky,
+On odd perfect numbers with exactly one even exponent greater than 2,
+preprint, \href{https://arxiv.org/abs/2607.19746}{arXiv:2607.19746} (2026).
+\bibitem[R2000]{R2000} P. Ribenboim, \emph{My Numbers, My Friends},
+Springer, 2000, result (3.4)(b).
+\bibitem[S1937]{S1937} R. Steuerwald, Versch\"arfung einer notwendigen Bedingung
+f\"ur die Existenz einer ungeraden vollkommenen Zahl,
+\emph{S.-B. Bayer. Akad. Wiss.} (1937), 69--72.
+\bibitem[Y2005]{Y2005} T. Yamada, On the divisibility of odd perfect numbers by
+a high power of a prime, preprint,
+\href{https://arxiv.org/abs/math/0511410}{arXiv:math/0511410} (2005).
+\end{thebibliography}
+\end{document}
