@@ -58,6 +58,20 @@ def rank(D, A):
             for v in E: D2[v] -= 1
             if not effective_class(D2, A): return k-1
 
+def has_directed_cycle(n):
+    """True if the sigma-graph of n contains a directed cycle."""
+    V, W = sigma_graph(n)
+    out = {v: [q for (s, q) in W if s == v] for v in V}
+    state = {}
+    def visit(v):
+        state[v] = 1
+        for u in out[v]:
+            if state.get(u) == 1 or (u not in state and visit(u)):
+                return True
+        state[v] = 2
+        return False
+    return any(v not in state and visit(v) for v in V)
+
 def report(n):
     V, A, indeg, outdeg = setup(n)
     m = len(V); edges = sum(indeg); g = edges - m + 1
@@ -94,6 +108,8 @@ if __name__ == '__main__':
                 if A[v][u] and u not in seen: seen.add(u); stack.append(u)
         if len(seen) < len(V): c['disconnected'] += 1; continue
         r = report(n); c[r['rank']] += 1
+        # rank >= 0 exactly when the orientation has a directed cycle
+        assert (r['rank'] >= 0) == has_directed_cycle(n), n
     print(c)
     for n in (945, 1575, 2205, 3465, 10395, 8190, 5775, 45045):
         try: print(report(n))
