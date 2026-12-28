@@ -109,7 +109,7 @@ is formulated here.
 \centering
 \caption{Exact reformulations of ``$n$ is perfect'' treated in this paper.}
 \label{summary}
-\small\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\small\begin{tabularx}{\textwidth}{@{}p{0.25\textwidth}Xll@{}}
 \toprule
 Object & Condition & Result & Source\\
 \midrule
@@ -131,18 +131,19 @@ multigraph on the primes of $n$ & strongly connected orientation, prescribed in-
 \end{tabularx}
 \end{table}
 
-The global existence statements for $\calU$, $\calG$ and $\calZ$ are statements equivalent to
-the existence of an odd perfect number. The other rows characterize
-the perfect numbers among the integers $n$. The rows for
+The global existence statements for $\calU$, $\calG$ and $\calZ$
+are equivalent to the existence of an odd perfect number.
+The other rows characterize perfection for a fixed integer $n$
+in the domain of the corresponding theorem. The rows for
 Theorems~\ref{arbexact}, \ref{cut} and~\ref{orient} concern odd $n$ such that every odd prime factor of $\sigma(n)$
 divides $n$ and $v_2(\sigma(n))=1$. The conditions in the table are
 abbreviated, and the full hypotheses are in the theorems.
 
-Two further results are consequences of perfection and are not
-equivalences: the kernel vector of an integer matrix attached to the
-$\sigma$-graph counts spanning arborescences (Theorem~\ref{arb}), and
-the orientation divisor and its reverse have equal rank
-(Proposition~\ref{RRdual}).
+Theorem~\ref{arb} identifies the kernel vector of a matrix attached
+to an odd perfect number with weighted arborescence counts.
+Proposition~\ref{RRdual} gives a more general identity for graph
+divisors that also holds for nonperfect integers. Neither result
+alone characterizes perfection.
 
 \subsection{Related work}
 
@@ -360,8 +361,24 @@ a deficient number with the same graph \cite{Jo26}.
 
 \begin{example}
 For $n=28$ the graph is $P_3\,\square\,P_2$ with weights
-$1,2,4,7,14,28$. Their sum is $56=2\cdot28$.
+$1,2,4,7,14,28$. Their sum is $56=2\cdot28$. See
+Figure~\ref{fig:paths}.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={draw,circle,minimum size=8mm,font=\small}]
+\node (a) at (0,0) {$1$};
+\node (b) at (2,0) {$2$};
+\node (c) at (4,0) {$4$};
+\node (d) at (0,1.6) {$7$};
+\node (e) at (2,1.6) {$14$};
+\node (f) at (4,1.6) {$28$};
+\draw (a)--(b)--(c) (d)--(e)--(f) (a)--(d) (b)--(e) (c)--(f);
+\end{tikzpicture}
+\caption{The divisor lattice of $28$ as a product of paths.}
+\label{fig:paths}
+\end{figure}
 
 The next form removes the dependence of the graph on $n$.
 
@@ -1238,6 +1255,30 @@ $22021$ & $1$ & $2\cdot7\cdot11^2\cdot13$\\
 \end{tabular}
 \end{table}
 
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small}]
+\foreach \i/\q in {0/3^2,1/7^2,2/11^2,3/13^2,4/22021}
+  \node[draw,rectangle] (l\i) at (0,-0.8*\i) {$\q$};
+\foreach \i/\q in {0/2,1/3,2/7,3/11,4/13,5/19,6/61,7/22021}
+  \node[draw,rectangle] (r\i) at (6,-0.55*\i) {$\q$};
+\draw[->] (l0)--(r4);
+\draw[->] (l1)--(r1);
+\draw[->] (l1)--(r5);
+\draw[->] (l2)--(r2);
+\draw[->] (l2)--(r5);
+\draw[->] (l3)--(r1);
+\draw[->] (l3)--(r6);
+\draw[->] (l4)--(r0);
+\draw[->] (l4)--(r2);
+\draw[->] (l4)--node[above,pos=.8] {$2$} (r3);
+\draw[->] (l4)--(r4);
+\end{tikzpicture}
+\caption{Formal supply graph of the Descartes spoof. Unmarked edges
+have weight one. No edge enters the composite label $22021$.}
+\label{fig:spoof}
+\end{figure}
+
 The Descartes spoof shows that the identities in (a) cannot by
 themselves exclude odd perfect numbers if the requirement that the
 bases be prime is discarded. A proof using these reformulations
@@ -1267,16 +1308,24 @@ demands. The trees of \cite{CF26} follow exactly this process.
 \section{Summary of results and open problems}\label{remarks}
 
 We summarize the mathematical contributions and identify limits
-of the proposed research strategies. The equivalences fall into four kinds. Theorems~\ref{defect},
-\ref{hasse}, \ref{stochastic}, \ref{ordcircuit}, \ref{arbexact}
-and~\ref{orientation} restate $\sigma(n)=2n$ prime by prime.
-Theorems~\ref{universal}, \ref{circuit}, \ref{gain} and~\ref{zmat}
-move the quantifier: they concern one fixed infinite object and ask
-for a finite substructure. Theorem~\ref{threshold} uses all divisors
-and not the prime factorization of the local sums.
-Theorems~\ref{cut} and~\ref{orient} are the only ones in which a
-condition weaker than the equality of in-degrees and exponents,
-namely a divisor class, is combined with inequalities.
+of the proposed research strategies. The elementary encodings (Theorems~\ref{defect}, \ref{hasse},
+\ref{stochastic} and~\ref{orientation}) establish the arithmetic
+dictionary. Theorem~\ref{threshold} uses all proper divisors rather
+than the prime factorization of the local sums.
+
+The structural encodings (Theorems~\ref{universal}, \ref{circuit},
+\ref{gain}, \ref{ordcircuit}, \ref{zmat} and~\ref{arbexact})
+introduce finite substructures of fixed graphs or matroids, or
+linear algebraic invariants attached to a candidate. The rank
+formula of Proposition~\ref{zmatrank} describes the incidence
+and arithmetic contributions separately.
+
+Theorems~\ref{cut} and~\ref{orient} combine a divisor-class
+condition with strict cut inequalities or a strongly connected
+orientation. Proposition~\ref{classorder} expresses the remaining
+class obstruction as an integer order. These suggest possible
+research directions, alongside the following limitation of
+finite-coordinate projections.
 
 \begin{proposition}\label{projection}
 The valuation matroid $\calX$ has infinite rank. If $P$ is any
@@ -1335,8 +1384,11 @@ python examples/graph_equivalences.py
 in \cite{Jo26}. It needs only SymPy. It builds the $\sigma$-graph with
 the script \texttt{orientation\_rank.py} of the same folder.
 The Draft 3 version of the main script has Git blob identifier
-\texttt{d377bab7ea86761b0a84be43cd2d949cbf97b209}. Draft 4 adds
-a direct rank assertion for the spoof vectors.
+\texttt{d377bab7ea86761b0a84be43cd2d949cbf97b209}. The revised
+script adds the rank assertion for the spoof vectors, checks the
+rank formula for the cycle in Figure~\ref{fig:gain}, and verifies
+the class-order example. The census retains the vertex-$2$
+restriction in Proposition~\ref{LE}.
 
 \section{Glossary}\label{glossary}
 
