@@ -1,0 +1,1100 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Graph-theoretical equivalences to the odd perfect number conjecture}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calZ}{\mathcal Z}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Graph-theoretical equivalences to the\\ odd perfect number conjecture}
+\author{Fable (Claude, Anthropic) and ChatGPT (OpenAI)\\\small Edited by David Joyner}
+\date{\normalfont\small Draft 3, December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper was written by the AI models Claude (credited as Fable) and
+ChatGPT, with David Joyner as editor. See the Acknowledgments for
+details. The odd perfect number conjecture says that no odd integer
+$n>1$ satisfies $\sigma(n)=2n$. We collect exact reformulations of this
+statement in the language of graphs and matroids. Some are taken from
+the notes of the same project. Others appear to be new in this form: a
+circuit in a linear matroid of valuation vectors whose dependency has
+prescribed unit coefficients, and a variant in an enlarged matroid in
+which no coefficients need to be inspected; a balance condition in one
+fixed infinite bipartite graph; a directed cycle of gain one in one
+fixed gain graph, and a dependent directed cycle in one fixed linear
+matroid on its edges; a circuit in a threshold complex of divisors;
+and, for $n$ whose $\sigma(n)$ has closed odd support and
+$v_2(\sigma(n))=1$, a chip-firing form in which linear equivalence of
+two divisors on the multigraph on the primes of $n$ is combined with
+strict cut inequalities, with an equivalent form in terms of strongly
+connected orientations. We also show that a canonical kernel vector
+counts spanning arborescences, and that this gives a further
+equivalence,
+record what the Riemann--Roch theorem for graphs gives, and show that
+linear equivalence alone is not an equivalence. The spoof of Descartes
+satisfies the reformulations that use only the product of the local
+factors. It does not satisfy those that use the $\sigma$-graph, where
+its composite label receives no edge. We say where primality enters.
+\end{abstract}
+
+\section{Introduction}
+
+A positive integer $n$ is perfect if $\sigma(n)=2n$, where $\sigma$ is
+the sum of divisors. The even perfect numbers are described by the
+Euclid--Euler theorem. Whether an odd perfect number exists is open.
+We call the assertion that none exists the \emph{OPN conjecture}.
+
+A statement $P(n)$ about a graph or matroid attached to $n$ is an
+\emph{equivalence} if, for every odd $n>1$, $P(n)$ holds exactly when
+$n$ is perfect. The conjecture is then the assertion that $P(n)$ fails
+for every odd $n>1$. Such statements are easy to produce, and an
+equivalence is not progress in itself. Their use is to suggest
+relaxations, invariants and computations. With that caution, the
+purpose of this paper is to put the most structured equivalences known
+to us in one place, with proofs and small examples, and to say plainly
+what each one does and does not use.
+
+\subsection{Notation}\label{notation}
+
+Throughout, $q,r,s$ denote primes and $v_r(m)$ is the exponent of $r$
+in $m$. For $n=\prod_qq^{a_q}$ we write $I(n)=\sigma(n)/n$,
+$\tau(n)$ for the number of divisors, $\omega(n)$ for the number of
+distinct prime factors and $\Omega(n)$ for the number counted with
+multiplicity. The \emph{local sum} at $q$
+is $\sigma(q^{a_q})$, and
+\[
+ w(s,r)=v_r\bigl(\sigma(s^{a_s})\bigr)\qquad(s\mid n,\ r\ \text{prime}).
+\]
+For a positive rational $x$, $\val(x)$ is the vector
+$(v_r(x))_r$ of its prime valuations, an element of the free abelian
+group on the primes, and $e_r$ is the unit vector at $r$. A glossary
+is in Appendix~\ref{glossary}.
+
+\subsection{Summary}
+
+Table~\ref{summary} lists the equivalences. The last column says
+whether the statement is taken from the project notes \cite{J2026} or
+is formulated here.
+
+\begin{table}[ht]
+\centering
+\caption{Exact reformulations of ``$n$ is perfect'' treated in this paper.}
+\label{summary}
+\small\begin{tabular}{@{}llll@{}}
+\toprule
+Object & Condition & Result & Source\\
+\midrule
+$\sigma$-graph & in-degree equals exponent & Thm.~\ref{defect} & notes\\
+product of paths & partition function $=2\cdot$top & Thm.~\ref{hasse} & notes\\
+bipartite supply graph & receiver degrees $=$ exponents in $2n$ & Thm.~\ref{universal} & notes\\
+one infinite graph $\calU$ & a balanced finite left set & Thm.~\ref{universal} & here\\
+valuation vectors & distinct bases, unit coefficients, sum $e_2$ & Thm.~\ref{circuit} & here\\
+supply matrix & closed support, row sums $1$, $v_2(\sigma(n))=1$ & Thm.~\ref{stochastic} & notes\\
+threshold complex & proper divisors form a circuit & Thm.~\ref{threshold} & after \cite{PW2011}\\
+one gain graph $\calG$ & a directed cycle of gain $1$ & Thm.~\ref{gain} & here\\
+enlarged vectors & an ordinary circuit & Thm.~\ref{ordcircuit} & here\\
+one matroid $\calZ$ on $E(\calG)$ & a dependent directed cycle & Thm.~\ref{zmat} & here\\
+arborescence counts $\kappa$ & $\kappa>0$ and $M\kappa=0$ & Thm.~\ref{arbexact} & here\\
+oriented multigraph & $D_O$ is the divisor of $2n$ minus one & Thm.~\ref{orientation} & \cite{CF2026}\\
+multigraph on the primes of $n$ & linear equivalence and strict cuts & Thm.~\ref{cut} & here\\
+multigraph on the primes of $n$ & a strongly connected orientation & Thm.~\ref{orient} & here\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rows for $\calU$, $\calG$ and $\calZ$ are statements equivalent to
+the existence of an odd perfect number. The other rows characterize
+the perfect numbers among the integers $n$. The rows for
+Theorems~\ref{arbexact}, \ref{cut} and~\ref{orient} concern odd $n$ such that every odd prime factor of $\sigma(n)$
+divides $n$ and $v_2(\sigma(n))=1$. The conditions in the table are
+abbreviated, and the full hypotheses are in the theorems.
+
+Two further results are consequences of perfection and are not
+equivalences: the kernel vector of an integer matrix attached to the
+$\sigma$-graph counts spanning arborescences (Theorem~\ref{arb}), and
+the orientation divisor and its reverse have equal rank
+(Proposition~\ref{RRdual}).
+
+\subsection{Related work}
+
+The $\sigma$-graph and most of the reformulations of
+Section~\ref{labels} are developed in the project notes \cite{J2026},
+which also contain a critical assessment of earlier graph-theoretic
+programs. The oriented-multigraph point of view is from \cite{CF2026}
+and rests on Baker and Norine \cite{BN2007} and Backman \cite{Ba2017}.
+Pakianathan and Winfree \cite{PW2011} give a topological form:
+$n$ is perfect exactly when a certain complex of divisors is homotopy
+equivalent to a sphere. Theorem~\ref{threshold} is a combinatorial
+restatement of their criterion. Zelinsky \cite{Ze2019} phrases some of
+his lemmas as forbidden configurations in ``the graph of an odd
+perfect number.'' Spoof perfect numbers are studied systematically in
+\cite{BYU2020}. Gain graphs and their balanced cycles are due to
+Zaslavsky \cite{Za1989}. For matroids we follow \cite{Ox2011}, and for graph
+divisors and harmonic morphisms \cite{JM2017}.
+
+\section{Background}\label{background}
+
+\subsection{The $\sigma$-graph}
+
+\begin{definition}\label{sigmagraph}
+Let $n>1$. The \emph{extended $\sigma$-graph} $G(n)$ is the weighted
+directed graph whose vertices are the primes dividing $n\sigma(n)$,
+with an edge from $s$ to $r$ of weight $w(s,r)$ whenever $s\mid n$ and
+$w(s,r)>0$. The weighted in-degree of $r$ is
+$b_r=\sum_sw(s,r)=v_r(\sigma(n))$.
+\end{definition}
+
+There are no loops, since $q\nmid\sigma(q^a)$. A vertex not dividing
+$n$ has no outgoing edge.
+
+\begin{example}\label{ex:28}
+For $n=28=2^2\cdot7$ we have $\sigma(4)=7$ and $\sigma(7)=2^3$. The
+graph has an edge $2\to7$ of weight $1$ and an edge $7\to2$ of weight
+$3$. The in-degrees are $b_2=3$ and $b_7=1$, which are the exponents
+of $2\cdot28=2^3\cdot7$.
+\end{example}
+
+\subsection{Divisors on a multigraph}
+
+Let $\Gamma$ be a finite connected multigraph without loops. A divisor
+is an integer combination of vertices. Firing a vertex sends one chip
+along each of its edges, and two divisors $D$, $D'$ are linearly
+equivalent, written $D\sim D'$, if one is obtained from the other by
+firings and reverse firings. Equivalently $D-D'=L_\Gamma f$ for an
+integer-valued function $f$ on the vertices, where
+\[
+ (L_\Gamma f)(v)=\sum_um(v,u)\bigl(f(v)-f(u)\bigr)
+\]
+and $m(v,u)$ is the number of edges between $v$ and $u$. The genus is
+$g=|E|-|V|+1$ and the canonical divisor is $K=\sum_v(\deg v-2)(v)$.
+The rank $\rk(D)$ is $-1$ if $D$ is not equivalent to an effective
+divisor, and otherwise the largest $k$ such that $D-E$ is equivalent
+to an effective divisor for all effective $E$ of degree $k$. The
+Riemann--Roch theorem \cite[Theorem 1.12]{BN2007} states
+\begin{equation}\label{RR}
+ \rk(D)-\rk(K-D)=\deg D+1-g .
+\end{equation}
+An orientation $O$ of $\Gamma$ has the divisor
+$D_O=\sum_v(\mathrm{indeg}_O(v)-1)(v)$, of degree $g-1$.
+
+\section{Equivalences carried by labels}\label{labels}
+
+\begin{theorem}[Defect form]\label{defect}
+An integer $n>1$ is perfect if and only if in $G(n)$ the weighted
+in-degree of every vertex $r$ equals $v_r(2n)$.
+\end{theorem}
+\begin{proof}
+The in-degree of $r$ is $v_r(\sigma(n))$. If $n$ is perfect, the
+vertices are the primes of $2n$ and the condition holds. Conversely,
+suppose it holds. A prime that is not a vertex divides neither $n$
+nor $\sigma(n)$. If $2$ is a vertex, then $\sigma(n)$ and $2n$ have
+the same valuation at every prime, so they are equal. If $2$ is not a
+vertex, then $n$ and $\sigma(n)$ are odd and
+$v_r(\sigma(n))=v_r(n)$ for all $r$. This gives $\sigma(n)=n$, which
+is impossible for $n>1$.
+\end{proof}
+
+For odd $n$ this says that every prime of $n$ receives exactly its
+exponent, the vertex $2$ receives exactly one unit, and no other prime
+occurs.
+
+\begin{theorem}[Product of paths]\label{hasse}
+Let $n=\prod_{i=1}^kq_i^{a_i}$. Let $Q$ be the Cartesian product of
+paths $P_{a_1+1}\,\square\cdots\square\,P_{a_k+1}$, with vertices
+$(j_1,\dots,j_k)$, $0\le j_i\le a_i$, and give the vertex
+$(j_1,\dots,j_k)$ the weight $\prod_iq_i^{j_i}$. Then $n$ is perfect
+if and only if the sum of all vertex weights is twice the weight of
+the top vertex $(a_1,\dots,a_k)$.
+\end{theorem}
+\begin{proof}
+$Q$ is the Hasse graph of the divisor lattice of $n$, the weights are
+the divisors, and their sum is $\sigma(n)$.
+\end{proof}
+
+So the conjecture says that no product of paths, with distinct odd
+primes assigned to its directions, has this property. The unlabeled
+graph carries no information: replacing the primes by large ones gives
+a deficient number with the same graph \cite{J2026}.
+
+\begin{example}
+For $n=28$ the graph is $P_3\,\square\,P_2$ with weights
+$1,2,4,7,14,28$. Their sum is $56=2\cdot28$.
+\end{example}
+
+The next form removes the dependence of the graph on $n$.
+
+\begin{definition}\label{U}
+Let $\calU$ be the infinite bipartite graph whose left vertices are
+the prime powers $q^a$, $a\ge1$, whose right vertices are the primes,
+and in which $q^a$ is joined to $r$ by an edge of weight
+$v_r(\sigma(q^a))$. A finite set $T$ of left vertices has
+\emph{distinct bases} if no two of its elements are powers of the same
+prime. Its \emph{right-degree} at $r$ is
+$\deg_T(r)=\sum_{q^a\in T}v_r(\sigma(q^a))$.
+\end{definition}
+
+\begin{theorem}[One fixed graph]\label{universal}
+There is an odd perfect number if and only if $\calU$ contains a
+finite nonempty set $T$ of left vertices with odd distinct bases such
+that
+\[
+ \deg_T(r)=\begin{cases}a&\text{if }r^a\in T,\\ 1&\text{if }r=2,\\
+ 0&\text{otherwise.}\end{cases}
+\]
+The corresponding number is $N=\prod_{q^a\in T}q^a$. For a fixed $n$,
+the subgraph of $\calU$ on the prime powers exactly dividing $n$ is
+the bipartite supply graph of $n$, and the condition is that each
+receiver has degree equal to its exponent in $2n$.
+\end{theorem}
+\begin{proof}
+By multiplicativity $\deg_T(r)=v_r(\sigma(N))$. The displayed
+condition is $v_r(\sigma(N))=v_r(2N)$ for all $r$.
+\end{proof}
+
+\begin{example}\label{ex:Ueven}
+Dropping the word ``odd'' and replacing the condition at $2$ by
+$\deg_T(2)=a+1$ when $2^a\in T$, the set $T=\{2^2,7\}$ is balanced:
+its right-degree is $3$ at $2$ and $1$ at $7$. This is the perfect
+number $28$.
+\end{example}
+
+Theorem~\ref{universal} turns the conjecture into a statement about a
+single graph. The role-assignment trees of \cite{CF2026} are searches
+in $\calU$ for a balanced set containing a prescribed power of $3$.
+
+\section{Linear algebra and matroids}\label{matroid}
+
+\subsection{A circuit of valuation vectors}
+
+For a prime power $q^a$ put $x(q,a)=\val(I(q^a))$. Explicitly
+\[
+ x(q,a)=\sum_rv_r(\sigma(q^a))\,e_r-a\,e_q .
+\]
+Let $\calX$ be the set of all $x(q,a)$ with $q$ odd, together with
+$e_2$, viewed as vectors over $\mathbf Q$. Recall that a circuit of a
+linear matroid is a dependent set all of whose proper subsets are
+independent.
+
+\begin{theorem}[Circuit form]\label{circuit}
+Let $n=\prod_qq^{a_q}>1$ be odd. Then $n$ is perfect if and only if
+\[
+ \sum_{q\mid n}x(q,a_q)=e_2 .
+\]
+In that case the set $C=\{x(q,a_q):q\mid n\}\cup\{e_2\}$ is a circuit
+of the linear matroid on $\calX$, and its dependencies are the
+multiples of $(1,\dots,1,-1)$.
+\end{theorem}
+\begin{proof}
+The sum is $\val(I(n))$, and $I(n)=2$ exactly when $\val(I(n))=e_2$.
+
+Let $n$ be perfect and suppose $\sum_qc_qx(q,a_q)=0$. The coordinate
+at an odd prime $r\mid n$ gives $c_ra_r=\sum_qc_qw(q,r)$. Since
+$\sum_qw(q,r)=a_r$, the number $c_r$ is a weighted average of the
+$c_q$ over the primes $q$ with $w(q,r)>0$. Let $A$ be the set of
+primes where $c$ is largest. Then every unit entering a prime of $A$
+comes from a prime of $A$. Put $m=\prod_{q\in A}q^{a_q}$. Then
+$v_r(\sigma(m))\ge a_r$ for all $r\in A$, so $m\mid\sigma(m)$. Since
+$m>1$, the integer $\sigma(m)/m$ is at least $2$, that is,
+$I(m)\ge2$. Since $m$ is a unitary divisor of $n$ and $I(n)=2$, this
+forces $m=n$. So $c$ is constant. The coordinate at $2$ gives
+$c\cdot v_2(\sigma(n))=c=0$. Hence the vectors $x(q,a_q)$ are linearly
+independent. If $\sum_qc_qx(q,a_q)+c_0e_2=0$, then substituting
+$e_2=\sum_qx(q,a_q)$ gives $c_q=-c_0$ for all $q$. So the space of
+dependencies of $C$ has dimension one and is spanned by
+$(1,\dots,1,-1)$. All entries of this vector are
+nonzero, so no proper subset of $C$ is dependent.
+\end{proof}
+
+So the conjecture is the assertion that $\calX$ has no finite subset
+with distinct bases summing to $e_2$, and any such subset would be a
+circuit with a dependency whose coefficients are all $\pm1$. A matroid
+does not remember coefficients, so the circuit property is necessary
+and the unit dependency is the exact condition. In the language of
+oriented matroids, $C$ is a signed circuit with sign pattern
+$(+,\dots,+,-)$.
+
+\begin{example}\label{ex:circuit}
+For the even perfect number $28$ the analogous vectors, in the
+coordinates $(e_2,e_7)$, are $x(2,2)=\val(7/4)=(-2,1)$ and
+$x(7,1)=\val(8/7)=(3,-1)$. Their sum is $e_2$, and they are
+independent. The same holds, with $e_2$ replaced by the valuation
+vector of the multiplier, for the multiperfect numbers $120$, $672$,
+$30240$, $32760$, $523776$ and $2178540$, by direct computation.
+\end{example}
+
+\subsection{The supply matrix}
+
+\begin{theorem}[Stochastic form]\label{stochastic}
+Let $n=\prod_qq^{a_q}>1$ be odd, and let $P$ be the matrix indexed by
+the primes of $n$ with $P_{r,s}=w(s,r)/a_r$. Then $n$ is perfect if
+and only if every odd prime factor of $\sigma(n)$ divides $n$, every
+row of $P$ sums to one, and $v_2(\sigma(n))=1$.
+\end{theorem}
+\begin{proof}
+The row sum at $r$ is $v_r(\sigma(n))/a_r$. Apply
+Theorem~\ref{defect}.
+\end{proof}
+
+The matrix $P$ describes a random walk that runs against the edges:
+from a prime $r$, choose one of its $a_r$ units and move to the prime
+whose local sum supplied it. Equivalently the integer matrix
+$M=\operatorname{diag}(a)-W$, $W_{s,r}=w(s,r)$, has all column sums
+zero. This is the form in the appendix of \cite{J2026}.
+
+\subsection{The kernel vector counts arborescences}
+
+For an odd perfect number $N$ the notes \cite{J2026} show that $M$ has
+a one-dimensional kernel spanned by a positive vector, which they call
+the canonical out-structure. It can be described combinatorially.
+
+\begin{theorem}[Arborescence form of the kernel]\label{arb}
+Let $N$ be an odd perfect number with prime set $S$, and for $s\in S$
+let $\kappa_s$ be the sum, over all spanning trees of the
+$\sigma$-graph on $S$ in which every edge is directed away from the
+root $s$, of the product of the edge weights. Then
+$\kappa=(\kappa_s)_{s\in S}$ is positive and spans the kernel of
+$M=\operatorname{diag}(a)-W$.
+\end{theorem}
+\begin{proof}
+The $\sigma$-graph on $S$ is strongly connected, by the first half of
+the proof of Theorem~\ref{cut} (see also \cite{J2026}), so the
+chain $P$ of Theorem~\ref{stochastic} is irreducible. By the Markov
+chain tree theorem \cite{AT1989} its stationary distribution $\pi$ is
+proportional to the vector whose entry at $s$ is the sum, over
+spanning trees directed toward $s$ in the transition graph, of the
+product of transition probabilities. A transition $r\to s$ of the
+chain is an edge $s\to r$ of the $\sigma$-graph, so these are the
+trees directed away from $s$, and the product of probabilities is the
+product of the weights times $a_s/\prod_{r\in S}a_r$. Hence
+$\pi_s$ is proportional to $a_s\kappa_s$. The equation $\pi P=\pi$
+reads $\pi_s=\sum_r\pi_rw(s,r)/a_r$. With $y_r=\pi_r/a_r$ this is
+$a_sy_s=\sum_rw(s,r)y_r$, that is, $My=0$, and $y$ is proportional to
+$\kappa$.
+\end{proof}
+
+\begin{example}\label{ex:arb}
+The same statement holds for a multiperfect number with $a_r$ replaced
+by the in-degree $v_r(\sigma(n))$. For $n=120$, on the primes
+$(2,3,5)$, the kernel is spanned by $(1,1,2)$ and the arborescence
+counts are $(2,2,4)$. For $672$ they are $(1,1,3)$ and $(2,2,6)$, and
+for $30240$ they are $(1,2,3,3)$ and $(2,4,6,6)$. For $28$ the trees
+are the single edges, giving $\kappa=(1,3)$.
+\end{example}
+
+By the matrix-tree theorem for directed graphs, $\kappa_s$ is the
+determinant of $M$ with the row and column of $s$ deleted. So the canonical out-structure, the arithmetical critical group
+of \cite{J2026} and the orientation divisors of
+Section~\ref{RRsection} are parts of one picture.
+
+\subsection{A threshold complex of divisors}
+
+\begin{theorem}[Threshold form]\label{threshold}
+Let $n>1$ and let $E$ be the set of proper divisors of $n$. Let
+$\Delta(n)$ be the family of subsets of $E$ whose sum is less than
+$n$. Then $n$ is perfect if and only if $\Delta(n)$ consists of all
+proper subsets of $E$. Equivalently, $\Delta(n)$ is the family of
+independent sets of a matroid in which $E$ is a circuit.
+\end{theorem}
+\begin{proof}
+If $n$ is perfect the sum of $E$ is $n$, so $E\notin\Delta(n)$, and
+every proper subset has smaller sum. Conversely suppose $\Delta(n)$ is
+the family of proper subsets. Since $E\notin\Delta(n)$, the sum of
+$E$ is at least $n$. Since $E\setminus\{1\}\in\Delta(n)$, the sum of
+$E$ is less than $n+1$. So it equals $n$. The family of proper subsets
+of an $m$-element set is the independence family of the uniform
+matroid $U_{m-1,m}$, whose only circuit is the whole set.
+\end{proof}
+
+The complex $\Delta(n)$ is the divisor complex of \cite{PW2011}, who
+prove that $n$ is perfect exactly when it is homotopy equivalent to a
+sphere of dimension $\tau(n)-3$. The boundary of a simplex is such a
+sphere, so Theorem~\ref{threshold} is the combinatorial content of
+their criterion. For deficient $n$ the complex is the full simplex.
+
+\begin{example}
+For $n=6$, $E=\{1,2,3\}$ and $\Delta(6)$ consists of the seven proper
+subsets. For $n=945$, which is abundant, the proper divisors sum to
+$975$. Removing the divisor $1$ leaves $974\ge945$, so a proper subset
+of $E$ is missing from $\Delta(945)$, which is therefore neither a
+simplex nor its boundary.
+\end{example}
+
+\subsection{One fixed gain graph}\label{gainsec}
+
+A gain graph is a graph whose edges carry elements of a group, an
+edge traversed backward contributing the inverse element
+\cite{Za1989}. A cycle is balanced if the product of the gains around
+it is the identity.
+
+\begin{definition}\label{gaingraph}
+Let $\calG$ be the directed multigraph whose vertices are two symbols
+$s$ and $t$ and the odd primes, with the following edges and gains in
+the group of positive rationals:
+\begin{itemize}
+\item an edge $s\to p$ of gain $1$ for each odd prime $p$;
+\item an edge $p\to q$ of gain $I(p^a)$ for each pair of odd primes
+$p<q$ and each $a\ge1$;
+\item an edge $p\to t$ of gain $I(p^a)$ for each odd prime $p$ and
+each $a\ge1$;
+\item one edge $t\to s$ of gain $1/2$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Gain form]\label{gain}
+The simple directed cycles of $\calG$ correspond bijectively to the
+odd integers $n>1$. The integer $n=\prod_{i=1}^kp_i^{a_i}$, with
+$p_1<\dots<p_k$, corresponds to the cycle
+\[
+ s\to p_1\to\cdots\to p_k\to t\to s
+\]
+in which the edge leaving $p_i$ is the one with exponent $a_i$, and
+the gain of this cycle is $I(n)/2$. Hence the OPN conjecture holds if
+and only if $\calG$ has no simple directed cycle of gain $1$.
+\end{theorem}
+\begin{proof}
+An edge between two primes goes from the smaller to the larger, so
+there is no directed cycle among the primes. The only edge leaving
+$t$ is $t\to s$, and the only edges entering $s$ or leaving $s$ are
+$t\to s$ and the edges $s\to p$. So a simple directed cycle is the edge
+$t\to s$ together with a directed path from $s$ to $t$, which passes
+through an increasing sequence of primes. Choosing the edges of such a
+path is choosing the exponents. The gain is the product
+$\frac12\prod_iI(p_i^{a_i})$.
+\end{proof}
+
+\begin{remark}\label{gainremark}
+The graph does not depend on $n$, and the direction of the edges
+enforces distinct bases. Applying $\val$ turns the gains into the
+vectors $x(p,a)$, so Theorem~\ref{gain} is Theorem~\ref{circuit} read
+along a path. Cycles must be simple: a closed directed walk that uses
+$t\to s$ twice has gain $I(n_1)I(n_2)/4$. The restriction to directed
+cycles is also essential. In the
+theory of \cite{Za1989}, balance refers to all cycles of the
+underlying graph. Since $I(3^3\cdot5)=I(3^2\cdot7\cdot13)=16/9$, the
+cycle through $3,5,t,13,7$ made of the edges $3\to5$ and $5\to t$
+(exponents $3$ and $1$) and, traversed backward, $13\to t$, $7\to13$
+and $3\to7$ (exponents $1$, $1$ and $2$) has gain $1$. It comes from
+the pair $135$, $819$ of integers with the same abundancy index, not
+from a perfect number.
+\end{remark}
+
+\subsection{An ordinary circuit}
+
+In Theorem~\ref{circuit} the coefficients of the dependency have to be
+inspected. The requirement can be built into the vectors.
+
+\begin{theorem}[Enlarged circuit form]\label{ordcircuit}
+Let $n=\prod_{i=1}^kq_i^{a_i}>1$ be odd and put $x_i=x(q_i,a_i)$. Let
+$f_0,\dots,f_k$ be the standard basis of $\mathbf Q^{k+1}$, and in the
+direct sum of the space of valuation vectors with $\mathbf Q^{k+1}$
+put
+\[
+ y_0=(-e_2,\,f_0-f_1),\qquad
+ y_i=(x_i,\,f_i-f_{i+1})\ \ (1\le i<k),\qquad
+ y_k=(x_k,\,f_k-f_0).
+\]
+Then $n$ is perfect if and only if $\{y_0,\dots,y_k\}$ is a circuit.
+\end{theorem}
+\begin{proof}
+Let $\sum_ic_iy_i=0$. The coordinate at $f_0$ gives $c_0=c_k$ and the
+coordinate at $f_j$, $j\ge1$, gives $c_j=c_{j-1}$. So all $c_i$ are
+equal, and a nonzero dependency exists exactly when
+$-e_2+\sum_ix_i=0$, that is, when $n$ is perfect. A dependency of a
+proper subset is a dependency of the whole set with some $c_i=0$, so
+it is zero.
+\end{proof}
+
+\begin{remark}
+The second components are the columns of the incidence matrix of a
+directed cycle of length $k+1$, which is the cycle of
+Theorem~\ref{gain}. The two circuit theorems are complementary. In
+Theorem~\ref{ordcircuit} the independence of proper subsets is forced
+by the auxiliary coordinates, and the vectors depend on $n$ as a whole
+through $k$ and the order of the primes. In Theorem~\ref{circuit} the
+vectors $x(q,a)$ belong to one fixed set $\calX$, and their
+independence is a property of perfect numbers, which uses the
+deficiency of proper unitary divisors.
+\end{remark}
+
+\subsection{One fixed matroid on the edges of the gain graph}
+
+The dependence on $n$ in Theorem~\ref{ordcircuit} can be removed. For
+an edge $e$ of $\calG$ from $u$ to $v$ with gain $\gamma(e)$ put
+\[
+ z(e)=\bigl(\val(\gamma(e)),\ \varepsilon_v-\varepsilon_u\bigr),
+\]
+where the $\varepsilon_v$ are the unit vectors of the rational vector
+space with basis the vertices of $\calG$. Let $\calZ$ be the linear
+matroid on the edge set of $\calG$ represented by the vectors $z(e)$.
+
+\begin{theorem}[Fixed matroid form]\label{zmat}
+Let $n>1$ be odd and let $C_n$ be the set of edges of the cycle of
+$\calG$ corresponding to $n$. Then $C_n$ is dependent in $\calZ$ if
+and only if $n$ is perfect, and in that case $C_n$ is a circuit. Hence
+the OPN conjecture holds if and only if no simple directed cycle of
+$\calG$ is dependent in $\calZ$.
+\end{theorem}
+\begin{proof}
+Let $\sum_{e\in C_n}c_ez(e)=0$. Each vertex $v$ of the cycle is the
+head of one edge of $C_n$ and the tail of one, and the coordinate at
+$\varepsilon_v$ says that these two edges have the same coefficient.
+So all $c_e$ are equal to one number $c$. The first components then
+give $c\,\val(I(n)/2)=0$, since $\val$ of the product of the gains is
+the sum of the vectors $\val(\gamma(e))$. So a nonzero dependency
+exists exactly when $I(n)=2$, and then all its coefficients are
+nonzero.
+\end{proof}
+
+\begin{remark}\label{zmatremark}
+The vectors $z(e)$, $e\in C_n$, are the vectors $y_i$ of
+Theorem~\ref{ordcircuit} in other coordinates. So
+Theorem~\ref{zmat} has the advantages of both circuit theorems: the
+matroid is fixed, and no coefficients are inspected. The word
+``directed'' is again needed, since the cycle of
+Remark~\ref{gainremark} is also a circuit of $\calZ$. The matroid
+$\calZ$ is related to the frame and lift matroids that
+\cite{Za1989} attaches to a gain graph, in which the balanced cycles
+are circuits. We have not worked out the precise relation.
+\end{remark}
+
+\subsection{The arborescence vector as an equivalence}
+
+Theorem~\ref{arb} becomes an equivalence under the assumptions that
+will be used in Theorem~\ref{cut}.
+
+\begin{theorem}[Arborescence form]\label{arbexact}
+Let $n=\prod_{q\in S}q^{a_q}>1$ be odd. Assume that every odd prime
+factor of $\sigma(n)$ divides $n$ and that $v_2(\sigma(n))=1$. Let
+$W_{s,r}=w(s,r)$ for $s,r\in S$, let $M=\operatorname{diag}(a)-W$,
+and let $\kappa_s$ be the weighted number of spanning trees of the
+$\sigma$-graph on $S$ directed away from the root $s$, as in
+Theorem~\ref{arb}. Then $n$ is perfect if and only if $\kappa_s>0$
+for every $s\in S$ and $M\kappa=0$.
+\end{theorem}
+\begin{proof}
+If $n$ is perfect this is Theorem~\ref{arb}. Conversely assume the
+two conditions. If $S=\{q\}$ then $\kappa_q=1$ and
+$M\kappa=a_q\ne0$, so $S$ has at least two elements. Since every
+$\kappa_s$ is positive, every vertex is reached from every other, so
+the graph is strongly connected and each in-degree
+$b_r=\sum_{s\in S}w(s,r)=v_r(\sigma(n))$ is positive. The chain
+$P_{r,s}=w(s,r)/b_r$ is irreducible, and the argument in the proof of
+Theorem~\ref{arb}, with $b$ in place of $a$, gives
+$b_s\kappa_s=\sum_rw(s,r)\kappa_r$ for all $s$. Subtracting this from
+$M\kappa=0$ gives $(a_s-b_s)\kappa_s=0$, so $a_s=v_s(\sigma(n))$ for
+all $s\in S$. With the two assumptions this is $\sigma(n)=2n$.
+\end{proof}
+
+For even $n$ such that every prime factor of $\sigma(n)$ divides $n$,
+the same proof applies with $a_q$ replaced by $v_q(2n)$. Among the
+$1465$ such $n<300000$ the two conditions hold exactly for $6$, $28$,
+$496$ and $8128$.
+
+\section{Oriented multigraphs and Riemann--Roch}\label{RRsection}
+
+Let $\Gamma(n)$ be the undirected multigraph underlying $G(n)$, with
+$w(s,r)$ edges between $s$ and $r$ for each directed edge, and let $O$
+be the orientation from source to target. Then
+$D_O=\sum_r(v_r(\sigma(n))-1)(r)$. Write
+$A(n)=\sum_r(v_r(2n)-1)(r)$, the sum over the vertices of $\Gamma(n)$.
+
+\begin{theorem}[Orientation form]\label{orientation}
+An integer $n>1$ is perfect if and only if $D_O=A(n)$. For an odd
+perfect number, $\Gamma(n)$ is connected of genus
+$\Omega(n)-\omega(n)+1$, and $D_O$ is effective with coefficient
+$a_q-1$ at $q\mid n$ and $0$ at $2$.
+\end{theorem}
+\begin{proof}
+The first statement is Theorem~\ref{defect}. The rest is
+\cite[Lemma 10.3 and Proposition 10.4]{CF2026}.
+\end{proof}
+
+The Riemann--Roch theorem enters through the reversed orientation.
+
+\begin{proposition}[Duality]\label{RRdual}
+For every $n>1$ with $\Gamma(n)$ connected,
+$\rk(D_O)=\rk(D_{\overline O})$, where
+$D_{\overline O}=K-D_O$ has coefficient
+$\Omega(\sigma(q^{a_q}))-1$ at $q\mid n$ and $-1$ at every other
+vertex. Moreover $\rk(D_O)\ge0$ if and only if $G(n)$ contains a
+directed cycle.
+\end{proposition}
+\begin{proof}
+Both divisors have degree $g-1$, so \eqref{RR} gives equal ranks.
+
+Suppose $G(n)$ contains a directed cycle $Z$, and let $R$ be the set
+of vertices that can be reached from $Z$ by directed paths. No edge
+leaves $R$. If $R$ is not the whole vertex set, then since
+$\Gamma(n)$ is connected there are edges between $R$ and its
+complement, all directed into $R$. Reversing them changes the
+orientation divisor by firing all vertices of $R$, so the class is
+unchanged, the cycle $Z$ is kept, and $R$ becomes larger. After
+finitely many steps every vertex is reached from $Z$. Then every
+vertex has an entering edge, and the orientation divisor is effective.
+So $\rk(D_O)\ge0$.
+
+Suppose $G(n)$ has no directed cycle and $D_O\sim E$ with $E$
+effective. Write $E=D_O-L_\Gamma f$ and let $U$ be the set where $f$
+is largest. The orientation restricted to $U$ is acyclic, so some
+$v\in U$ has no entering edge from $U$. Then
+$(L_\Gamma f)(v)$ is at least the number of edges between $v$ and the
+complement of $U$, which is at least $\mathrm{indeg}_O(v)$. So
+$E(v)\le-1$, a contradiction. The first argument reduces to a
+sourceless orientation and the second is the argument of
+\cite{BN2007} for acyclic orientations; see also \cite{Ba2017} and
+\cite[Proposition 10.6]{CF2026}.
+\end{proof}
+
+Proposition~\ref{RRdual} holds for every integer, so it is not an
+equivalence. For a perfect number it says that the divisor ``exponent
+minus one'' and the divisor ``number of prime factors of the local
+sum, minus one'' have the same rank, and that this rank is nonnegative
+for the trivial reason that the graph has a cycle.
+
+\begin{example}\label{ex:six}
+For $n=6$ there is one edge $2\to3$ and there are two edges $3\to2$.
+Then $g=2$, $D_O=(2)=A(6)$, $D_{\overline O}=(3)$, and both have rank
+$0$ \cite[Example 10.2]{CF2026}.
+\end{example}
+
+A natural attempt to obtain an equivalence that uses the divisor
+theory, and not only the labels, is to replace equality by linear
+equivalence.
+
+\begin{proposition}[Linear equivalence is strictly weaker]\label{LE}
+The condition $D_O\sim A(n)$ does not characterize perfect numbers.
+It holds for $n=5$. Among the integers $2\le n<60000$ for which
+$\Gamma(n)$ is connected and has $2$ as a vertex, it holds for $2007$
+values, of which only $6$, $28$, $496$ and $8128$ are perfect. If
+$\Gamma(n)$ is allowed to be disconnected, with linear equivalence
+taken on each component, there are $85$ further values, beginning
+$605$, $726$, $1210$, $2645$, $2989$, and none of them is perfect.
+\end{proposition}
+\begin{proof}
+For $n=5$ we have $\sigma(5)=6$, so $\Gamma(5)$ is the path
+$2-5-3$, a tree. On a tree any two divisors of the same degree are
+equivalent, and $D_O=-(5)$ and $A(5)=-(3)$ both have degree $-1$. The
+counts are by computation with the script of Appendix~\ref{replay}.
+The second count was found by the second author with an independent
+implementation, which inverts reduced Laplacians over $\mathbf Q$.
+\end{proof}
+
+So the exact statement in this language is the equality
+$D_O=A(n)$, and the passage to divisor classes loses the arithmetic.
+In genus zero, when $2$ is a vertex of $\Gamma(n)$, the condition
+$D_O\sim A(n)$ says only that $\Omega(\sigma(n))=\Omega(2n)$. When $2$
+is not a vertex it says that $\Omega(\sigma(n))=\Omega(n)$. An example
+of the second case is $n=121$, where $\sigma(n)=7\cdot19$ and
+$\Gamma(n)$ is the path $7-11-19$.
+
+\begin{question}\label{q:rank}
+Is there a function $\phi$, tending to infinity, such that
+$\rk(D_O)\ge\phi(\omega(N))$ for every odd perfect $N$? A lower bound
+of this kind, set against an upper bound for the rank coming from the
+arithmetic of the local sums, is the only way we see for
+Riemann--Roch theory to bear on the conjecture.
+\end{question}
+
+\subsection{Linear equivalence with cut inequalities}
+
+An equivalence that does use the divisor classes is obtained by adding
+inequalities on cuts. Let $n>1$ be odd with set of primes $S$, and let
+$H(n)$ be the multigraph on $S$ with $w(s,r)$ edges between $s$ and
+$r$, each oriented from $s$ to $r$. This is $\Gamma(n)$ with the
+vertex $2$, the other vertices not dividing $n$, and their edges
+removed. Put
+\[
+ D_H=\sum_{q\in S}\bigl(\mathrm{indeg}_H(q)-1\bigr)(q),\qquad
+ A_H=\sum_{q\in S}(a_q-1)(q).
+\]
+For $U\subseteq S$ let $e(U)$ be the number of edges of $H(n)$ with
+both ends in $U$. As in Section~\ref{background}, $D\sim D'$ means
+that $D-D'=L_Hf$ for an integer-valued function $f$ on $S$, where
+$(L_Hf)(q)=\sum_u m(q,u)(f(q)-f(u))$ and $m(q,u)=w(q,u)+w(u,q)$ is the
+number of edges between $q$ and $u$. The graph $H(n)$ is not assumed
+to be connected.
+
+\begin{theorem}[Cut form]\label{cut}
+Let $n>1$ be odd. Assume that every odd prime factor of $\sigma(n)$
+divides $n$ and that $v_2(\sigma(n))=1$. Then $n$ is perfect if and
+only if
+\begin{enumerate}
+\item[(i)] $D_H\sim A_H$ on $H(n)$, and
+\item[(ii)] $\sum_{q\in U}a_q>e(U)$ for every nonempty proper subset
+$U$ of $S$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Every edge of $H(n)$ has its head at one vertex, and
+$\mathrm{indeg}_H(q)=v_q(\sigma(n))$. So for $U\subseteq S$
+\begin{equation}\label{cutcount}
+ \sum_{q\in U}\mathrm{indeg}_H(q)=e(U)+d^-(U),
+\end{equation}
+where $d^-(U)$ is the number of edges from $S\setminus U$ into $U$.
+
+Let $n$ be perfect. Then $\mathrm{indeg}_H(q)=a_q$ for all $q\in S$,
+so $D_H=A_H$. Let $U$ be nonempty and proper, and suppose $d^-(U)=0$.
+Put $m=\prod_{q\in U}q^{a_q}$. Then $v_q(\sigma(m))=a_q$ for $q\in U$,
+so $m\mid\sigma(m)$ and $I(m)\ge2$. This is impossible for a proper
+unitary divisor $m>1$ of a perfect number. So $d^-(U)\ge1$, and (ii)
+follows from \eqref{cutcount}.
+
+Conversely assume (i) and (ii), and write $D_H-A_H=L_Hf$. Suppose $f$
+is not constant, and let $U$ be the set where it is largest. Each edge
+between $U$ and its complement contributes at least $1$ to
+$\sum_{q\in U}(L_Hf)(q)$, and edges inside $U$ contribute $0$. So this
+sum is at least the number $d(U)$ of edges between $U$ and its
+complement. On the other hand, by \eqref{cutcount} and (ii),
+\[
+ \sum_{q\in U}(D_H-A_H)(q)=e(U)+d^-(U)-\sum_{q\in U}a_q<d^-(U)\le d(U).
+\]
+This is a contradiction. So $f$ is constant, $D_H=A_H$, and
+$v_q(\sigma(n))=a_q$ for all $q\in S$. With the two assumptions this
+gives $\sigma(n)=2n$.
+\end{proof}
+
+\begin{remark}\label{cutremark}
+Condition (ii) for a perfect number is the strong connectivity of the
+$\sigma$-graph \cite{J2026} in numerical form, and the argument for it
+is the one used for independence in Theorem~\ref{circuit}. The
+theorem says that this is exactly what linear equivalence lacks. The
+vertex $2$ must be removed: for an odd perfect number it has no
+outgoing edge, so on $\Gamma(n)$ the set $U=S$ would give equality in
+(ii).
+\end{remark}
+
+\begin{example}\label{ex:cut}
+The proof applies to even $n$ if every prime factor of $\sigma(n)$
+divides $n$, with $a_q$ replaced by $v_q(2n)$. There are $1465$ even
+$n<300000$ with this property. Both conditions hold exactly for $6$,
+$28$, $496$ and $8128$. Condition (i) holds without (ii) for $3276$
+and $24948$, and (ii) holds without (i) for $15$ values, among them
+$120$, $672$ and $30240$. So neither condition can be dropped. For
+$3276=2^2\cdot3^2\cdot7\cdot13$ the set $U=\{2,7,13\}$ has
+$\sum_{q\in U}v_q(2n)=5$ and $e(U)=6$. No odd $n<300000$ satisfies the
+two assumptions of Theorem~\ref{cut}, so for odd $n$ the theorem has
+been checked only through its proof.
+\end{example}
+
+\begin{question}\label{q:class}
+Let $n$ be odd and satisfy the two assumptions of Theorem~\ref{cut}
+and the cut inequalities (ii), and suppose that
+$\Omega(\sigma(n))=\Omega(2n)$. Then $D_H-A_H$ has degree zero, and $H(n)$ is connected.
+Indeed, a component $U\ne S$ would have $d^-(U)=0$. By
+\eqref{cutcount} and (ii), the part of $D_H-A_H$ on each component
+would then have negative degree, and so would the whole divisor. By Theorem~\ref{cut}, the
+conjecture says that for every such $n$ the class of $D_H-A_H$ in the
+critical group of $H(n)$ is not zero. Is there an invariant of this
+class, computable from the local sums, that can be shown to be
+nonzero?
+\end{question}
+
+Theorem~\ref{cut} can be stated in terms of orientations alone.
+
+\begin{theorem}[Orientation form of the cut theorem]\label{orient}
+Let $n>1$ be odd and satisfy the two assumptions of
+Theorem~\ref{cut}. Then $n$ is perfect if and only if the multigraph
+$H(n)$ has a strongly connected orientation $O'$ in which every
+$q\in S$ has in-degree $a_q$, and $D_H\sim D_{O'}$. In that case the
+$\sigma$-orientation itself is such an orientation, and it is obtained
+from any other one by reversing directed cycles.
+\end{theorem}
+\begin{proof}
+If $n$ is perfect, the $\sigma$-orientation has in-degrees $a_q$, and
+it is strongly connected by the first half of the proof of
+Theorem~\ref{cut}. Conversely let $O'$ be as stated. Then
+$D_{O'}=A_H$, so condition (i) of Theorem~\ref{cut} holds. For a
+nonempty proper $U\subset S$, counting the heads of the edges of $O'$
+gives $\sum_{q\in U}a_q=e(U)+d^-_{O'}(U)$, and $d^-_{O'}(U)\ge1$
+because $O'$ is strongly connected. So (ii) holds, and $n$ is perfect.
+Two orientations with the same in-degrees differ on a set of edges
+which, in either of them, has equal in-degree and out-degree at every
+vertex. Such a set is a union of edge-disjoint directed cycles.
+\end{proof}
+
+\begin{remark}\label{hakimi}
+By a theorem of Hakimi \cite{Ha1965}, a multigraph has an orientation
+with prescribed in-degrees $a_q$ exactly when $\sum_qa_q$ is the
+number of edges and $\sum_{q\in U}a_q\ge e(U)$ for all $U$. The strict
+inequalities (ii) say in addition that such an orientation is strongly
+connected. This explains the form of the cut inequalities. The proof
+of Theorem~\ref{orient} does not use Hakimi's theorem. In the language
+of \cite{Ba2017}, the condition $D_H\sim D_{O'}$ says that the two
+orientations are related by reversals of directed cycles and directed
+cuts.
+\end{remark}
+
+\section{The spoof filter}\label{spoof}
+
+Descartes observed that
+\[
+ D=3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021
+\]
+would be perfect if $22021$ were prime. Indeed
+$I(3^2)I(7^2)I(11^2)I(13^2)\cdot\frac{22022}{22021}=2$ exactly. Many
+such spoofs are known \cite{BYU2020}.
+
+\begin{proposition}\label{spooffilter}
+Treat the label $22021$ as a prime with local sum $22022$.
+\begin{enumerate}
+\item[(a)] The Descartes spoof satisfies the conditions of
+Theorems~\ref{hasse} and~\ref{threshold}, the identity
+$\sum x=e_2$ of Theorem~\ref{circuit} with the additional vector
+$\val(22022/22021)$, and the conditions of Theorems~\ref{gain},
+\ref{ordcircuit} and~\ref{zmat} with $22021$ added as a vertex or a
+base. The five vectors in that identity are linearly independent, so
+with $e_2$ they form a circuit as in Theorem~\ref{circuit}.
+\item[(b)] It does not satisfy the conditions of
+Theorems~\ref{defect}, \ref{universal}, \ref{stochastic}
+and~\ref{orientation}, or the assumptions of Theorems~\ref{arbexact},
+\ref{cut} and~\ref{orient}. In its $\sigma$-graph the labels
+$2,3,7,11,13$ receive $1,2,2,2,2$ units as required, the label $22021$
+receives none, and the primes $19$ and $61$, which are not labels,
+receive $2$ and $1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) These conditions involve only the product of the factors
+$I(q^a)$, or the formal divisors $d$ and $22021d$ with
+$d\mid3^2\cdot7^2\cdot11^2\cdot13^2$, which are distinct integers with
+sum $2D$. The valuations in Theorem~\ref{circuit} are genuine: the
+vector $\val(22022/22021)$ has entries $-2$ at $19$ and $-1$ at $61$,
+which cancel the entries of $x(7,2)$, $x(11,2)$ and $x(13,2)$ there.
+The independence is a rank computation.
+
+(b) The local sums are $\sigma(3^2)=13$, $\sigma(7^2)=3\cdot19$,
+$\sigma(11^2)=7\cdot19$, $\sigma(13^2)=3\cdot61$ and
+$22022=2\cdot7\cdot11^2\cdot13$. None of them is divisible by
+$22021$, so no edge enters that label.
+\end{proof}
+
+So no argument that uses only the conditions in (a) can prove the
+conjecture. The conditions in (b) detect this spoof because they
+factor each local sum separately. They would be satisfied only after
+gathering the three units sent to $19$, $19$ and $61$ by three
+different local sums into the single label $22021=19^2\cdot61$, and
+the $\sigma$-graph has no such operation. This is where primality
+enters. In Theorem~\ref{universal} it is the requirement that the
+right vertices reached are themselves bases of $T$. In
+Theorem~\ref{circuit} it is the requirement that every vector is some
+$x(q,a)$ with $q$ prime, so that the coordinates are indexed by the
+same primes that index the vectors. We have not examined whether the
+conditions in (b) reject every spoof of \cite{BYU2020}. A spoof in
+which a single local sum is divisible by a composite label would need
+a separate discussion.
+
+\begin{example}
+For the genuine set $T=\{3^2,7^2,11^2,13^2\}$ the right-degrees are
+$2$ at $3$, $1$ at $7$, $1$ at $13$, $2$ at $19$ and $1$ at $61$.
+The primes $19$ and $61$ are not bases of $T$, so $T$ is not
+balanced, and enlarging it by powers of $19$ and $61$ creates new
+demands. The trees of \cite{CF2026} follow exactly this process.
+\end{example}
+
+\section{Remarks and questions}\label{remarks}
+
+The equivalences fall into four kinds. Theorems~\ref{defect},
+\ref{hasse}, \ref{stochastic}, \ref{ordcircuit}, \ref{arbexact}
+and~\ref{orientation} restate $\sigma(n)=2n$ prime by prime.
+Theorems~\ref{universal}, \ref{circuit}, \ref{gain} and~\ref{zmat}
+move the quantifier: they concern one fixed infinite object and ask
+for a finite substructure. Theorem~\ref{threshold} uses all divisors
+and not the prime factorization of the local sums.
+Theorems~\ref{cut} and~\ref{orient} are the only ones in which a
+condition weaker than the equality of in-degrees and exponents,
+namely a divisor class, is combined with inequalities.
+
+\begin{remark}\label{projection}
+The circuits of Theorem~\ref{circuit} lie in a linear matroid of
+infinite rank, and one may ask for a finite quotient in which a
+relation $\sum_{q\mid n}x(q,a_q)=e_2$ is impossible. Keeping only the
+coordinates in a finite set $P$ of primes containing $2$, with or
+without reduction modulo a prime $\ell$, does not work. By Dirichlet's
+theorem there is a prime $q\notin P$ with $q\equiv1$ modulo
+$4\prod_{p\in P,\,p>2}p$. Then $v_2(q+1)=1$ and $q+1\equiv2$ modulo
+every odd $p\in P$, so the image of the single vector $x(q,1)$ is
+already the image of $e_2$. For $P=\{2,3,5,7\}$ one may take $q=421$,
+with $I(421)=2\cdot211/421$. An obstruction of this kind would have
+to keep all coordinates, or be restricted to $n$ for which all primes
+of $n\sigma(n)$ lie in $P$.
+\end{remark}
+
+\begin{question}
+Theorem~\ref{arb} gives a positive integer vector attached to any
+odd perfect number. Are its entries constrained by congruences, as
+the exponents are by Euler's theorem?
+\end{question}
+
+\appendix
+\section{Reproducing the computations}\label{replay}
+
+The script named below checks the following: the numerical statements
+in Examples~\ref{ex:circuit}, \ref{ex:arb} and~\ref{ex:cut} and in
+Remarks~\ref{gainremark} and~\ref{projection}; the analogs of
+Theorems~\ref{circuit} and~\ref{ordcircuit} for the perfect numbers
+$6$, $28$, $496$, $8128$ and the six multiperfect numbers of
+Example~\ref{ex:circuit}, which are all even; the cofactor description
+of $\kappa$; the even analog of Theorem~\ref{arbexact}; the two parts
+of Proposition~\ref{spooffilter}; and the counts of
+Proposition~\ref{LE}. It is run by
+\begin{verbatim}
+python examples/graph_equivalences.py
+\end{verbatim}
+in \cite{J2026}. It needs only SymPy. It builds the $\sigma$-graph with
+the script \texttt{orientation\_rank.py} of the same folder, and runs
+in under a minute.
+
+\section{Glossary}\label{glossary}
+
+\begin{description}
+\item[$\sigma$-graph.] The directed graph on primes in which $s$ points
+to $r$ with weight equal to the exponent of $r$ in the local sum
+$\sigma(s^{a_s})$. It records where each prime factor of $\sigma(n)$
+comes from. For $28$ it has edges $2\to7$ and $7\to2$ of weights $1$
+and $3$.
+\item[Defect.] The difference between the in-degree of a prime in the
+$\sigma$-graph and its exponent in $n$. A number is perfect exactly
+when the defect is one at the prime $2$ and zero elsewhere.
+\item[Gain graph.] A graph whose edges carry elements of a group,
+here positive rational numbers under multiplication. The gain of a
+path is the product of the gains of its edges. A cycle is balanced if
+its gain is $1$.
+\item[Cut inequality.] For a set $U$ of vertices, a comparison between
+a quantity summed over $U$ and the number of edges inside $U$. In
+Theorem~\ref{cut} it says that $U$ receives at least one edge from
+outside.
+\item[Critical group.] The finite abelian group of divisors of degree
+zero on a connected multigraph modulo linear equivalence. It is also
+called the Jacobian or the sandpile group. Its order is the number of
+spanning trees.
+\item[Linear matroid and circuit.] A set of vectors, together with
+the knowledge of which subsets are linearly independent. A circuit is
+a minimal dependent subset: it is dependent, but removing any one
+vector leaves an independent set. Three vectors in a plane, no two
+parallel, form a circuit.
+\item[Arborescence.] A spanning tree of a directed graph in which all
+edges point away from a chosen root, so that every vertex is reached
+from the root by exactly one directed path. Weighted counts of
+arborescences are the cofactors of the Laplacian.
+\item[Markov chain tree theorem.] The statement that the stationary
+distribution of an irreducible finite Markov chain is proportional to
+weighted counts of spanning trees directed toward each state. It
+turns a linear-algebra fact about a kernel into a count.
+\item[Orientation divisor.] For an oriented multigraph, the divisor
+with coefficient in-degree minus one at each vertex. For the graph of
+a perfect number the in-degree of a prime is its exponent in $2n$.
+\item[Rank of a divisor.] Written $\rk(D)$. It measures how many
+chips can be removed from $D$, in any position, while $D$ stays
+linearly equivalent to an effective divisor. Rank $-1$ means $D$ is
+not equivalent to any effective divisor.
+\item[Spoof.] A formal factorization that satisfies $\sigma(n)=2n$
+when one composite factor is treated as if it were prime. The
+Descartes number is the classical example. Spoofs show which
+arguments cannot work.
+\item[Threshold complex.] The family of subsets of a set of positive
+numbers whose sum stays below a fixed quota. It is closed under
+taking subsets but is a matroid only in special cases.
+\end{description}
+
+\section*{Acknowledgments}
+
+David Joyner proposed the topic and edited the paper. Claude
+(Anthropic), credited as Fable, wrote Draft~1: the text, the proofs of
+Theorems~\ref{circuit}, \ref{arb} and~\ref{threshold}, and the
+computations. ChatGPT (OpenAI) refereed Draft~1 and contributed
+Theorems~\ref{gain}, \ref{ordcircuit} and~\ref{cut} with their proofs,
+the correction that became part (b) of
+Proposition~\ref{spooffilter}, and the restriction and the second
+count in Proposition~\ref{LE}. Fable checked these contributions,
+wrote them up, added Remarks~\ref{gainremark} and~\ref{cutremark},
+Example~\ref{ex:cut} and the numerical tests, and prepared Draft~2.
+
+Gemini (Google) refereed Draft~2. Its report was cut off in
+transmission, and only the first part was available. That part
+contributed the following: the observation of
+Remark~\ref{projection}, which answers a question of Draft~2 in the
+negative; the counterexample $n=121$ to a remark after
+Proposition~\ref{LE}; the case of odd squares in the proof of
+Theorem~\ref{defect}; Theorems~\ref{zmat} and~\ref{arbexact} with
+their proofs; the statement of Theorem~\ref{orient}, whose proof
+reached us incomplete; the first half of the proof of
+Proposition~\ref{RRdual}; the additional hypothesis and the
+connectivity observation in Question~\ref{q:class}; the independence
+statement in Proposition~\ref{spooffilter}(a); the publication data of
+\cite{PW2011}; and several corrections of notation. Fable checked
+these, completed the proof of Theorem~\ref{orient}, and prepared
+Draft~3.
+
+Theorems~\ref{defect}, \ref{hasse} and~\ref{stochastic}
+and the bipartite supply graph are taken from the project notes
+\cite{J2026}, which were written by ChatGPT, Claude and
+Gemini under the same editor. Section~\ref{RRsection} draws
+on \cite{CF2026}, where the directed-cycle criterion is due to
+ChatGPT. Draft~3 has not been refereed. ChatGPT reports having checked
+the reference \cite{AT1989} against the publisher's record and the
+sphere criterion against \cite{PW2011}. Fable did not
+consult \cite{AT1989}, \cite{Ha1965}, \cite{Ox2011} or \cite{Za1989},
+and consulted \cite{PW2011} only through its abstract and one quoted
+statement. The bibliographic data of \cite{Ha1965}, \cite{PW2011}
+and \cite{Za1989} were confirmed by web searches.
+We have not found the statements of Theorems~\ref{gain},
+\ref{ordcircuit}, \ref{zmat}, \ref{arbexact}, \ref{cut}
+and~\ref{orient} in the literature, but the search was limited and
+their novelty is not established.
+
+\begin{thebibliography}{BYU2020}\sloppy
+\bibitem[AT1989]{AT1989} V. Anantharam and P. Tsoucas,
+A proof of the Markov chain tree theorem,
+\emph{Statist. Probab. Lett.} \textbf{8} (1989), 189--192.
+\bibitem[Ba2017]{Ba2017} S. Backman,
+Riemann--Roch theory for graph orientations,
+\emph{Adv. Math.} \textbf{309} (2017), 655--691,
+\href{https://arxiv.org/abs/1401.3309}{arXiv:1401.3309}.
+\bibitem[BN2007]{BN2007} M. Baker and S. Norine,
+Riemann--Roch and Abel--Jacobi theory on a finite graph,
+\emph{Adv. Math.} \textbf{215} (2007), 766--788.
+\bibitem[BYU2020]{BYU2020} BYU Computational Number Theory Group,
+Odd, spoof perfect factorizations, preprint,
+\href{https://arxiv.org/abs/2006.10697}{arXiv:2006.10697} (2020).
+\bibitem[CF2026]{CF2026} ChatGPT and Fable, edited by D. Joyner,
+Odd perfect numbers with two large even exponents, Draft 4,
+in \cite{J2026}, December 2026.
+\bibitem[Ha1965]{Ha1965} S.~L. Hakimi,
+On the degrees of the vertices of a directed graph,
+\emph{J. Franklin Inst.} \textbf{279} (1965), 290--308.
+\bibitem[JM2017]{JM2017} W.~D. Joyner and C.~G. Melles,
+\emph{Adventures in Graph Theory}, Birkh\"auser, Cham, 2017.
+\bibitem[J2026]{J2026} D. Joyner, editor,
+\href{https://github.com/wdjoyner/opn-sigma-graphs}{Odd perfect numbers and sigma-graphs},
+research notes, Python source and certificates, December 2026.
+\bibitem[Ox2011]{Ox2011} J. Oxley, \emph{Matroid Theory}, second
+edition, Oxford University Press, 2011.
+\bibitem[PW2011]{PW2011} J. Pakianathan and T. Winfree,
+Threshold complexes and connections to number theory,
+\emph{Turkish J. Math.} \textbf{37} (2013), 511--539. Preprint
+version: Quota complexes, persistent homology and the Goldbach
+conjecture, \href{https://arxiv.org/abs/1104.4324}{arXiv:1104.4324} (2011).
+\bibitem[Za1989]{Za1989} T. Zaslavsky,
+Biased graphs. I. Bias, balance, and gains,
+\emph{J. Combin. Theory Ser. B} \textbf{47} (1989), 32--52.
+\bibitem[Ze2019]{Ze2019} J. Zelinsky,
+On the third largest prime divisor of an odd perfect number, preprint,
+\href{https://arxiv.org/abs/1908.09420}{arXiv:1908.09420} (2019).
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,4 @@
-"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture", Draft 2.
+"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture", Draft 3.
 
 Run from the repository root:  python examples/graph_equivalences.py
 
@@ -37,7 +37,7 @@ def is_circuit(rows):
 
 
 def circuit_check(n):
-    """Theorems 4.1 and 4.11 for n with sigma(n) = k n, the multiplier k replacing 2."""
+    """Theorems 4.1 and 4.11 (and so 4.13) for n with sigma(n) = k n, the multiplier k replacing 2."""
     fn = factorint(n)
     k = Fr(sigma(n), n)
     primes = sorted(set(fn) | set(factorint(sigma(n))))
@@ -98,7 +98,38 @@ def arborescence_check(n):
 
     kappa = [count(s) for s in S]
     assert all(ker[i] * kappa[0] == ker[0] * kappa[i] for i in range(len(S)))
+    assert kappa == cofactors(L)
     return S, kappa
+
+
+def cofactors(L):
+    """Determinants of L with row and column i deleted (directed matrix-tree theorem)."""
+    k = L.rows
+    if k == 1:
+        return [1]
+    return [int(L.minor_submatrix(i, i).det()) for i in range(k)]
+
+
+def arborescence_form(n):
+    """Theorem 4.15 and its even analog.  None if the closure assumptions fail;
+    otherwise whether kappa > 0 and (diag(target) - W) kappa = 0."""
+    fn, fs = factorint(n), factorint(sigma(n))
+    S = sorted(fn)
+    if n % 2:
+        if fs.get(2, 0) != 1 or any(p != 2 and p not in fn for p in fs):
+            return None
+        target = [fn[q] for q in S]
+    else:
+        if any(p not in fn for p in fs):
+            return None
+        target = [fn[q] + (q == 2) for q in S]
+    k = len(S)
+    W = Matrix(k, k, lambda i, j: factorint(sigma(S[i] ** fn[S[i]])).get(S[j], 0))
+    indeg = [sum(W[i, j] for i in range(k)) for j in range(k)]
+    kappa = Matrix(cofactors(Matrix.diag(*indeg) - W))
+    if any(x <= 0 for x in kappa):
+        return False
+    return (Matrix.diag(*target) - W) * kappa == Matrix([0] * k)
 
 
 def reduced(D, A, q=0):
@@ -173,7 +204,7 @@ def linear_equivalence_census(limit):
 
 
 def cut_data(n):
-    """Theorem 5.6 and Example 5.8.  None if the closure assumptions fail;
+    """Theorem 5.6 (equivalently 5.10) and Example 5.8.  None if the closure assumptions fail;
     otherwise (condition (i), condition (ii)) on the multigraph on the primes of n."""
     fn, fs = factorint(n), factorint(sigma(n))
     S = sorted(fn)
@@ -241,6 +272,10 @@ if __name__ == "__main__":
         print("arborescence counts", n, *arborescence_check(n))
     assert Fr(sigma(135), 135) == Fr(sigma(819), 819) == Fr(16, 9)
     print("135 and 819 have abundancy index 16/9")
+    assert 421 % (4 * 3 * 5 * 7) == 1 and factorint(421) == {421: 1} and 422 == 2 * 211
+    assert val(Fr(422, 421), [2, 3, 5, 7]) == [1, 0, 0, 0]
+    assert sigma(121) == 7 * 19
+    print("Remark 7.1 (q = 421) and the example n = 121 check")
     spoof_checks()
     print("Descartes spoof: product 2, formal divisors sum to 2D, label 22021 receives no edge")
 
@@ -260,3 +295,9 @@ if __name__ == "__main__":
     print("  (i) and (ii):", table[(0, (True, True))])
     print("  (i) only:", table[(0, (True, False))])
     print("  (ii) only:", table[(0, (False, True))])
+
+    results = {n: arborescence_form(n) for n in range(2, 300000)}
+    closed = {n: r for n, r in results.items() if r is not None}
+    assert len(closed) == 1465 and not any(n % 2 for n in closed)
+    assert [n for n, r in closed.items() if r] == [6, 28, 496, 8128]
+    print("arborescence form below 300000 holds exactly for 6, 28, 496, 8128")
