@@ -1,4 +1,4 @@
-"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture", Draft 3.
+"""Checks for "Graph-theoretical equivalences to the odd perfect number conjecture", Draft 4.
 
 Run from the repository root:  python examples/graph_equivalences.py
 
@@ -8,6 +8,7 @@ import itertools
 import os
 import sys
 from fractions import Fraction as Fr
+from math import lcm
 
 from sympy import Matrix, divisor_sigma, factorint
 
@@ -37,7 +38,7 @@ def is_circuit(rows):
 
 
 def circuit_check(n):
-    """Theorems 4.1 and 4.11 (and so 4.13) for n with sigma(n) = k n, the multiplier k replacing 2."""
+    """Valuation and enlarged circuit forms (and so the fixed matroid form) for n with sigma(n) = k n, the multiplier k replacing 2."""
     fn = factorint(n)
     k = Fr(sigma(n), n)
     primes = sorted(set(fn) | set(factorint(sigma(n))))
@@ -55,7 +56,7 @@ def circuit_check(n):
 
 
 def enlarged_circuit_fails(n):
-    """Theorem 4.11 for a number that is not perfect: the enlarged vectors are independent."""
+    """Enlarged circuit form for a number that is not perfect: the enlarged vectors are independent."""
     fn = factorint(n)
     primes = sorted(set(fn) | set(factorint(sigma(n))) | {2})
     X = [val(Fr(sigma(q**a), q**a), primes) for q, a in sorted(fn.items())]
@@ -69,7 +70,7 @@ def enlarged_circuit_fails(n):
 
 
 def arborescence_check(n):
-    """Theorem 4.4: the kernel of diag(in-degree) - W is spanned by arborescence counts."""
+    """Arborescence kernel: the kernel of diag(in-degree) - W is spanned by arborescence counts."""
     fn = factorint(n)
     S = sorted(fn)
     W = {(s, r): factorint(sigma(s**fn[s])).get(r, 0) for s in S for r in S}
@@ -111,7 +112,7 @@ def cofactors(L):
 
 
 def arborescence_form(n):
-    """Theorem 4.15 and its even analog.  None if the closure assumptions fail;
+    """Arborescence equivalence and its even analog.  None if the closure assumptions fail;
     otherwise whether kappa > 0 and (diag(target) - W) kappa = 0."""
     fn, fs = factorint(n), factorint(sigma(n))
     S = sorted(fn)
@@ -190,7 +191,7 @@ def principal(diff, A):
 
 
 def linear_equivalence_census(limit):
-    """Proposition 5.4: n whose orientation divisor is equivalent to A(n)."""
+    """Linear equivalence census: n whose orientation divisor is equivalent to A(n)."""
     connected, disconnected = [], []
     for n in range(2, limit):
         V, A, indeg, _ = setup(n)
@@ -204,7 +205,7 @@ def linear_equivalence_census(limit):
 
 
 def cut_data(n):
-    """Theorem 5.6 (equivalently 5.10) and Example 5.8.  None if the closure assumptions fail;
+    """Cut and orientation forms and numerical example.  None if the closure assumptions fail;
     otherwise (condition (i), condition (ii)) on the multigraph on the primes of n."""
     fn, fs = factorint(n), factorint(sigma(n))
     S = sorted(fn)
@@ -239,7 +240,7 @@ def cut_census(limit):
 
 
 def spoof_checks():
-    """Proposition 6.1 for the Descartes spoof."""
+    """Spoof filter for the Descartes spoof."""
     labels = {3: 2, 7: 2, 11: 2, 13: 2, 22021: 1}
     local = {q: (22022 if q == 22021 else q * q + q + 1) for q in labels}
     D = 3**2 * 7**2 * 11**2 * 13**2 * 22021
@@ -255,6 +256,8 @@ def spoof_checks():
     primes = [2, 3, 7, 11, 13, 19, 61]
     vectors = [val(Fr(local[q], q**a), primes) for q, a in labels.items()]
     assert [sum(c) for c in zip(*vectors)] == [1, 0, 0, 0, 0, 0, 0]
+    assert Matrix(vectors).rank() == 5
+    assert is_circuit(vectors + [[1, 0, 0, 0, 0, 0, 0]])
     received = {}
     for q in labels:
         assert local[q] % 22021
@@ -263,11 +266,30 @@ def spoof_checks():
     assert received == {2: 1, 3: 2, 7: 2, 11: 2, 13: 2, 19: 2, 61: 1}
 
 
+def gain_rank_and_class_order_checks():
+    """Exact checks of the new rank formula and class-order example."""
+    gains = [Fr(1), Fr(40, 27), Fr(6, 5), Fr(1, 2)]
+    A = Matrix([val(g, [2, 3, 5]) for g in gains]).T
+    B = Matrix([[-1, 0, 0, 1], [1, -1, 0, 0],
+                [0, 1, -1, 0], [0, 0, 1, -1]])
+    for k in range(1, 5):
+        for F in itertools.combinations(range(4), k):
+            a, b = A[:, list(F)], B[:, list(F)]
+            ker = b.nullspace()
+            gain_rank = (a * Matrix.hstack(*ker)).rank() if ker else 0
+            assert a.col_join(b).rank() == b.rank() + gain_rank
+    assert A * Matrix([1] * 4) == Matrix([3, -2, 0])
+    L, d = Matrix([[4]]), Matrix([1])
+    potential = L.inv() * d
+    assert potential == Matrix([Fr(1, 4)])
+    assert lcm(*(int(x.q) for x in potential)) == 4
+
+
 if __name__ == "__main__":
     for n in TEN:
         circuit_check(n)
     assert all(enlarged_circuit_fails(n) for n in range(3, 2000, 2))
-    print("circuit forms (Theorems 4.1, 4.11) hold for ten perfect and multiperfect numbers")
+    print("valuation and enlarged circuit forms hold for ten perfect and multiperfect numbers")
     for n in (28, 120, 672, 30240):
         print("arborescence counts", n, *arborescence_check(n))
     assert Fr(sigma(135), 135) == Fr(sigma(819), 819) == Fr(16, 9)
@@ -275,7 +297,9 @@ if __name__ == "__main__":
     assert 421 % (4 * 3 * 5 * 7) == 1 and factorint(421) == {421: 1} and 422 == 2 * 211
     assert val(Fr(422, 421), [2, 3, 5, 7]) == [1, 0, 0, 0]
     assert sigma(121) == 7 * 19
-    print("Remark 7.1 (q = 421) and the example n = 121 check")
+    print("Finite-coordinate example (q = 421) and the example n = 121 check")
+    gain_rank_and_class_order_checks()
+    print("gain-cycle rank formula and class-order example check")
     spoof_checks()
     print("Descartes spoof: product 2, formal divisors sum to 2D, label 22021 receives no edge")
 
