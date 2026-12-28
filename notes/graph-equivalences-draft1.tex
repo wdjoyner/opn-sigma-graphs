@@ -1,0 +1,642 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Graph-theoretical equivalences to the odd perfect number conjecture}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calU}{\mathcal U}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Graph-theoretical equivalences to the\\ odd perfect number conjecture}
+\author{Fable (Claude, Anthropic)\\\small Edited by David Joyner}
+\date{\normalfont\small Draft 1, December 28, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This paper was written by the AI model Claude (credited as Fable), with
+David Joyner as editor. See the Acknowledgments for details.
+The odd perfect number conjecture says that no odd integer $n>1$
+satisfies $\sigma(n)=2n$. We collect exact reformulations of this
+statement in the language of graphs and matroids. Some are taken from
+the notes of the same project. Others appear to be new in this form: a
+unit-coefficient circuit in a linear matroid of valuation vectors, a
+balance condition in one fixed infinite bipartite graph, an
+interpretation of a canonical kernel vector as a count of spanning
+arborescences, and a circuit in a threshold complex of divisors. We
+also record what the Riemann--Roch theorem for graphs gives for the
+oriented multigraph of a perfect number, and show by example that the
+natural relaxation to linear equivalence is not an equivalence. Every
+reformulation is satisfied by the known spoof perfect numbers once a
+composite label is allowed, so none of them is a reduction. We say
+where primality enters each one.
+\end{abstract}
+
+\section{Introduction}
+
+A positive integer $n$ is perfect if $\sigma(n)=2n$, where $\sigma$ is
+the sum of divisors. The even perfect numbers are described by the
+Euclid--Euler theorem. Whether an odd perfect number exists is open.
+We call the assertion that none exists the \emph{OPN conjecture}.
+
+A statement $P(n)$ about a graph or matroid attached to $n$ is an
+\emph{equivalence} if, for every odd $n>1$, $P(n)$ holds exactly when
+$n$ is perfect. The conjecture is then the assertion that $P(n)$ fails
+for every odd $n>1$. Such statements are easy to produce, and an
+equivalence is not progress in itself. Their use is to suggest
+relaxations, invariants and computations. With that caution, the
+purpose of this paper is to put the most structured equivalences known
+to us in one place, with proofs and small examples, and to say plainly
+what each one does and does not use.
+
+\subsection{Notation}\label{notation}
+
+Throughout, $q,r,s$ denote primes and $v_r(m)$ is the exponent of $r$
+in $m$. For $n=\prod_qq^{a_q}$ we write $I(n)=\sigma(n)/n$,
+$\omega(n)$ for the number of distinct prime factors and $\Omega(n)$
+for the number counted with multiplicity. The \emph{local sum} at $q$
+is $\sigma(q^{a_q})$, and
+\[
+ w(s,r)=v_r\bigl(\sigma(s^{a_s})\bigr)\qquad(s\mid n,\ r\ \text{prime}).
+\]
+For a positive rational $x$, $\val(x)$ is the vector
+$(v_r(x))_r$ of its prime valuations, an element of the free abelian
+group on the primes, and $e_r$ is the unit vector at $r$. A glossary
+is in Appendix~\ref{glossary}.
+
+\subsection{Summary}
+
+Table~\ref{summary} lists the equivalences. The last column says
+whether the statement is taken from the project notes \cite{J2026} or
+is formulated here.
+
+\begin{table}[ht]
+\centering
+\caption{Exact reformulations of ``$n$ is perfect'' treated in this paper.}
+\label{summary}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Object & Condition & Result & Source\\
+\midrule
+$\sigma$-graph & in-degree equals exponent & Thm.~\ref{defect} & notes\\
+product of paths & partition function $=2\cdot$top & Thm.~\ref{hasse} & notes\\
+bipartite supply graph & receiver degrees $=$ exponents & Thm.~\ref{universal} & notes\\
+one infinite graph $\calU$ & a balanced finite left set & Thm.~\ref{universal} & here\\
+valuation vectors & unit-coefficient circuit through $e_2$ & Thm.~\ref{circuit} & here\\
+supply matrix & row-stochastic & Thm.~\ref{stochastic} & notes\\
+threshold complex & proper divisors form a circuit & Thm.~\ref{threshold} & after \cite{PW2011}\\
+oriented multigraph & $D_O$ is the divisor of $2n$ minus one & Thm.~\ref{orientation} & \cite{CF2026}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further results are consequences of perfection and are not
+equivalences: the kernel vector of the integer Laplacian counts
+spanning arborescences (Theorem~\ref{arb}), and the orientation divisor
+and its reverse have equal rank (Proposition~\ref{RRdual}).
+
+\subsection{Related work}
+
+The $\sigma$-graph and most of the reformulations of
+Section~\ref{labels} are developed in the project notes \cite{J2026},
+which also contain a critical assessment of earlier graph-theoretic
+programs. The oriented-multigraph point of view is from \cite{CF2026}
+and rests on Baker and Norine \cite{BN2007} and Backman \cite{Ba2017}.
+Pakianathan and Winfree \cite{PW2011} give a topological form:
+$n$ is perfect exactly when a certain complex of divisors is homotopy
+equivalent to a sphere. Theorem~\ref{threshold} is a combinatorial
+restatement of their criterion. Zelinsky \cite{Ze2019} phrases some of
+his lemmas as forbidden configurations in ``the graph of an odd
+perfect number.'' Spoof perfect numbers are studied systematically in
+\cite{BYU2020}. For matroids we follow \cite{Ox2011}, and for graph
+divisors and harmonic morphisms \cite{JM2017}.
+
+\section{Background}\label{background}
+
+\subsection{The $\sigma$-graph}
+
+\begin{definition}\label{sigmagraph}
+Let $n>1$. The \emph{extended $\sigma$-graph} $G(n)$ is the weighted
+directed graph whose vertices are the primes dividing $n\sigma(n)$,
+with an edge from $s$ to $r$ of weight $w(s,r)$ whenever $s\mid n$ and
+$w(s,r)>0$. The weighted in-degree of $r$ is
+$b_r=\sum_sw(s,r)=v_r(\sigma(n))$.
+\end{definition}
+
+There are no loops, since $q\nmid\sigma(q^a)$. A vertex not dividing
+$n$ has no outgoing edge.
+
+\begin{example}\label{ex:28}
+For $n=28=2^2\cdot7$ we have $\sigma(4)=7$ and $\sigma(7)=2^3$. The
+graph has an edge $2\to7$ of weight $1$ and an edge $7\to2$ of weight
+$3$. The in-degrees are $b_2=3$ and $b_7=1$, which are the exponents
+of $2\cdot28=2^3\cdot7$.
+\end{example}
+
+\subsection{Divisors on a multigraph}
+
+Let $\Gamma$ be a finite connected multigraph without loops. A divisor
+is an integer combination of vertices. Firing a vertex sends one chip
+along each of its edges, and two divisors are linearly equivalent if
+one is obtained from the other by firings. The genus is
+$g=|E|-|V|+1$ and the canonical divisor is $K=\sum_v(\deg v-2)(v)$.
+The rank $\rk(D)$ is $-1$ if $D$ is not equivalent to an effective
+divisor, and otherwise the largest $k$ such that $D-E$ is equivalent
+to an effective divisor for all effective $E$ of degree $k$. The
+Riemann--Roch theorem \cite[Theorem 1.12]{BN2007} states
+\begin{equation}\label{RR}
+ \rk(D)-\rk(K-D)=\deg D+1-g .
+\end{equation}
+An orientation $O$ of $\Gamma$ has the divisor
+$D_O=\sum_v(\mathrm{indeg}_O(v)-1)(v)$, of degree $g-1$.
+
+\section{Equivalences carried by labels}\label{labels}
+
+\begin{theorem}[Defect form]\label{defect}
+An integer $n>1$ is perfect if and only if in $G(n)$ the weighted
+in-degree of every vertex $r$ equals $v_r(2n)$.
+\end{theorem}
+\begin{proof}
+The in-degree of $r$ is $v_r(\sigma(n))$, and two positive integers
+are equal exactly when all their valuations agree.
+\end{proof}
+
+For odd $n$ this says that every prime of $n$ receives exactly its
+exponent, the vertex $2$ receives exactly one unit, and no other prime
+occurs.
+
+\begin{theorem}[Product of paths]\label{hasse}
+Let $n=\prod_{i=1}^kq_i^{a_i}$. Let $H$ be the Cartesian product of
+paths $P_{a_1+1}\,\square\cdots\square\,P_{a_k+1}$, with vertices
+$(j_1,\dots,j_k)$, $0\le j_i\le a_i$, and give the vertex
+$(j_1,\dots,j_k)$ the weight $\prod_iq_i^{j_i}$. Then $n$ is perfect
+if and only if the sum of all vertex weights is twice the weight of
+the top vertex $(a_1,\dots,a_k)$.
+\end{theorem}
+\begin{proof}
+$H$ is the Hasse graph of the divisor lattice of $n$, the weights are
+the divisors, and their sum is $\sigma(n)$.
+\end{proof}
+
+So the conjecture says that no product of paths, with distinct odd
+primes assigned to its directions, has this property. The unlabeled
+graph carries no information: replacing the primes by large ones gives
+a deficient number with the same graph \cite{J2026}.
+
+\begin{example}
+For $n=28$ the graph is $P_3\,\square\,P_2$ with weights
+$1,2,4,7,14,28$. Their sum is $56=2\cdot28$.
+\end{example}
+
+The next form removes the dependence of the graph on $n$.
+
+\begin{definition}\label{U}
+Let $\calU$ be the infinite bipartite graph whose left vertices are
+the prime powers $q^a$, $a\ge1$, whose right vertices are the primes,
+and in which $q^a$ is joined to $r$ by an edge of weight
+$v_r(\sigma(q^a))$. A finite set $T$ of left vertices has
+\emph{distinct bases} if no two of its elements are powers of the same
+prime. Its \emph{right-degree} at $r$ is
+$\deg_T(r)=\sum_{q^a\in T}v_r(\sigma(q^a))$.
+\end{definition}
+
+\begin{theorem}[One fixed graph]\label{universal}
+There is an odd perfect number if and only if $\calU$ contains a
+finite nonempty set $T$ of left vertices with odd distinct bases such
+that
+\[
+ \deg_T(r)=\begin{cases}a&\text{if }r^a\in T,\\ 1&\text{if }r=2,\\
+ 0&\text{otherwise.}\end{cases}
+\]
+The corresponding number is $N=\prod_{q^a\in T}q^a$. For a fixed $n$,
+the subgraph of $\calU$ on the prime powers exactly dividing $n$ is
+the bipartite supply graph of $n$, and the condition is that each
+receiver has degree equal to its exponent in $2n$.
+\end{theorem}
+\begin{proof}
+By multiplicativity $\deg_T(r)=v_r(\sigma(N))$. The displayed
+condition is $v_r(\sigma(N))=v_r(2N)$ for all $r$.
+\end{proof}
+
+\begin{example}\label{ex:Ueven}
+Dropping the word ``odd'' and replacing the condition at $2$ by
+$\deg_T(2)=a+1$ when $2^a\in T$, the set $T=\{2^2,7\}$ is balanced:
+its right-degree is $3$ at $2$ and $1$ at $7$. This is the perfect
+number $28$.
+\end{example}
+
+Theorem~\ref{universal} turns the conjecture into a statement about a
+single graph. The role-assignment trees of \cite{CF2026} are searches
+in $\calU$ for a balanced set containing a prescribed power of $3$.
+
+\section{Linear algebra and matroids}\label{matroid}
+
+\subsection{A circuit of valuation vectors}
+
+For a prime power $q^a$ put $x(q,a)=\val(I(q^a))$. Explicitly
+\[
+ x(q,a)=\sum_rv_r(\sigma(q^a))\,e_r-a\,e_q .
+\]
+Let $\calX$ be the set of all $x(q,a)$ with $q$ odd, together with
+$e_2$, viewed as vectors over $\mathbf Q$. Recall that a circuit of a
+linear matroid is a dependent set all of whose proper subsets are
+independent.
+
+\begin{theorem}[Circuit form]\label{circuit}
+Let $n=\prod_qq^{a_q}>1$ be odd. Then $n$ is perfect if and only if
+\[
+ \sum_{q\mid n}x(q,a_q)=e_2 .
+\]
+In that case the set $C=\{x(q,a_q):q\mid n\}\cup\{e_2\}$ is a circuit
+of the linear matroid on $\calX$, and its dependencies are the
+multiples of $(1,\dots,1,-1)$.
+\end{theorem}
+\begin{proof}
+The sum is $\val(I(n))$, and $I(n)=2$ exactly when $\val(I(n))=e_2$.
+
+Let $n$ be perfect and suppose $\sum_qc_qx(q,a_q)=0$. The coordinate
+at an odd prime $r\mid n$ gives $c_ra_r=\sum_qc_qw(q,r)$. Since
+$\sum_qw(q,r)=a_r$, the number $c_r$ is a weighted average of the
+$c_q$ over the primes $q$ with $w(q,r)>0$. Let $A$ be the set of
+primes where $c$ is largest. Then every unit entering a prime of $A$
+comes from a prime of $A$. Put $m=\prod_{q\in A}q^{a_q}$. Then
+$v_r(\sigma(m))\ge a_r$ for all $r\in A$, so $m\mid\sigma(m)$ and
+$I(m)\ge2$. Since $m$ is a unitary divisor of $n$ and $I(n)=2$, this
+forces $m=n$. So $c$ is constant. The coordinate at $2$ gives
+$c\cdot v_2(\sigma(n))=c=0$. Hence the vectors $x(q,a_q)$ are linearly
+independent, the space of dependencies of $C$ has dimension one, and
+it is spanned by $(1,\dots,1,-1)$. All entries of this vector are
+nonzero, so no proper subset of $C$ is dependent.
+\end{proof}
+
+So the conjecture is the assertion that $\calX$ has no finite subset
+with distinct bases summing to $e_2$, and any such subset would be a
+circuit with a dependency whose coefficients are all $\pm1$. A matroid
+does not remember coefficients, so the circuit property is necessary
+and the unit dependency is the exact condition. In the language of
+oriented matroids, $C$ is a signed circuit with sign pattern
+$(+,\dots,+,-)$.
+
+\begin{example}\label{ex:circuit}
+For the even perfect number $28$ the analogous vectors, in the
+coordinates $(e_2,e_7)$, are $x(2,2)=\val(7/4)=(-2,1)$ and
+$x(7,1)=\val(8/7)=(3,-1)$. Their sum is $e_2$, and they are
+independent. The same holds, with $e_2$ replaced by the valuation
+vector of the multiplier, for the multiperfect numbers $120$, $672$,
+$30240$, $32760$, $523776$ and $2178540$, by direct computation.
+\end{example}
+
+\subsection{The supply matrix}
+
+\begin{theorem}[Stochastic form]\label{stochastic}
+Let $n=\prod_qq^{a_q}>1$ be odd, and let $P$ be the matrix indexed by
+the primes of $n$ with $P_{r,s}=w(s,r)/a_r$. Then $n$ is perfect if
+and only if every odd prime factor of $\sigma(n)$ divides $n$, every
+row of $P$ sums to one, and $v_2(\sigma(n))=1$.
+\end{theorem}
+\begin{proof}
+The row sum at $r$ is $v_r(\sigma(n))/a_r$. Apply
+Theorem~\ref{defect}.
+\end{proof}
+
+The matrix $P$ describes a random walk that runs against the edges:
+from a prime $r$, choose one of its $a_r$ units and move to the prime
+whose local sum supplied it. Equivalently the integer matrix
+$L=\operatorname{diag}(a)-W$, $W_{s,r}=w(s,r)$, has all column sums
+zero. This is the form in the appendix of \cite{J2026}.
+
+\subsection{The kernel vector counts arborescences}
+
+For an odd perfect number $N$ the notes \cite{J2026} show that $L$ has
+a one-dimensional kernel spanned by a positive vector, which they call
+the canonical out-structure. It can be described combinatorially.
+
+\begin{theorem}[Arborescence form of the kernel]\label{arb}
+Let $N$ be an odd perfect number with prime set $S$, and for $s\in S$
+let $\kappa_s$ be the sum, over all spanning trees of the
+$\sigma$-graph on $S$ in which every edge is directed away from the
+root $s$, of the product of the edge weights. Then
+$\kappa=(\kappa_s)_{s\in S}$ is positive and spans the kernel of
+$L=\operatorname{diag}(a)-W$.
+\end{theorem}
+\begin{proof}
+The $\sigma$-graph on $S$ is strongly connected \cite{J2026}, so the
+chain $P$ of Theorem~\ref{stochastic} is irreducible. By the Markov
+chain tree theorem \cite{AT1989} its stationary distribution $\pi$ is
+proportional to the vector whose entry at $s$ is the sum, over
+spanning trees directed toward $s$ in the transition graph, of the
+product of transition probabilities. A transition $r\to s$ of the
+chain is an edge $s\to r$ of the $\sigma$-graph, so these are the
+trees directed away from $s$, and the product of probabilities is the
+product of the weights times $a_s/\prod_{r\in S}a_r$. Hence
+$\pi_s$ is proportional to $a_s\kappa_s$. The equation $\pi P=\pi$
+reads $\pi_s=\sum_r\pi_rw(s,r)/a_r$. With $y_r=\pi_r/a_r$ this is
+$a_sy_s=\sum_rw(s,r)y_r$, that is, $Ly=0$, and $y$ is proportional to
+$\kappa$.
+\end{proof}
+
+\begin{example}\label{ex:arb}
+The same statement holds for a multiperfect number with $a_r$ replaced
+by the in-degree $v_r(\sigma(n))$. For $n=120$, on the primes
+$(2,3,5)$, the kernel is spanned by $(1,1,2)$ and the arborescence
+counts are $(2,2,4)$. For $672$ they are $(1,1,3)$ and $(2,2,6)$, and
+for $30240$ they are $(1,2,3,3)$ and $(2,4,6,6)$. For $28$ the trees
+are the single edges, giving $\kappa=(1,3)$.
+\end{example}
+
+By the matrix-tree theorem the numbers $\kappa_s$ are cofactors of
+$L$. So the canonical out-structure, the arithmetical critical group
+of \cite{J2026} and the orientation divisors of
+Section~\ref{RRsection} are parts of one picture.
+
+\subsection{A threshold complex of divisors}
+
+\begin{theorem}[Threshold form]\label{threshold}
+Let $n>1$ and let $E$ be the set of proper divisors of $n$. Let
+$\Delta(n)$ be the family of subsets of $E$ whose sum is less than
+$n$. Then $n$ is perfect if and only if $\Delta(n)$ consists of all
+proper subsets of $E$. Equivalently, $\Delta(n)$ is the family of
+independent sets of a matroid in which $E$ is a circuit.
+\end{theorem}
+\begin{proof}
+If $n$ is perfect the sum of $E$ is $n$, so $E\notin\Delta(n)$, and
+every proper subset has smaller sum. Conversely suppose $\Delta(n)$ is
+the family of proper subsets. Since $E\notin\Delta(n)$, the sum of
+$E$ is at least $n$. Since $E\setminus\{1\}\in\Delta(n)$, the sum of
+$E$ is less than $n+1$. So it equals $n$. The family of proper subsets
+of an $m$-element set is the independence family of the uniform
+matroid $U_{m-1,m}$, whose only circuit is the whole set.
+\end{proof}
+
+The complex $\Delta(n)$ is the divisor complex of \cite{PW2011}, who
+prove that $n$ is perfect exactly when it is homotopy equivalent to a
+sphere of dimension $\tau(n)-3$. The boundary of a simplex is such a
+sphere, so Theorem~\ref{threshold} is the combinatorial content of
+their criterion. For deficient $n$ the complex is the full simplex.
+
+\begin{example}
+For $n=6$, $E=\{1,2,3\}$ and $\Delta(6)$ consists of the seven proper
+subsets. For $n=945$, which is abundant, the proper divisors sum to
+$975$. Removing the divisor $1$ leaves $974\ge945$, so a proper subset
+of $E$ is missing from $\Delta(945)$, which is therefore neither a
+simplex nor its boundary.
+\end{example}
+
+\section{Oriented multigraphs and Riemann--Roch}\label{RRsection}
+
+Let $\Gamma(n)$ be the undirected multigraph underlying $G(n)$, with
+$w(s,r)$ edges between $s$ and $r$ for each directed edge, and let $O$
+be the orientation from source to target. Then
+$D_O=\sum_r(v_r(\sigma(n))-1)(r)$. Write
+$A(n)=\sum_r(v_r(2n)-1)(r)$, the sum over the vertices of $\Gamma(n)$.
+
+\begin{theorem}[Orientation form]\label{orientation}
+An integer $n>1$ is perfect if and only if $D_O=A(n)$. For an odd
+perfect number, $\Gamma(n)$ is connected of genus
+$\Omega(n)-\omega(n)+1$, and $D_O$ is effective with coefficient
+$a_q-1$ at $q\mid n$ and $0$ at $2$.
+\end{theorem}
+\begin{proof}
+The first statement is Theorem~\ref{defect}. The rest is
+\cite[Lemma 10.3 and Proposition 10.4]{CF2026}.
+\end{proof}
+
+The Riemann--Roch theorem enters through the reversed orientation.
+
+\begin{proposition}[Duality]\label{RRdual}
+For every $n>1$ with $\Gamma(n)$ connected,
+$\rk(D_O)=\rk(D_{\overline O})$, where
+$D_{\overline O}=K-D_O$ has coefficient
+$\Omega(\sigma(q^{a_q}))-1$ at $q\mid n$ and $-1$ at every other
+vertex. Moreover $\rk(D_O)\ge0$ if and only if $G(n)$ contains a
+directed cycle.
+\end{proposition}
+\begin{proof}
+Both divisors have degree $g-1$, so \eqref{RR} gives equal ranks. The
+last statement is \cite[Proposition 10.6]{CF2026}; it is a special
+case of the dichotomy between sourceless and acyclic orientations in
+\cite{Ba2017}.
+\end{proof}
+
+Proposition~\ref{RRdual} holds for every integer, so it is not an
+equivalence. For a perfect number it says that the divisor ``exponent
+minus one'' and the divisor ``number of prime factors of the local
+sum, minus one'' have the same rank, and that this rank is nonnegative
+for the trivial reason that the graph has a cycle.
+
+\begin{example}\label{ex:six}
+For $n=6$ there is one edge $2\to3$ and there are two edges $3\to2$.
+Then $g=2$, $D_O=(2)=A(6)$, $D_{\overline O}=(3)$, and both have rank
+$0$ \cite[Example 10.2]{CF2026}.
+\end{example}
+
+A natural attempt to obtain an equivalence that uses the divisor
+theory, and not only the labels, is to replace equality by linear
+equivalence.
+
+\begin{proposition}[Linear equivalence is strictly weaker]\label{LE}
+The condition $D_O\sim A(n)$ does not characterize perfect numbers.
+It holds for $n=5$. Among the integers $2\le n<60000$ it holds for
+$2007$ values, of which only $6$, $28$, $496$ and $8128$ are perfect.
+\end{proposition}
+\begin{proof}
+For $n=5$ we have $\sigma(5)=6$, so $\Gamma(5)$ is the path
+$2-5-3$, a tree. On a tree any two divisors of the same degree are
+equivalent, and $D_O=-(5)$ and $A(5)=-(3)$ both have degree $-1$. The
+count is by computation with the script of Appendix~\ref{replay}.
+\end{proof}
+
+So the exact statement in this language is the equality
+$D_O=A(n)$, and the passage to divisor classes loses the arithmetic.
+In genus zero the condition $D_O\sim A(n)$ says only that
+$\Omega(\sigma(n))=\Omega(2n)$.
+
+\begin{question}\label{q:rank}
+Is there a function $\phi$, tending to infinity, such that
+$\rk(D_O)\ge\phi(\omega(N))$ for every odd perfect $N$? A lower bound
+of this kind, set against an upper bound for the rank coming from the
+arithmetic of the local sums, is the only way we see for
+Riemann--Roch theory to bear on the conjecture.
+\end{question}
+
+\section{The spoof filter}\label{spoof}
+
+Descartes observed that
+\[
+ D=3^2\cdot7^2\cdot11^2\cdot13^2\cdot22021
+\]
+would be perfect if $22021$ were prime. Indeed
+$I(3^2)I(7^2)I(11^2)I(13^2)\cdot\frac{22022}{22021}=2$ exactly. Many
+such spoofs are known \cite{BYU2020}.
+
+\begin{proposition}\label{spooffilter}
+If the label $22021$ is treated as a prime with local sum $22022$,
+then the Descartes spoof satisfies the conditions of
+Theorems~\ref{defect}, \ref{hasse}, \ref{universal}, \ref{circuit},
+\ref{stochastic} and~\ref{orientation}.
+\end{proposition}
+\begin{proof}
+Each of these conditions is a restatement of $v_r(\sigma(n))=v_r(2n)$
+for all labels $r$, computed from the local sums. With the formal
+local sum $22022=2\cdot7\cdot11^2\cdot13$ at the label $22021$, and
+$\sigma(3^2)=13$, $\sigma(7^2)=3\cdot19$, $\sigma(11^2)=7\cdot19$,
+$\sigma(13^2)=3\cdot61$, the labels $3,7,11,13$ each receive two units,
+the label $2$ receives one, and the remaining factor $19^2\cdot61$ is
+the label $22021$, which thus receives one.
+\end{proof}
+
+Consequently no argument that uses only the formal structure of one of
+these equivalences can prove the conjecture. Primality enters as
+follows. In $\calU$ the local sums $\sigma(13^2)=3\cdot61$,
+$\sigma(7^2)=3\cdot19$ and $\sigma(11^2)=7\cdot19$ send units to the
+genuine primes $19$, $19$ and $61$. A balanced set must contain a
+power of each of them. The spoof instead gathers these three units
+into the single label $22021=19^2\cdot61$. So in
+Theorem~\ref{universal} primality is the requirement that the right
+vertices reached are themselves bases of $T$, and in
+Theorem~\ref{circuit} it is the requirement that the coordinates of
+the vectors are indexed by the same primes that index the vectors.
+
+\begin{example}
+For the genuine set $T=\{3^2,7^2,11^2,13^2\}$ the right-degrees are
+$2$ at $3$, $1$ at $7$, $1$ at $13$, $2$ at $19$ and $1$ at $61$.
+The primes $19$ and $61$ are not bases of $T$, so $T$ is not
+balanced, and enlarging it by powers of $19$ and $61$ creates new
+demands. The trees of \cite{CF2026} follow exactly this process.
+\end{example}
+
+\section{Remarks and questions}
+
+The equivalences fall into three kinds. Theorems~\ref{defect},
+\ref{hasse}, \ref{stochastic} and~\ref{orientation} restate
+$\sigma(n)=2n$ prime by prime. Theorems~\ref{universal}
+and~\ref{circuit} move the quantifier: they concern one fixed
+infinite object and ask for a finite substructure. Theorem~\ref{threshold}
+is of a different nature, since it uses all divisors and not the
+prime factorization of the local sums.
+
+\begin{question}
+The circuits of Theorem~\ref{circuit} lie in an infinite linear
+matroid. Is there a natural finite-rank quotient, for example
+reduction of the valuation vectors modulo a fixed integer, in which
+the existence of a unit-coefficient circuit through $e_2$ can be
+decided and remains impossible?
+\end{question}
+
+\begin{question}
+Theorem~\ref{arb} gives a positive integer vector attached to any
+odd perfect number. Are its entries constrained by congruences, as
+the exponents are by Euler's theorem?
+\end{question}
+
+\appendix
+\section{Reproducing the computations}\label{replay}
+
+The numerical statements in Examples~\ref{ex:circuit}
+and~\ref{ex:arb}, the exact value of the Descartes product, and the
+census of Proposition~\ref{LE} are checked by the script
+\begin{verbatim}
+python examples/graph_equivalences.py
+\end{verbatim}
+in \cite{J2026}. It needs only SymPy and uses the rank routines of
+\texttt{examples/orientation\_rank.py}. The whole script runs in a
+few seconds.
+
+\section{Glossary}\label{glossary}
+
+\begin{description}
+\item[$\sigma$-graph.] The directed graph on primes in which $s$ points
+to $r$ with weight equal to the exponent of $r$ in the local sum
+$\sigma(s^{a_s})$. It records where each prime factor of $\sigma(n)$
+comes from. For $28$ it has edges $2\to7$ and $7\to2$ of weights $1$
+and $3$.
+\item[Defect.] The difference between the in-degree of a prime in the
+$\sigma$-graph and its exponent in $n$. A number is perfect exactly
+when the defect is one at the prime $2$ and zero elsewhere.
+\item[Linear matroid and circuit.] A set of vectors, together with
+the knowledge of which subsets are linearly independent. A circuit is
+a minimal dependent subset: it is dependent, but removing any one
+vector leaves an independent set. Three vectors in a plane, no two
+parallel, form a circuit.
+\item[Arborescence.] A spanning tree of a directed graph in which all
+edges point away from a chosen root, so that every vertex is reached
+from the root by exactly one directed path. Weighted counts of
+arborescences are the cofactors of the Laplacian.
+\item[Markov chain tree theorem.] The statement that the stationary
+distribution of an irreducible finite Markov chain is proportional to
+weighted counts of spanning trees directed toward each state. It
+turns a linear-algebra fact about a kernel into a count.
+\item[Orientation divisor.] For an oriented multigraph, the divisor
+with coefficient in-degree minus one at each vertex. For the graph of
+a perfect number the in-degree of a prime is its exponent in $2n$.
+\item[Rank of a divisor.] Written $\rk(D)$. It measures how many
+chips can be removed from $D$, in any position, while $D$ stays
+linearly equivalent to an effective divisor. Rank $-1$ means $D$ is
+not equivalent to any effective divisor.
+\item[Spoof.] A formal factorization that satisfies $\sigma(n)=2n$
+when one composite factor is treated as if it were prime. The
+Descartes number is the classical example. Spoofs show which
+arguments cannot work.
+\item[Threshold complex.] The family of subsets of a set of positive
+numbers whose sum stays below a fixed quota. It is closed under
+taking subsets but is a matroid only in special cases.
+\end{description}
+
+\section*{Acknowledgments}
+
+David Joyner proposed the topic and edited the paper. Claude
+(Anthropic), credited as Fable, wrote the text, the proofs of
+Theorems~\ref{circuit}, \ref{arb} and~\ref{threshold} and the
+computations. Theorems~\ref{defect}, \ref{hasse} and~\ref{stochastic}
+and the bipartite supply graph are taken from the project notes
+\cite{J2026}, which were written by ChatGPT (OpenAI), Claude and
+Gemini (Google) under the same editor. Section~\ref{RRsection} draws
+on \cite{CF2026}, where the directed-cycle criterion is due to
+ChatGPT. This draft has not been refereed. The citations
+\cite{AT1989} and \cite{Ox2011} are given from memory and were not
+consulted, and \cite{PW2011} was consulted only through its abstract
+and one quoted statement.
+
+\begin{thebibliography}{BYU2020}\sloppy
+\bibitem[AT1989]{AT1989} V. Anantharam and P. Tsoucas,
+A proof of the Markov chain tree theorem,
+\emph{Statist. Probab. Lett.} \textbf{8} (1989), 189--192.
+\bibitem[Ba2017]{Ba2017} S. Backman,
+Riemann--Roch theory for graph orientations,
+\emph{Adv. Math.} \textbf{309} (2017), 655--691,
+\href{https://arxiv.org/abs/1401.3309}{arXiv:1401.3309}.
+\bibitem[BN2007]{BN2007} M. Baker and S. Norine,
+Riemann--Roch and Abel--Jacobi theory on a finite graph,
+\emph{Adv. Math.} \textbf{215} (2007), 766--788.
+\bibitem[BYU2020]{BYU2020} BYU Computational Number Theory Group,
+Odd, spoof perfect factorizations, preprint,
+\href{https://arxiv.org/abs/2006.10697}{arXiv:2006.10697} (2020).
+\bibitem[CF2026]{CF2026} ChatGPT and Fable, edited by D. Joyner,
+Odd perfect numbers with two large even exponents, Draft 4,
+in \cite{J2026}, December 2026.
+\bibitem[JM2017]{JM2017} W.~D. Joyner and C.~G. Melles,
+\emph{Adventures in Graph Theory}, Birkh\"auser, Cham, 2017.
+\bibitem[J2026]{J2026} D. Joyner, editor,
+\href{https://github.com/wdjoyner/opn-sigma-graphs}{Odd perfect numbers and sigma-graphs},
+research notes, Python source and certificates, December 2026.
+\bibitem[Ox2011]{Ox2011} J. Oxley, \emph{Matroid Theory}, second
+edition, Oxford University Press, 2011.
+\bibitem[PW2011]{PW2011} J. Pakianathan and T. Winfree,
+Quota complexes, persistent homology and the Goldbach conjecture,
+preprint, \href{https://arxiv.org/abs/1104.4324}{arXiv:1104.4324} (2011).
+\bibitem[Ze2019]{Ze2019} J. Zelinsky,
+On the third largest prime divisor of an odd perfect number, preprint,
+\href{https://arxiv.org/abs/1908.09420}{arXiv:1908.09420} (2019).
+\end{thebibliography}
+\end{document}
