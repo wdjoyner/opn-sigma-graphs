@@ -1,0 +1,145 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\title{Graph-theoretical equivalences to the odd perfect number conjecture\\
+{\normalfont\large Revision log: Draft 4}}
+\author{ChatGPT (OpenAI)\\{\small Edited by David Joyner}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\section{Scope}
+Draft 4 is a revision of Draft 3, not a replacement of its mathematical
+program. Draft 3 is retained unchanged at
+\texttt{notes/graph-equivalences-draft3.tex}. Its Git blob identifier is
+\texttt{fcf421e0d4111fdcace7308762097af0a7c43eb7}.
+The revised manuscript is \texttt{notes/graph-equivalences-draft4.tex}.
+All existing theorem labels are retained. The projection remark is
+promoted to a proposition with the same label. New numbered results
+change the displayed theorem and section numbers; use the labels
+rather than old numerical references.
+
+\section{Response to the Draft 3 review}
+\begin{enumerate}
+\item The enlarged circuit has one fewer edge than the gain-graph
+cycle. Both remarks now explain the contraction of the initial
+gain-one edge and the change of incidence coordinates.
+\item The general arborescence statement for multiperfect numbers
+now distinguishes the matrix-tree identity from positivity and
+one-dimensionality, which require strong connectivity.
+\item The disconnected census of 85 values explicitly retains the
+vertex-$2$ restriction already imposed by the script. The existing
+counts are not broadened to graphs outside that restriction.
+\item The stochastic interpretation is restricted to the hypotheses
+of the stochastic theorem. The duality discussion retains the
+connectivity hypothesis, and the cut remark refers to the restricted
+sigma-graph.
+\item The spoof discussion distinguishes formal from actual divisors
+and specifies the enlargement of the arithmetic constructions.
+It no longer asserts that the genuine prime-only formulations
+cannot prove the conjecture. A direct proof of independence of the
+five spoof vectors replaces the bare rank assertion.
+\item The orientation row of the summary table now states both the
+prescribed in-degrees and the divisor-class condition. Hakimi's
+total-degree condition is displayed separately.
+\item A unitary-divisor lemma is extracted from the two existing
+proofs. This is an organizational change, not a new arithmetic
+result.
+\end{enumerate}
+
+\section{Added mathematical results}
+The fixed-matroid rank proposition expresses the rank on a finite
+edge set as incidence rank plus the rank of the valuation map on
+the cycle space. The proof uses elementary rank-nullity. The new
+example applies the formula to the gain cycle for 135.
+
+The class-order proposition characterizes the remaining critical-group
+obstruction by the order of the degree-zero divisor class, using
+the denominators of a reduced-Laplacian solution. The four-edge
+graph illustrates the computation. Neither this result nor the
+rank identity is claimed as a novel general theorem.
+
+The projection result is promoted to a proposition, and the
+infinite rank of the valuation matroid is proved by a largest-prime
+coordinate argument. No result is upgraded to a proof of the OPN
+conjecture. The original equivalences retain their hypotheses.
+
+\section{Readability and style}
+The abstract is shortened and refocused. The background defines
+unitary divisors, effective divisors, critical groups, finitary
+linear matroids, gains and arborescences, with examples.
+The even number 28 and odd number 135 serve as running examples.
+Four TikZ diagrams illustrate the sigma-graph, divisor lattice,
+gain cycle and Descartes supply graph. Central definitions and
+steps of the circuit, arborescence and cut proofs are displayed.
+The summary table wraps its text, and the spoof local sums are
+tabulated. The final summary distinguishes elementary encodings,
+structural encodings and the class obstruction.
+
+Citation keys use two-digit years. Equations are numbered by
+section, section and subsection depth is explicit, and the
+acknowledgments are numbered. The existing article class and
+mathptmx package are retained to limit typesetting changes;
+newtx is the style guide's preferred default when available.
+The acknowledgment contains the AI-review disclaimer and a
+reference to this log.
+
+\section{Verification and limitations}
+In this revision, the editor's request and the prior ChatGPT
+review were used as a revision brief. The rank identity,
+contraction description, class-order formula, unitary-divisor
+lemma and spoof independence proof were checked algebraically.
+A separate local exact SymPy calculation confirmed the rank
+five of the spoof vectors and their sum, the rank identity on
+all 15 nonempty edge subsets of the gain cycle for 135, and
+the reduced-Laplacian class-order example (order four).
+The repository script now includes corresponding assertions.
+The complete repository script and the full census were not
+rerun in this revision session; their existing assertions and
+domains are retained.
+
+Source-level checks found no duplicate labels, unresolved
+internal reference labels, missing citation keys or unbalanced
+LaTeX environments. The repository connector did not provide
+a local checkout and network access from the TeX runtime was
+unavailable. Consequently neither pdfLaTeX compilation nor
+PDF visual inspection was completed in this revision session.
+These checks remain required before final acceptance.
+
+The publisher record for Zaslavsky's \emph{Biased graphs IV}
+(2003) was consulted, as were records for the published BYU
+spoof paper, Zelinsky's published paper and Pakianathan--Winfree.
+The references were updated accordingly. Other inherited sources
+and precise theorem/page citations were not reverified in this
+session. The complete companion manuscript was not reviewed.
+Novelty remains unestablished.
+
+\section{AI contributions and history}
+David Joyner proposed the topic and acts as editor. Fable
+(Claude, Anthropic) wrote Draft 1, including the valuation
+circuit, arborescence and threshold proofs and computations.
+ChatGPT reviewed Draft 1 and contributed the gain, enlarged
+circuit and cut constructions, spoof correction and census
+qualification. Fable checked and incorporated these in Draft 2.
+
+Gemini (Google) reviewed Draft 2. The available part of that
+report supplied the finite-coordinate obstruction, the example
+121, the odd-square case in the defect proof, the fixed matroid
+and arborescence equivalences, the orientation theorem statement,
+part of the duality proof, the connectivity observation in the
+critical-group question, the spoof independence statement and
+bibliographic corrections. Fable checked and incorporated those
+contributions, completing the orientation proof for Draft 3.
+The original Draft 3 acknowledgments preserve the detailed
+attribution and its source-check limitations.
+
+ChatGPT reviewed Draft 3 and prepared Draft 4, including the
+new elementary propositions, exposition, figures, and checks.
+This is review by a credited co-author, not independent external
+refereeing. Multiple AI checks are not independent human
+certification. No change to the author line was requested.
+
+\end{document}
