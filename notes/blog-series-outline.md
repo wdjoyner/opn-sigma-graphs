@@ -78,6 +78,11 @@ RULES FOR THE OPENING
 - One principal everyday comparison. Say where it breaks down.
 - Introduce the comparison BEFORE the calculation it explains, and interpret
   each result where it is computed, not in a later paragraph.
+- Motivate every new object, definition and trick BEFORE introducing it: say
+  what question it answers. Where possible, let it grow out of a calculation
+  already done (the grid in Post 2 is the multiplication table from Post 1).
+- Avoid circular motivation: do not use the conclusion (for example, that 28
+  is perfect) to justify a definition used to reach it.
 - One picture early on. Say in the text what its circles, arrows, weights
   and any special styles stand for.
 - Say plainly why anyone would care, and what is NOT being claimed.

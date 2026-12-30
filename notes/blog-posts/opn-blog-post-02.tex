@@ -34,15 +34,26 @@
 \linenumbers % delete this line to remove the line numbers
 \emph{Twelve Ways to See a Perfect Number, Part 2. The \href{https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex}{paper behind this series} was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. This post was drafted by Claude and edited by David Joyner. The paper has not been independently certified by a human referee.}
 
-This is the second of twelve posts about perfect numbers, the numbers that equal the sum of their proper divisors. In Part 1 we treated the prime-power factors of a number as suppliers. This time we'll draw all of its divisors at once, and ask how much the shape of the drawing can tell us.
+This is the second of twelve posts about perfect numbers, the numbers that equal the sum of their proper divisors. In Part 1 we treated the prime-power factors of a number as suppliers. This time we'll look at the divisors themselves, and at a pattern they make.
 
 Remember that \(n\) is perfect when \emph{all} its divisors, including \(n\) itself, add up to \(2n\). Every perfect number we know is even, and nobody knows whether an odd one exists.
 
 \section*{One shape, three verdicts}
 
-Take \(28=2^2\cdot 7\). Every divisor of 28 is a power of 2 (either 1, 2 or 4) times a power of 7 (either 1 or 7). So we can lay the divisors out like the street corners of a small town. Each block east multiplies by 2, and each block north multiplies by 7. The southwest corner is 1, and the northeast corner is 28.
+In Part 1 we found the sum of the divisors of \(28=2^2\cdot 7\) by multiplying two smaller sums, \((1+2+4)(1+7)\). Let's write out that multiplication as a table, with a column for each term of the first sum and a row for each term of the second:
 
-We can do the same for \(12=2^2\cdot 3\) and \(45=3^2\cdot 5\).
+\begin{itemize}
+\item
+  the top row is 7 times 1, 2 and 4, which gives 7, 14 and 28;
+\item
+  the bottom row is 1 times 1, 2 and 4, which gives 1, 2 and 4.
+\end{itemize}
+
+The six entries are the six divisors of 28, so the divisors arrange themselves in a grid. Think of it as the map of a small town, with a divisor at each street corner. Each block east multiplies by 2, and each block north multiplies by 7. The southwest corner is 1, and the northeast corner is 28.
+
+Here is why the grid is worth a closer look. Its \emph{shape}, three columns and two rows, comes only from the exponents in \(2^2\cdot 7^1\). The primes 2 and 7 don't matter. If we could recognize perfect numbers by their shape, we could forget about the primes, and one look at a shape would settle infinitely many numbers at once. Can we?
+
+To find out, compare 28 with two other numbers whose exponents are also 2 and 1, namely \(12=2^2\cdot 3\) and \(45=3^2\cdot 5\).
 
 \begin{center}
 \resizebox{0.86\textwidth}{!}{\sffamily
@@ -68,9 +79,9 @@ We can do the same for \(12=2^2\cdot 3\) and \(45=3^2\cdot 5\).
 \begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} Three grids of the same shape, each with three columns and two rows. The first has labels 1, 2, 4 and 3, 6, 12; its total is 28, more than twice 12. The second has labels 1, 2, 4 and 7, 14, 28; its total is 56, exactly twice 28. The third has labels 1, 3, 9 and 5, 15, 45; its total is 78, less than twice 45.\end{minipage}
 \end{center}
 
-These pictures are graphs, but not of the same kind as in Part 1. Here the vertices are \emph{divisors}, not primes. Two divisors are joined by an \emph{edge} when one is a prime times the other. The edges have no arrowheads and no weights. Instead, each vertex carries a \emph{label}, the divisor itself. We have colored the edges by prime: red for 2 and blue for an odd prime.
+These pictures are graphs, but not of the same kind as in Part 1. Here the vertices are \emph{divisors}, not primes. Two divisors are joined by an \emph{edge} when one is a prime times the other. The edges have no arrowheads and no weights. Instead, each vertex carries a \emph{label}, the divisor itself. We have colored the edges by prime: red for 2 and blue for an odd prime. The edges are there to record the shape. They are what would be left if we erased the labels.
 
-Now add up the labels in each grid and compare the total with twice the label in the northeast corner:
+The labels in a grid are all the divisors of the number, and the label in the northeast corner is the number itself. So testing for perfection means adding up the labels and comparing the total with twice the corner:
 
 \begin{itemize}
 \item
@@ -81,7 +92,7 @@ Now add up the labels in each grid and compare the total with twice the label in
   For 45 the total is 78, and twice the corner is 90. The total is too small. Such numbers are called \emph{deficient}.
 \end{itemize}
 
-If you erase the labels and the colors, the three drawings are identical. One shape has given us all three possible verdicts. So the shape alone can't decide whether a number is perfect.
+If you erase the labels and the colors, the three drawings are identical. One shape has given us all three possible verdicts. So the answer to our question is no: the shape alone can't tell us whether a number is perfect.
 
 \section*{More primes, more directions}
 
@@ -110,7 +121,7 @@ The labels add up to 72, and twice 30 is 60, so 30 is abundant.
 
 With four primes we would need a fourth direction, and here the comparison with a town breaks down. We can't draw the picture any more. But a corner of a town can be described without a drawing, by saying how many blocks east and how many blocks north it lies. That description works in any number of directions, and it is all we need.
 
-Does this mean that the shape is useless? Not at all. By the end of this post, we'll be able to look at the grid of 45 and say that no odd perfect number has this shape, without testing any more numbers.
+Since the shape can't pick out the perfect numbers, is it useless? Not quite. The number 28 shares its shape with 45, but 28 is even. By the end of this post we'll see that no \emph{odd} perfect number has this shape. We'll rule out infinitely many numbers at once, which is just what we hoped a shape could do.
 
 \section*{The precise version}
 
@@ -126,7 +137,7 @@ So \(k\) is the number of different primes. For 28 we have \(k=2\), with exponen
 
 \textbf{The graph.} Two vertices are joined by an edge when their positions differ by exactly 1 in one coordinate and agree in all the others. In terms of divisors, this says that one is a prime times the other.
 
-Along the direction of \(q\sb{i}\) there are \(a\sb{i}+1\) positions in a row. A row of \(m\) vertices, each joined to the next, is called a \emph{path}, written \(P\sb{m}\). The grid built from several paths is called their \emph{Cartesian product}, written with the symbol \(\square\). So the grid of 28 is \(P\sb{3}\,\square\,P\sb{2}\), the cube for 30 is \(P\sb{2}\,\square\,P\sb{2}\,\square\,P\sb{2}\), and the grid of \(n\) is
+Along the direction of \(q\sb{i}\) there are \(a\sb{i}+1\) positions in a row. A row of \(m\) vertices, each joined to the next, is called a \emph{path}, written \(P\sb{m}\). The grid built from several paths is called their \emph{Cartesian product}, written with the symbol \(\square\). This gives us a name for every shape, including the ones we can't draw. So the grid of 28 is \(P\sb{3}\,\square\,P\sb{2}\), the cube for 30 is \(P\sb{2}\,\square\,P\sb{2}\,\square\,P\sb{2}\), and the grid of \(n\) is
 
 \[P\sb{a\sb{1}+1}\,\square\,P\sb{a\sb{2}+1}\,\square\cdots\square\,P\sb{a\sb{k}+1}.\]
 
@@ -150,23 +161,31 @@ The proof is short because the theorem is mostly a change of picture. What we wa
 
 The unlabeled grid still remembers the exponents of \(n\), though not which prime each one belongs to. So it knows how many different primes divide \(n\), which is the number of directions. It also knows how many divisors \(n\) has, which is the number of vertices. For \(28\), \(12\) and \(45\) that number is \(3\cdot 2=6\).
 
-What about the total of the labels? For that we need the primes, but we can still say something. Start with 45. By the product formula from Part 1, \(\sigma(45)=\sigma(3^2)\,\sigma(5)=13\cdot 6=78\). Dividing by \(45=3^2\cdot 5\) gives
+The shape doesn't know the total of the labels, because that depends on the primes. But if we know that the number is odd, perhaps the shape can put a \emph{limit} on the total. If the limit is too small, no odd number with that shape can be perfect.
 
-\[\dfrac{\sigma(45)}{45}=\left(1+\dfrac{1}{3}+\dfrac{1}{9}\right)\left(1+\dfrac{1}{5}\right)=\dfrac{13}{9}\cdot\dfrac{6}{5}=\dfrac{26}{15}.\]
+Totals are hard to compare directly, since bigger numbers have bigger divisors. So we divide the total by the number itself. A number is perfect when the ratio \(\sigma(n)/n\) is exactly 2, whatever its size. Let's try 45. By the product formula from Part 1, \(\sigma(45)=\sigma(3^2)\,\sigma(5)=13\cdot 6=78\). Dividing by \(45=3^2\cdot 5\), and sharing the division between the two factors, gives
 
-A number is perfect when this ratio is 2, and \(26/15\) is less than 2. There is one factor for each direction of the grid. How big can such a factor be?
+\[\dfrac{\sigma(45)}{45}=\left(1+\dfrac{1}{3}+\dfrac{1}{9}\right)\left(1+\dfrac{1}{5}\right)=\dfrac{13}{9}\cdot\dfrac{6}{5}=\dfrac{26}{15},\]
 
-\textbf{A bound for each direction.} Take a prime \(q\) and an exponent \(a\), and let
+which is less than 2. There is one factor for each direction of the grid. So if we can limit each factor, we can limit the whole ratio.
+
+\textbf{A bound for each direction.} Look at the factor for the prime 3. If we raise the exponent, it grows: \(1+\frac{1}{3}\), then \(1+\frac{1}{3}+\frac{1}{9}\), and so on. We want a limit that holds for \emph{every} exponent, because then we can deal with infinitely many numbers together. Here is a trick for finding one. Multiply by \(1-\frac{1}{3}\), and almost everything cancels:
+
+\[\left(1+\dfrac{1}{3}+\dfrac{1}{9}\right)\left(1-\dfrac{1}{3}\right)=1-\dfrac{1}{27}.\]
+
+The right side is less than 1. So the sum is less than \(1/(1-\frac{1}{3})=\frac{3}{2}\), and the same cancellation works however many terms there are.
+
+In general, take a prime \(q\) and an exponent \(a\), and let
 
 \[S=1+\dfrac{1}{q}+\dfrac{1}{q^2}+\cdots+\dfrac{1}{q^a}.\]
 
-Multiply \(S\) by \(1-\frac{1}{q}\). Almost everything cancels, and what is left is \(1-\frac{1}{q^{a+1}}\), which is less than 1. Therefore
+Then \(S\) times \(1-\frac{1}{q}\) is \(1-\frac{1}{q^{a+1}}\), which is less than 1. Therefore
 
 \[S<\dfrac{1}{1-\frac{1}{q}}=\dfrac{q}{q-1},\]
 
 however large the exponent \(a\) is. For \(q=3\) the bound is \(3/2\), and for \(q=5\) it is \(5/4\). Larger primes give smaller bounds.
 
-Now we can keep the promise made above.
+Now we can keep the promise made above. Call a grid \emph{flat} if it has only one or two directions, so that it can be drawn on a sheet of paper, like the grid of 45.
 
 \begin{proposition}[No flat grids]
 The grid of an odd perfect number has at least three directions. In other words, an odd perfect number has at least three different prime factors.
@@ -184,13 +203,15 @@ This proposition is classical, and much more is known. Pace Nielsen \href{https:
 
 \section*{What the shape can't know}
 
-We saw one shape with three verdicts. Could some other shape be special, so that every number with that shape is perfect? No.
+The shape of 28 failed to single out perfect numbers, because 45 has the same shape and is deficient. But that is only one shape. Among the infinitely many others, could there be a special one, so that every number with that shape is perfect? If so, it would be a very good place to look. Unfortunately, there isn't.
 
 \begin{proposition}[Every shape has a deficient number]
 For any choice of exponents $a\sb{1},\ldots,a\sb{k}$, there is a deficient number whose grid has that shape.
 \end{proposition}
 
-\textbf{Proof.} Choose \(k\) different primes, all larger than \(2k\), and give them the exponents \(a\sb{1},\ldots,a\sb{k}\). By the bound above, \(\sigma(n)/n\) is less than 1 divided by the product of the numbers \(1-\frac{1}{q\sb{i}}\). So it is enough to show that this product is at least \(\frac{1}{2}\).
+\textbf{Proof.} The idea is to use large primes. When \(q\) is large, the bound \(q/(q-1)\) is only slightly more than 1, so the ratio \(\sigma(n)/n\) can't get as far as 2. We only have to decide how large is large enough. It turns out that primes larger than \(2k\) will do, where \(k\) is the number of directions.
+
+So choose \(k\) different primes, all larger than \(2k\), and give them the exponents \(a\sb{1},\ldots,a\sb{k}\). By the bound above, \(\sigma(n)/n\) is less than 1 divided by the product of the numbers \(1-\frac{1}{q\sb{i}}\). So it is enough to show that this product is at least \(\frac{1}{2}\).
 
 If \(x\) and \(y\) are between 0 and 1, then \((1-x)(1-y)=1-x-y+xy\ge 1-(x+y)\). Using this repeatedly,
 
@@ -204,7 +225,7 @@ So the shape can help us rule odd numbers out, but by itself it can never tell u
 
 \section*{Two previews}
 
-Part 3 will prove a theorem of Euler that tells us more about the shape. In an odd perfect number, exactly one prime has an odd exponent. A direction with exponent \(a\) has \(a+1\) vertices in a row, so the grid of an odd perfect number would have exactly one direction in which that count is even. The grid of 45 passes this test, with rows of 3 and columns of 2. It fails only because it is flat.
+The shape will come back twice in this series. Part 3 will prove a theorem of Euler that tells us more about the shape. In an odd perfect number, exactly one prime has an odd exponent. A direction with exponent \(a\) has \(a+1\) vertices in a row, so the grid of an odd perfect number would have exactly one direction in which that count is even. The grid of 45 passes this test, with rows of 3 and columns of 2. It fails only because it is flat.
 
 Part 12 is about a number that Descartes wrote down in 1638:
 
