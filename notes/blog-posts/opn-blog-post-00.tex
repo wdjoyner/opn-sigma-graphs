@@ -1,0 +1,149 @@
+\documentclass[12pt,letterpaper]{article}
+% Proofreading copy. Generated from opn-blog-post-00.md; the wording is identical.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,xcolor,parskip}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[mathlines]{lineno}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\setcounter{secnumdepth}{0}
+% Colors and arrow styles shared by every post in the series
+\definecolor{ink}{HTML}{1F2A44}\definecolor{two}{HTML}{C8553D}
+\definecolor{odd}{HTML}{2B6F8A}\definecolor{good}{HTML}{2E7D4F}
+\definecolor{bad}{HTML}{B3261E}\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{c1}{HTML}{2B6F8A}\definecolor{c2}{HTML}{C8553D}
+\definecolor{c3}{HTML}{D9A441}\definecolor{c4}{HTML}{5B7F5E}
+\definecolor{c5}{HTML}{6C5B8C}
+\tikzset{prime/.style={circle,draw=ink,line width=1.4pt,minimum size=17mm,
+    font=\bfseries\LARGE,text=white,fill=#1},
+  ship/.style={-{Stealth[length=3.4mm]},line width=1.6pt,draw=#1},
+  tag/.style={align=center,font=\normalsize}}
+\title{Twelve Ways to See a Perfect Number: An Introduction}
+\author{}
+\date{Proofreading copy, December 30, 2026}
+\begin{document}
+\maketitle
+\linenumbers % delete this line to remove the line numbers
+\emph{The \href{https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex}{paper behind this series} was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. It has not been independently certified by a human referee. The posts are drafted by Claude and edited by David, and ``I'' means David.}
+
+Some numbers are exactly the sum of their parts.
+
+Take 28. The smaller numbers that divide it evenly are 1, 2, 4, 7 and 14. Add them up and you get 28 again. Most numbers aren't like this. For 10 the smaller divisors add up to only 8, and for 12 they add up to 16.
+
+\begin{center}
+\resizebox{0.86\textwidth}{!}{\sffamily
+\begin{tikzpicture}[x=5mm,y=1cm,every node/.style={font=\normalsize}]
+\newcommand{\seg}[5]{\draw[fill=#4,draw=paper,line width=1.2pt](#1,#3) rectangle ++(#2,.75);\node[text=white,font=\bfseries] at (#1+#2/2,#3+.375){#5};}
+\newcommand{\num}[3]{\draw[fill=ink!18,draw=ink,line width=1pt](0,#2) rectangle ++(#1,.75);\node[font=\bfseries] at (#1/2,#2+.375){#3};}
+\node[font=\bfseries\Large] at (14,1.9){Is a number the sum of its smaller divisors?};
+\num{10}{.4}{10}\seg{0}{5}{-.4}{c1}{5}\seg{5}{2}{-.4}{c2}{2}\seg{7}{1}{-.4}{c3}{1}
+\node[anchor=west] at (17,.37){\textcolor{bad}{\bfseries 10:} too little ($5+2+1=8$)};
+\num{12}{-2.2}{12}\seg{0}{6}{-3}{c1}{6}\seg{6}{4}{-3}{c2}{4}\seg{10}{3}{-3}{c3}{3}\seg{13}{2}{-3}{c4}{2}\seg{15}{1}{-3}{c5}{1}
+\node[anchor=west] at (17,-2.23){\textcolor{bad}{\bfseries 12:} too much ($6+4+3+2+1=16$)};
+\num{28}{-4.8}{28}\seg{0}{14}{-5.6}{c1}{14}\seg{14}{7}{-5.6}{c2}{7}\seg{21}{4}{-5.6}{c3}{4}\seg{25}{2}{-5.6}{c4}{2}\seg{27}{1}{-5.6}{c5}{1}
+\node at (14,-6.15){\textcolor{good}{\bfseries 28:} exactly right ($14+7+4+2+1=28$). Nothing missing, nothing left over.};
+\end{tikzpicture}}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} Bars comparing three numbers with the sum of their smaller divisors. For 10 the sum is 8, too little. For 12 it is 16, too much. For 28 it is exactly 28.\end{minipage}
+\end{center}
+
+The ancient Greeks called numbers like 28 \href{https://en.wikipedia.org/wiki/Perfect_number}{\emph{perfect}}. The first four are 6, 28, 496 and 8128. They are the subject of one of the oldest unsolved problems in mathematics, and of the twelve posts that follow this one.
+
+\section*{Origins of the word ``perfect''}
+
+Why ``perfect''? It is natural to wonder whether the name came from religion, because 6 and 28 both have a place in the scriptures of the Abrahamic faiths.
+
+In Genesis the world is made in 6 days, and in the Quran, too, the heavens and the earth are \href{https://quran.com/7/54}{made in six days}. In Exodus the linen curtains of the tabernacle, the dwelling place of God, are each \href{https://www.biblegateway.com/verse/en/Exodus\%2026:2}{28 cubits long}. The Quran speaks of the \href{https://quran.com/36/39}{stages of the moon}, which commentators traditionally count as 28. If these numbers belong to the work of God, what better name could there be?
+
+I have always suspected a connection. As far as we know, though, the name has a different source. Euclid was already using it around 300 BC, and his Greek word, \emph{teleios}, also means ``complete''. A perfect number is exactly the sum of its parts, with nothing missing and nothing left over. We know of no evidence that scripture suggested the word.
+
+But the two ideas did meet, and people of faith found meaning there. In the first century the Jewish philosopher \href{https://en.wikipedia.org/wiki/Philo_of_Alexandria}{Philo of Alexandria} connected the 6 days of creation, and the 28 days he gave the moon to go around, with the perfection of those numbers. Some four centuries later the Christian bishop \href{https://bkv.unifr.ch/en/works/cpl-313/versions/the-city-of-god/divisions/331}{Augustine} went further: creation took six days \emph{because} six is perfect.
+
+Whatever one believes, it is a reminder of how long these numbers have held people's attention.
+
+\section*{The unsolved problem}
+
+Every perfect number anyone has ever found is even. Is there an \emph{odd} one?
+
+Nobody knows. In 2012 Pascal Ochem and Michaël Rao \href{https://www.ams.org/mcom/2012-81-279/S0025-5718-2012-02563-4/}{proved} that an odd perfect number must have more than 1,500 digits, and Ochem has since \href{https://mathworld.wolfram.com/OddPerfectNumber.html}{reported} pushing that past 2,200. Yet nobody has proved that there isn't one. Most of this series is about that question.
+
+\section*{What this series does}
+
+When mathematicians get stuck, they often say the same problem in a different language. A question about numbers may turn into a question about pictures, or walks, or games. The new version is no easier just because it is new. But it may bring new tools with it, or show why an old idea was bound to fail.
+
+We will do this twelve times. Each post turns ``is this number perfect?'' into a question of another kind, usually about a network of dots and arrows. Then it asks what we gained, what we lost and what is still unknown.
+
+We won't solve the problem. Nothing here proves that odd perfect numbers do or don't exist.
+
+\section*{A road map}
+
+\textbf{Part I. Drawing a number}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Balancing the Books.} The pieces of a number are suppliers. A number is perfect when supply meets demand.
+\item
+  \textbf{A Number Drawn as a Grid.} The divisors of a number make a neat grid. What can its shape tell us, and what can't it?
+\item
+  \textbf{One Infinite Catalog.} A single endless network contains every number at once. Finding an odd perfect number means making the right finite choice from it.
+\end{enumerate}
+
+\textbf{Part II. Discovering hidden structures}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\item
+  \textbf{Perfect Numbers as Arrows That Add Up.} Each piece of a number becomes an arrow. In a perfect number, the arrows end up in a very particular place.
+\item
+  \textbf{Who Supplied You?} We take a random walk among the primes, following deliveries backward.
+\item
+  \textbf{Counting the Ways News Can Spread.} The same answers appear again with no randomness at all, just by counting trees.
+\end{enumerate}
+
+\textbf{Part III. Changing the language}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\item
+  \textbf{The Shape of a Perfect Number.} Why 6 is a hollow triangle and 10 is a solid one.
+\item
+  \textbf{A Road Map with Every Odd Number on It.} Each odd number is a round trip, like changing money and changing it back. A perfect one would bring you home with exactly what you started with.
+\item
+  \textbf{Keeping Two Ledgers at Once.} A second set of books makes the test from Part 4 cleaner.
+\end{enumerate}
+
+\textbf{Part IV. Testing the limits}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{9}
+\item
+  \textbf{A Chip Game That Is Almost Right.} A game with poker chips accepts every perfect number, and also thousands of numbers that are not perfect.
+\item
+  \textbf{No Group Can Stand Alone.} One extra rule repairs the game.
+\item
+  \textbf{Descartes's Impostor.} In 1638 Descartes found a number that would be an odd perfect number, if only 22021 were prime. We use it to test everything that came before.
+\end{enumerate}
+
+\section*{How to read it}
+
+You will need high-school algebra: prime factorizations, exponents and formulas with letters in them. You won't need any graph theory or college number theory, because we'll introduce those ideas as they come up. Each post starts with an example worked out by hand, builds the general idea from it, and then tries the idea on something new.
+
+Later posts sometimes refer to earlier ones, but each explains the terms it needs. If you want only a taste, try Parts 1, 7 and 12.
+
+The programs and notes behind the series are in the \href{https://github.com/wdjoyner/opn-sigma-graphs}{opn-sigma-graphs} repository.
+
+\textbf{Next time:} we split 28 into two pieces, turn them into suppliers, and see what ``perfect'' means to a bookkeeper.
+
+\end{document}

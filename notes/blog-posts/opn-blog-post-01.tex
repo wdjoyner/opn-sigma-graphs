@@ -1,0 +1,271 @@
+\documentclass[12pt,letterpaper]{article}
+% Proofreading copy. Generated from opn-blog-post-01.md; the wording is identical.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,xcolor,parskip}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[mathlines]{lineno}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\setcounter{secnumdepth}{0}
+% Colors and arrow styles shared by every post in the series
+\definecolor{ink}{HTML}{1F2A44}\definecolor{two}{HTML}{C8553D}
+\definecolor{odd}{HTML}{2B6F8A}\definecolor{good}{HTML}{2E7D4F}
+\definecolor{bad}{HTML}{B3261E}\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{c1}{HTML}{2B6F8A}\definecolor{c2}{HTML}{C8553D}
+\definecolor{c3}{HTML}{D9A441}\definecolor{c4}{HTML}{5B7F5E}
+\definecolor{c5}{HTML}{6C5B8C}
+\tikzset{prime/.style={circle,draw=ink,line width=1.4pt,minimum size=17mm,
+    font=\bfseries\LARGE,text=white,fill=#1},
+  ship/.style={-{Stealth[length=3.4mm]},line width=1.6pt,draw=#1},
+  tag/.style={align=center,font=\normalsize}}
+\title{Balancing the Books: Perfect Numbers as Supply and Demand}
+\author{}
+\date{Proofreading copy, December 30, 2026}
+\begin{document}
+\maketitle
+\linenumbers % delete this line to remove the line numbers
+\emph{Twelve Ways to See a Perfect Number, Part 1. The \href{https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex}{paper behind this series} was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. This post was drafted by Claude and edited by David Joyner. The paper has not been independently certified by a human referee.}
+
+This is the first of twelve posts about one of the oldest unsolved problems in mathematics, and about some pictures that might help us think about it. The introduction has the history and a road map, but you can start here.
+
+The \emph{proper divisors} of a number are its divisors other than the number itself. For 28 they are 1, 2, 4, 7 and 14, and they add up to 28 exactly. The ancient Greeks called such numbers \href{https://en.wikipedia.org/wiki/Perfect_number}{\emph{perfect}}. The first few are 6, 28, 496 and 8128.
+
+All of these are even. Is there an \emph{odd} perfect number? Nobody knows. Any example would have to be \href{https://www.ams.org/mcom/2012-81-279/S0025-5718-2012-02563-4/}{more than 1,500 digits long}, yet nobody has proved that there isn't one.
+
+In this post we'll see what perfection looks like to a bookkeeper.
+
+\section*{What makes 28 work}
+
+Start with the prime factorization, \(28=2^2\cdot 7\). It has two prime-power factors, \(2^2\) and \(7\). Add up the divisors of each one, and factor the results:
+
+\begin{itemize}
+\item
+  For \(2^2\) the sum is \(1+2+2^2=7\).
+\item
+  For \(7\) the sum is \(1+7=8=2^3\).
+\end{itemize}
+
+Every divisor of 28 is a divisor of \(2^2\) times a divisor of \(7\), in exactly one way. So if we multiply out
+
+\[(1+2+2^2)(1+7)=7\cdot 2^3=56,\]
+
+we get the sum of \emph{all} the divisors of 28, including 28 itself. The proper divisors add up to 28, so the total is \(2\cdot 28=56\). For any number, being perfect means that all its divisors add up to twice the number.
+
+Now think of each prime-power factor as a supplier. The factor \(2^2\) supplies one 7. The factor \(7\) supplies \(2^3=2\cdot 2\cdot 2\), that is, three 2s. The demand comes from twice the number: \(2\cdot 28=2^3\cdot 7\) calls for three 2s and one 7. Supply equals demand, prime by prime.
+
+\begin{center}
+\resizebox{0.86\textwidth}{!}{\sffamily
+\begin{tikzpicture}
+\node[prime=two](a) at (0,0){2};\node[prime=odd](b) at (8,0){7};
+\draw[ship=odd](a) to[bend left=38] node[above,tag,yshift=2pt]{$2^2$ supplies one 7 (weight 1)\\[1pt]$1+2+2^2=7$}(b);
+\draw[ship=two](b) to[bend left=2](a);\draw[ship=two](b) to[bend left=17](a);
+\draw[ship=two](b) to[bend left=32] node[below,tag,yshift=-2pt]{7 supplies three 2s (weight 3)\\[1pt]$1+7=2^3$}(a);
+\node[tag] at (-2.6,0){needs 3\\gets 3\\\textcolor{good}{\bfseries balanced}};
+\node[tag] at (10.6,0){needs 1\\gets 1\\\textcolor{good}{\bfseries balanced}};
+\node[font=\bfseries\Large] at (4,3.6){$\mathbf{28=2^2\cdot 7}$ is perfect: the books balance};
+\end{tikzpicture}}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} Supply graph of 28. The vertices are 2 and 7. One arrow, of weight 1, runs from 2 to 7, and three arrows, together of weight 3, run from 7 to 2. The prime 2 needs three and gets three; the prime 7 needs one and gets one.\end{minipage}
+\end{center}
+
+A picture like this, with dots joined by arrows, is called a \emph{directed graph}. The circles are its \emph{vertices}, and here each vertex is a prime. An arrow from one prime to another means that the first supplies the second. The number of copies supplied is the \emph{weight} of the arrow. We have drawn a weight of 3 as three parallel arrows, so that you can count the deliveries.
+
+Notice that the vertex marked 2 does two jobs. As a supplier it stands for the whole factor \(2^2\). As a receiver it collects 2s.
+
+\section*{An odd number that doesn't work}
+
+Now try \(135=3^3\cdot 5\). The two suppliers give
+
+\begin{itemize}
+\item
+  \(1+3+3^2+3^3=40=2^3\cdot 5\), so \(3^3\) supplies three 2s and one 5;
+\item
+  \(1+5=6=2\cdot 3\), so \(5\) supplies one 2 and one 3.
+\end{itemize}
+
+The demand is \(2\cdot 135=2\cdot 3^3\cdot 5\), which calls for one 2, three 3s and one 5.
+
+\begin{center}
+\resizebox{0.86\textwidth}{!}{\sffamily
+\begin{tikzpicture}
+\node[prime=odd](t) at (0,0){3};\node[prime=odd](f) at (8,0){5};
+\node[prime=paper,draw=two,text=two,dashed,line width=2pt](w) at (4,-5){2};
+\draw[ship=odd](t) to[bend left=14] node[above,tag]{weight 1}(f);
+\draw[ship=odd](f) to[bend left=14] node[below,tag]{weight 1}(t);
+\draw[ship=two](t) to[bend left=12](w);\draw[ship=two](t) to(w);
+\draw[ship=two](t) to[bend right=12] node[left,tag,xshift=-3pt]{weight 3}(w);
+\draw[ship=two](f) to node[right,tag,xshift=3pt]{weight 1}(w);
+\node[tag] at (-2.8,0){needs 3\\gets 1\\\textcolor{bad}{\bfseries too few}};
+\node[tag] at (10.8,0){needs 1\\gets 1\\\textcolor{good}{\bfseries balanced}};
+\node[tag] at (4,-7.1){needs 1, gets 4\\\textcolor{bad}{\bfseries too many}\\(receives only)};
+\node[tag] at (-.4,1.7){$1+3+3^2+3^3=2^3\cdot5$};\node[tag] at (8.4,1.7){$1+5=2\cdot3$};
+\node[font=\bfseries\Large] at (4,3){$\mathbf{135=3^3\cdot 5}$ is not perfect: the books don't balance};
+\end{tikzpicture}}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} Supply graph of 135. The vertices are 3, 5 and 2. An arrow of weight 3 runs from 3 to 2, and arrows of weight 1 run from 3 to 5, from 5 to 3 and from 5 to 2. The vertex 2 is drawn dashed because it only receives. The prime 2 needs one and gets four; 3 needs three and gets one; 5 needs one and gets one.\end{minipage}
+\end{center}
+
+Only the prime 5 is balanced. The prime 2 gets four copies and needs one, and the prime 3 gets one copy and needs three. So 135 is not perfect.
+
+This graph shows something that the graph of 28 doesn't. The vertex 2 receives deliveries but supplies nothing, because 2 is not a factor of 135. We have drawn it with a dashed circle. A vertex like this appears whenever one of the sums contains a prime that the number itself doesn't have.
+
+So the old question becomes: can the books ever balance for an odd number?
+
+Checking 28 and 135 took a few lines of arithmetic. To say something about \emph{every} number at once, including numbers with thousands of digits, we need a notation that does the same bookkeeping for all of them. Each piece of it below is something you have just done by hand.
+
+\section*{The precise version}
+
+\textbf{Sums of divisors.} Write \(\sigma(n)\) for the sum of all the divisors of \(n\), including \(n\) itself. We found that \(\sigma(28)=56\). In general, \(n\) is perfect when \(\sigma(n)=2n\).
+
+\textbf{Prime factorizations.} We write \(q\mid n\), read ``\(q\) divides \(n\)'', when \(n\) is a multiple of \(q\). From here on, \(q\), \(r\) and \(s\) always stand for primes. If \(q\mid n\), let \(a\sb{q}\) be the exponent of \(q\) in the factorization of \(n\). For \(135=3^3\cdot 5\) we have \(a\sb{3}=3\) and \(a\sb{5}=1\). The factorization of any \(n>1\) can then be written
+
+\[n=\prod\sb{q\mid n} q^{a\sb{q}}.\]
+
+The symbol \(\prod\) is to multiplication what \(\sum\) is to addition. It tells us to multiply together the numbers \(q^{a\sb{q}}\), one for each prime \(q\) that divides \(n\). For \(n=135\) it says \(135=3^3\cdot 5^1\).
+
+\textbf{Working one prime at a time.} For a prime power, the divisors are easy to list, and
+
+\[\sigma(q^{a\sb{q}})=1+q+q^2+\cdots+q^{a\sb{q}}.\]
+
+We call this the \emph{local sum} at \(q\). For 135 the local sums are \(\sigma(3^3)=40\) and \(\sigma(5)=6\). The argument we used for 28 works for every \(n>1\). Each divisor of \(n\) comes from choosing one divisor of each prime-power factor, so multiplying out the local sums gives every divisor exactly once:
+
+\[\sigma(n)=\prod\sb{q\mid n}\sigma(q^{a\sb{q}}).\]
+
+For 135 this says \(\sigma(135)=40\cdot 6=240\). That isn't \(270\), which confirms that 135 is not perfect. The whole series rests on this formula.
+
+\textbf{Counting copies of a prime.} Let \(v\sb{r}(m)\) be the exponent of the prime \(r\) in the factorization of \(m\). This is called the \emph{valuation} of \(m\) at \(r\). If \(r\) doesn't divide \(m\), the valuation is zero. For example, \(40=2^3\cdot 5\), so
+
+\[v\sb{2}(40)=3,\quad v\sb{5}(40)=1,\quad v\sb{7}(40)=0.\]
+
+When we multiply numbers, exponents add, so \(v\sb{r}(xy)=v\sb{r}(x)+v\sb{r}(y)\).
+
+\textbf{Weights.} How many copies of 2 does the prime 3 supply when \(n=135\)? Work from the inside out:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  The exponent of 3 in 135 is \(a\sb{3}=3\), so the supplier is \(3^{a\sb{3}}=3^3=27\).
+\item
+  Its local sum is \(\sigma(27)=40\).
+\item
+  The exponent of 2 in 40 is \(v\sb{2}(40)=3\).
+\end{enumerate}
+
+So the weight of the arrow from 3 to 2 is \(v\sb{2}(\sigma(3^{a\sb{3}}))=3\). For any prime \(s\) dividing \(n\) and any prime \(r\), the number of copies of \(r\) that \(s\) supplies is found by the same three steps:
+
+\[w(s,r)=v\sb{r}(\sigma(s^{a\sb{s}})).\]
+
+For 135 the four arrows have weights \(w(3,2)=3\), \(w(3,5)=1\), \(w(5,2)=1\) and \(w(5,3)=1\). Every other weight is zero.
+
+\textbf{The graph.} The \textbf{\(\sigma\)-graph} \(G(n)\) has a vertex for each prime that divides \(n\) or \(\sigma(n)\). It has an arrow from \(s\) to \(r\), with weight \(w(s,r)\), whenever \(s\mid n\) and that weight is positive.
+
+Only primes dividing \(n\) are suppliers. A prime that divides \(\sigma(n)\) but not \(n\), like 2 in the graph of 135, is a vertex with arrows coming in and none going out.
+
+No prime ever supplies itself. The local sum at \(q\) is 1 plus a multiple of \(q\), so it isn't divisible by \(q\).
+
+\textbf{Total deliveries.} The \emph{weighted in-degree} of a vertex \(r\) is the sum of the weights of the arrows coming into it. At the vertex 2 of \(G(135)\) it is \(w(3,2)+w(5,2)=3+1=4\), and this is the exponent of 2 in \(\sigma(135)=240=2^4\cdot 3\cdot 5\). That is no accident. Since \(\sigma(n)\) is the product of the local sums, and exponents add, the weighted in-degree of \(r\) is always \(v\sb{r}(\sigma(n))\).
+
+\section*{The theorem}
+
+In words: a number is perfect exactly when every prime in its graph receives what twice the number calls for.
+
+\begin{theorem}[Defect form]
+Let $n>1$. Then $n$ is perfect if and only if the weighted in-degree of every vertex $r$ of $G(n)$ equals $v\sb{r}(2n)$.
+\end{theorem}
+
+This is Theorem 3.1 in Draft 4 of the paper. The \emph{defect} at a prime is what it receives minus its exponent in \(n\). So perfection means defect 1 at the prime 2, because of the extra 2 in \(2n\), and defect 0 everywhere else. For 28 the defects are \(3-2=1\) at 2 and \(1-1=0\) at 7. For 135 they are 4 at 2, \(-2\) at 3, and 0 at 5.
+
+\textbf{Proof.} The weighted in-degree of \(r\) is \(v\sb{r}(\sigma(n))\), so the condition says that \(v\sb{r}(\sigma(n))=v\sb{r}(2n)\) at every vertex \(r\).
+
+If \(n\) is perfect, then \(\sigma(n)=2n\), so these valuations agree for every prime \(r\), and the condition holds.
+
+Conversely, suppose the condition holds at every vertex. A prime that isn't a vertex divides neither \(n\) nor \(\sigma(n)\). So \(\sigma(n)\) and \(2n\) have the same exponent at every prime, except possibly at 2 when 2 isn't a vertex.
+
+\emph{Case 1: 2 is a vertex.} Then there is no exception. The two numbers have the same prime factorization, so \(\sigma(n)=2n\), and \(n\) is perfect.
+
+\emph{Case 2: 2 is not a vertex.} Then \(n\) and \(\sigma(n)\) are both odd. They have the same exponent at every odd prime, because \(v\sb{r}(2n)=v\sb{r}(n)\) when \(r\) is odd. That would make \(\sigma(n)=n\). But for \(n>1\) the divisors of \(n\) include both 1 and \(n\), so \(\sigma(n)\ge n+1\). This case can't happen. \(\blacksquare\)
+
+The second case is not just a formality, because 2 really can be missing from the graph. For \(n=9\) we have \(\sigma(9)=1+3+9=13\), and the vertices are 3 and 13. The proof says that whenever 2 is missing, the books must fail to balance at some other prime. For 9 they fail at both: 3 needs two copies and gets none, and 13 gets a copy that nobody needs.
+
+\section*{What the theorem says about odd numbers}
+
+If \(n\) is odd, then \(2n\) contains exactly one 2, and the theorem becomes a checklist.
+
+\begin{corollary}[Odd numbers]
+An odd number $n>1$ is perfect if and only if all three of these conditions hold: (1) each prime $q$ dividing $n$ is supplied exactly $a\sb{q}$ times; (2) the prime 2 is supplied exactly once; (3) no other prime is supplied at all.
+\end{corollary}
+
+The conditions are \emph{necessary}: an odd perfect number must satisfy all three. Together they are also \emph{sufficient}: an odd number that satisfies all three is perfect, with nothing more to check. The reason is that they give the exponent of every prime in \(\sigma(n)\), and these are exactly the exponents in \(2n\).
+
+The number 135 fails (1), at the prime 3, and it fails (2). It passes (3), since only 2, 3 and 5 are supplied. The number 9 fails all three.
+
+In an odd perfect number, then, 2 would be the only vertex that receives without supplying. And that single delivery of 2 is a severe restriction. It forces exactly one prime to have an odd exponent in \(n\). This was known to Euler, and we'll prove it in Part 3.
+
+\section*{Check it yourself by computer}
+
+This short Python program prints the books for any number you like. It uses the \href{https://www.sympy.org/}{SymPy} library, whose function \texttt{factorint} returns the prime factorization of a number.
+
+\begin{verbatim}
+from sympy import factorint
+
+def books(n):
+    supply = {}
+    for q, a in factorint(n).items():
+        localsum = sum(q**j for j in range(a + 1))
+        for r, k in factorint(localsum).items():
+            supply[r] = supply.get(r, 0) + k
+    demand = factorint(2 * n)
+    for r in sorted(set(supply) | set(demand)):
+        print(r, "needs", demand.get(r, 0), "gets", supply.get(r, 0))
+
+for n in (28, 135):
+    print("n =", n)
+    books(n)
+\end{verbatim}
+
+The output is
+
+\begin{verbatim}
+n = 28
+2 needs 3 gets 3
+7 needs 1 gets 1
+n = 135
+2 needs 1 gets 4
+3 needs 3 gets 1
+5 needs 1 gets 1
+\end{verbatim}
+
+For 28 the two columns agree in every row. For 135 they agree only at 5.
+
+The project's own programs are in the \href{https://github.com/wdjoyner/opn-sigma-graphs}{opn-sigma-graphs} repository.
+
+\section*{What have we gained?}
+
+We have turned one equation about an enormous number into many small accounts, one for each prime. That is useful in practice, because one bad account is enough to rule a number out. For instance, \(\sigma(3)=4=2^2\) supplies two 2s. So the exponent of 3 in an odd perfect number can't be 1, whatever the other factors are.
+
+We have lost nothing, since the accounts say exactly the same thing as the equation. For the same reason, we haven't proved anything new about odd perfect numbers. A restatement is only as good as the ideas it suggests. The rest of this series is about where this one, and eleven others, might lead.
+
+\section*{Try it yourself}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Draw the \(\sigma\)-graph of \(496=2^4\cdot 31\), with its weights, and check that the books balance.
+\item
+  Do the same for \(30=2\cdot 3\cdot 5\). Which primes get too many deliveries, and which gets too few?
+\item
+  For \(45=3^2\cdot 5\), find every weight \(w(s,r)\) that isn't zero. Which vertices only receive? Which of the three conditions for odd numbers does 45 satisfy?
+\end{enumerate}
+
+\textbf{Next time:} we draw all the divisors of a number as a grid, and find out what the shape of the grid can and can't tell us.
+
+\end{document}
