@@ -12,18 +12,22 @@ In this post we'll see what perfection looks like to a bookkeeper.
 
 ## What makes 28 work
 
-Start with the prime factorization, $latex 28=2^2\cdot 7$. It has two prime-power factors, $latex 2^2$ and $latex 7$. Add up the divisors of each one, and factor the results:
+The sum of all the divisors of a number $latex n$ always includes $latex n$ itself. For $latex n$ to be perfect, the other divisors must add up to a second $latex n$. So the target is $latex 2n$, whatever number we start with.
 
-- For $latex 2^2$ the sum is $latex 1+2+2^2=7$.
-- For $latex 7$ the sum is $latex 1+7=8=2^3$.
+Think of the target as an order to be filled. For $latex 28=2^2\cdot 7$ the order is $latex 2\cdot 28=2^3\cdot 7$, that is, three 2s and one 7. We call this the *demand*. Nothing in the arithmetic really wants these primes; the demand is a goal that we set. But we can write it down for any number, perfect or not, before we add up any divisors.
 
-Every divisor of 28 is a divisor of $latex 2^2$ times a divisor of $latex 7$, in exactly one way. So if we multiply out
+Now for the *supply*. Think of each prime-power factor of 28, $latex 2^2$ and $latex 7$, as a supplier. To find out what a factor supplies, add up its divisors and factor the sum:
+
+- For $latex 2^2$ the sum is $latex 1+2+2^2=7$. So $latex 2^2$ supplies one 7.
+- For $latex 7$ the sum is $latex 1+7=8=2^3=2\cdot 2\cdot 2$. So $latex 7$ supplies three 2s.
+
+Why these sums? Every divisor of 28 is a divisor of $latex 2^2$ times a divisor of $latex 7$, in exactly one way. So if we multiply the two sums together,
 
 $latex (1+2+2^2)(1+7)=7\cdot 2^3=56$,
 
-we get the sum of *all* the divisors of 28, including 28 itself. The proper divisors add up to 28, so the total is $latex 2\cdot 28=56$. For any number, being perfect means that all its divisors add up to twice the number.
+we get the sum of *all* the divisors of 28. The suppliers' primes, taken together, are the prime factorization of that sum.
 
-Now think of each prime-power factor as a supplier. The factor $latex 2^2$ supplies one 7. The factor $latex 7$ supplies $latex 2^3=2\cdot 2\cdot 2$, that is, three 2s. The demand comes from twice the number: $latex 2\cdot 28=2^3\cdot 7$ calls for three 2s and one 7. Supply equals demand, prime by prime.
+Now compare. The demand is three 2s and one 7, and the supply is three 2s and one 7. The order is filled exactly, so the divisors of 28 add up to $latex 2\cdot 28$, and 28 is perfect.
 
 ![Supply graph of 28. The vertices are 2 and 7. One arrow, of weight 1, runs from 2 to 7, and three arrows, together of weight 3, run from 7 to 2. The prime 2 needs three and gets three; the prime 7 needs one and gets one.](post1-supply-graph-28.png)
 
@@ -33,16 +37,14 @@ Notice that the vertex marked 2 does two jobs. As a supplier it stands for the w
 
 ## An odd number that doesn't work
 
-Now try $latex 135=3^3\cdot 5$. The two suppliers give
+Now try $latex 135=3^3\cdot 5$. The demand is $latex 2\cdot 135=2\cdot 3^3\cdot 5$, that is, one 2, three 3s and one 5. The two suppliers are $latex 3^3$ and $latex 5$:
 
-- $latex 1+3+3^2+3^3=40=2^3\cdot 5$, so $latex 3^3$ supplies three 2s and one 5;
-- $latex 1+5=6=2\cdot 3$, so $latex 5$ supplies one 2 and one 3.
-
-The demand is $latex 2\cdot 135=2\cdot 3^3\cdot 5$, which calls for one 2, three 3s and one 5.
+- For $latex 3^3$ the sum is $latex 1+3+3^2+3^3=40=2^3\cdot 5$. So $latex 3^3$ supplies three 2s and one 5.
+- For $latex 5$ the sum is $latex 1+5=6=2\cdot 3$. So $latex 5$ supplies one 2 and one 3.
 
 ![Supply graph of 135. The vertices are 3, 5 and 2. An arrow of weight 3 runs from 3 to 2, and arrows of weight 1 run from 3 to 5, from 5 to 3 and from 5 to 2. The vertex 2 is drawn dashed because it only receives. The prime 2 needs one and gets four; 3 needs three and gets one; 5 needs one and gets one.](post1-supply-graph-135.png)
 
-Only the prime 5 is balanced. The prime 2 gets four copies and needs one, and the prime 3 gets one copy and needs three. So 135 is not perfect.
+Only the prime 5 is balanced. The prime 2 gets four copies and needs one, and the prime 3 gets one copy and needs three. The order is not filled, so 135 is not perfect.
 
 This graph shows something that the graph of 28 doesn't. The vertex 2 receives deliveries but supplies nothing, because 2 is not a factor of 135. We have drawn it with a dashed circle. A vertex like this appears whenever one of the sums contains a prime that the number itself doesn't have.
 
@@ -52,7 +54,7 @@ Checking 28 and 135 took a few lines of arithmetic. To say something about *ever
 
 ## The precise version
 
-**Sums of divisors.** Write $latex \sigma(n)$ for the sum of all the divisors of $latex n$, including $latex n$ itself. We found that $latex \sigma(28)=56$. In general, $latex n$ is perfect when $latex \sigma(n)=2n$.
+**Sums of divisors.** Write $latex \sigma(n)$ for the sum of all the divisors of $latex n$, including $latex n$ itself. We found that $latex \sigma(28)=56$. In general, $latex n$ is perfect when $latex \sigma(n)=2n$. The supply is the prime factorization of $latex \sigma(n)$, and the demand is the prime factorization of $latex 2n$.
 
 **Prime factorizations.** We write $latex q\mid n$, read "$latex q$ divides $latex n$", when $latex n$ is a multiple of $latex q$. From here on, $latex q$, $latex r$ and $latex s$ always stand for primes. If $latex q\mid n$, let $latex a\sb{q}$ be the exponent of $latex q$ in the factorization of $latex n$. For $latex 135=3^3\cdot 5$ we have $latex a\sb{3}=3$ and $latex a\sb{5}=1$. The factorization of any $latex n>1$ can then be written
 
