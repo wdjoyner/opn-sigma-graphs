@@ -13,6 +13,7 @@
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
 \newtheorem*{theorem}{Theorem}
 \newtheorem*{corollary}{Corollary}
+\newtheorem*{proposition}{Proposition}
 \setcounter{secnumdepth}{0}
 % Colors and arrow styles shared by every post in the series
 \definecolor{ink}{HTML}{1F2A44}\definecolor{two}{HTML}{C8553D}
@@ -43,22 +44,22 @@ In this post we'll see what perfection looks like to a bookkeeper.
 
 \section*{What makes 28 work}
 
-Start with the prime factorization, \(28=2^2\cdot 7\). It has two prime-power factors, \(2^2\) and \(7\). Add up the divisors of each one, and factor the results:
+Start with the prime factorization, \(28=2^2\cdot 7\). Think of each of its prime-power factors, \(2^2\) and \(7\), as a supplier. To find out what a factor supplies, add up its divisors and factor the sum:
 
 \begin{itemize}
 \item
-  For \(2^2\) the sum is \(1+2+2^2=7\).
+  For \(2^2\) the sum is \(1+2+2^2=7\). So \(2^2\) supplies one 7.
 \item
-  For \(7\) the sum is \(1+7=8=2^3\).
+  For \(7\) the sum is \(1+7=8=2^3=2\cdot 2\cdot 2\). So \(7\) supplies three 2s.
 \end{itemize}
 
-Every divisor of 28 is a divisor of \(2^2\) times a divisor of \(7\), in exactly one way. So if we multiply out
+The demand comes from twice the number: \(2\cdot 28=2^3\cdot 7\) calls for three 2s and one 7. Supply equals demand, prime by prime.
+
+What does this have to do with being perfect? Every divisor of 28 is a divisor of \(2^2\) times a divisor of \(7\), in exactly one way. So if we multiply the two sums together,
 
 \[(1+2+2^2)(1+7)=7\cdot 2^3=56,\]
 
-we get the sum of \emph{all} the divisors of 28, including 28 itself. The proper divisors add up to 28, so the total is \(2\cdot 28=56\). For any number, being perfect means that all its divisors add up to twice the number.
-
-Now think of each prime-power factor as a supplier. The factor \(2^2\) supplies one 7. The factor \(7\) supplies \(2^3=2\cdot 2\cdot 2\), that is, three 2s. The demand comes from twice the number: \(2\cdot 28=2^3\cdot 7\) calls for three 2s and one 7. Supply equals demand, prime by prime.
+we get the sum of \emph{all} the divisors of 28, including 28 itself. That is the whole supply. The proper divisors add up to 28, so the sum of all the divisors is \(2\cdot 28=56\), and that is the demand. For any number, being perfect means that all its divisors add up to twice the number. In other words, supply equals demand.
 
 \begin{center}
 \resizebox{0.86\textwidth}{!}{\sffamily

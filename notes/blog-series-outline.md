@@ -76,6 +76,8 @@ RULES FOR THE OPENING
 - Introduce terms such as proper divisor, directed graph, vertex, arrow and
   weight naturally, in the sentence where they are first used.
 - One principal everyday comparison. Say where it breaks down.
+- Introduce the comparison BEFORE the calculation it explains, and interpret
+  each result where it is computed, not in a later paragraph.
 - One picture early on. Say in the text what its circles, arrows, weights
   and any special styles stand for.
 - Say plainly why anyone would care, and what is NOT being claimed.

@@ -12,18 +12,18 @@ In this post we'll see what perfection looks like to a bookkeeper.
 
 ## What makes 28 work
 
-Start with the prime factorization, $latex 28=2^2\cdot 7$. It has two prime-power factors, $latex 2^2$ and $latex 7$. Add up the divisors of each one, and factor the results:
+Start with the prime factorization, $latex 28=2^2\cdot 7$. Think of each of its prime-power factors, $latex 2^2$ and $latex 7$, as a supplier. To find out what a factor supplies, add up its divisors and factor the sum:
 
-- For $latex 2^2$ the sum is $latex 1+2+2^2=7$.
-- For $latex 7$ the sum is $latex 1+7=8=2^3$.
+- For $latex 2^2$ the sum is $latex 1+2+2^2=7$. So $latex 2^2$ supplies one 7.
+- For $latex 7$ the sum is $latex 1+7=8=2^3=2\cdot 2\cdot 2$. So $latex 7$ supplies three 2s.
 
-Every divisor of 28 is a divisor of $latex 2^2$ times a divisor of $latex 7$, in exactly one way. So if we multiply out
+The demand comes from twice the number: $latex 2\cdot 28=2^3\cdot 7$ calls for three 2s and one 7. Supply equals demand, prime by prime.
+
+What does this have to do with being perfect? Every divisor of 28 is a divisor of $latex 2^2$ times a divisor of $latex 7$, in exactly one way. So if we multiply the two sums together,
 
 $latex (1+2+2^2)(1+7)=7\cdot 2^3=56$,
 
-we get the sum of *all* the divisors of 28, including 28 itself. The proper divisors add up to 28, so the total is $latex 2\cdot 28=56$. For any number, being perfect means that all its divisors add up to twice the number.
-
-Now think of each prime-power factor as a supplier. The factor $latex 2^2$ supplies one 7. The factor $latex 7$ supplies $latex 2^3=2\cdot 2\cdot 2$, that is, three 2s. The demand comes from twice the number: $latex 2\cdot 28=2^3\cdot 7$ calls for three 2s and one 7. Supply equals demand, prime by prime.
+we get the sum of *all* the divisors of 28, including 28 itself. That is the whole supply. The proper divisors add up to 28, so the sum of all the divisors is $latex 2\cdot 28=56$, and that is the demand. For any number, being perfect means that all its divisors add up to twice the number. In other words, supply equals demand.
 
 ![Supply graph of 28. The vertices are 2 and 7. One arrow, of weight 1, runs from 2 to 7, and three arrows, together of weight 3, run from 7 to 2. The prime 2 needs three and gets three; the prime 7 needs one and gets one.](post1-supply-graph-28.png)
 
