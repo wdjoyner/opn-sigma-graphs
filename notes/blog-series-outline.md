@@ -1,22 +1,25 @@
-# Twelve Ways to See a Perfect Number: blog series outline (revision 2)
+# Twelve Ways to See a Perfect Number: blog series outline (revision 3)
 
 For yetanothermathblog.com. Based on "Graph-theoretical equivalences to the odd perfect number conjecture", **Draft 4** (December 28, 2026), `notes/graph-equivalences-draft4.tex` in this repository (github.com/wdjoyner/opn-sigma-graphs, commit `cbcce0f`).
 
-First outline by Neon (Gemini). Revised by Claude. Refereed by ChatGPT. Edited by David Joyner. Revision 2 (December 29, 2026) responds to ChatGPT's report and adds the historical background in Post 1.
+First outline by Neon (Gemini). Revised by Claude. Refereed by ChatGPT. Edited by David Joyner. Revision 2 (December 29, 2026) responds to ChatGPT's report and adds the historical background. Revision 3 (December 30, 2026) sets a new reader level and the example–abstraction–example pattern, following the referee reports by Neon and ChatGPT on Post 1, and adds Post 0.
 
 **Theme.** Mathematicians often attack a hard problem by restating it. Each post restates the same problem, then asks what the new version gains, what it loses and what stays open.
 
-Each post has two layers:
+**Reader.** Has studied high-school algebra, including prime factorization, exponents and elementary algebraic notation. Has not necessarily studied graph theory or university-level number theory.
 
-1. **Opening** (about 220–350 words, drafted below; Post 1 runs to about 520). For anyone who can multiply. No specialized notation, no unexplained terms.
-2. **The mathematics** (outlined below). For readers with some undergraduate mathematics. It ends with *What have we gained?* and *Try it yourself*.
+Each post has two tiers:
 
-A signpost sentence separates the layers, so a general reader knows where they may stop without having missed the point.
+1. **Opening.** Concrete: one or two numbers worked out in full, with the picture and the everyday comparison. New ideas are named as they appear.
+2. **The precise version.** The same ideas in general notation, with the theorem and its proof, then back to examples. It ends with *What have we gained?* and *Try it yourself*.
+
+The tiers differ in abstraction and depth, not in the arithmetic they expect of the reader. The transition should invite the reader on.
 
 ## Series map
 
 | Post | Title | Results in Draft 4 |
 | --- | --- | --- |
+| 0 | Twelve Ways to See a Perfect Number: An Introduction | History, road map (no results) |
 | | **Part I. Drawing a number** | |
 | 1 | Balancing the Books: Perfect Numbers as Supply and Demand | Defect form, Thm 3.1 |
 | 2 | A Number Drawn as a Grid | Product of paths, Thm 3.2 |
@@ -42,30 +45,55 @@ A signpost sentence separates the layers, so a general reader knows where they m
 Write a blog post for yetanothermathblog.com from the outline below and the
 attached LaTeX paper (Draft 4, December 28, 2026). American English spelling.
 
-TWO LAYERS
-- Begin with the drafted Opening. You may polish it, but keep it free of
-  symbols and unexplained terms, and keep its worked example.
-- Then the signpost sentence, then the mathematics.
+READER
+- Has studied high-school algebra: prime factorization, exponents, and
+  elementary algebraic notation such as n = 2m or a formula with subscripts.
+- Has not necessarily studied graph theory or university-level number theory.
+- Do not explain elementary mathematics (what a prime is, what 2^3 means).
+  Do define every specialized concept at the point where it is first needed.
+
+TWO TIERS
+- The Opening, then "The precise version". They differ in mathematical
+  abstraction and depth, NOT in arithmetic literacy.
+- Start from the drafted Opening. Keep its worked example and its comparison,
+  but adapt it to this reader. The drafts of Posts 2-12 were written for an
+  earlier, more elementary level.
+- Make the transition inviting: say what the general version will let us do
+  that the examples could not. Never tell readers that they can stop.
+
+PATTERN: EXAMPLE - ABSTRACTION - EXAMPLE
+- Introduce every abstract notion through a number already worked out, state
+  it in general, then apply it to an example again.
+- Unpack a nested formula from the inside out on a specific number before
+  stating it, as Post 1 does for w(3,2) with n = 135.
+- After a theorem, say what it means for an example that satisfies it and
+  one that does not.
 
 RULES FOR THE OPENING
-- Reader: curious, can multiply, has not studied mathematics at university.
-- Paragraphs of one to four sentences.
 - First two sentences: what the series is, and what this post is about.
-- A worked example with small numbers, checkable by hand, before any
-  general statement.
+- Use exponent notation from the beginning: 28 = 2^2 * 7. Write repeated
+  factors (2 * 2 * 2) only when counting copies helps the comparison.
+- Introduce terms such as proper divisor, directed graph, vertex, arrow and
+  weight naturally, in the sentence where they are first used.
 - One principal everyday comparison. Say where it breaks down.
-- One picture, before the first formula.
+- One picture early on. Say in the text what its circles, arrows, weights
+  and any special styles stand for.
 - Say plainly why anyone would care, and what is NOT being claimed.
-- Elementary arithmetic (1 + 2 + 4 = 7) is welcome. Not allowed before the
-  signpost: sigma(n), valuation, abundancy, matroid, Laplacian, bipartite,
-  equivalence class, isomorphic, "clearly".
-- Link names and standard terms (Wikipedia or MathWorld) for the curious.
+- Keep general formulas, and sigma(n), v_r(m) and the like, for the precise
+  version.
+- Paragraphs of one to four sentences. Link names and standard terms.
 
 RULES FOR THE MATHEMATICS
-- Define every symbol before using it. Restate only the notation this post
-  needs, in one or two sentences; do not assume the reader has seen it.
+- Define every symbol before using it. Restate the notation this post needs,
+  each item with a one-line example; do not assume the reader has seen it.
+- Explain notation that high school may not cover: the product sign, "q | n"
+  for "q divides n", and the convention that v_r(m) = 0 when r does not
+  divide m.
 - Say each theorem in words immediately before or after stating it.
-- Prove short results. For long ones, give the idea and point to the paper.
+- When a condition is both necessary and sufficient, say so and say what each
+  half means.
+- Prove short results completely, including edge cases. For long ones, give
+  the idea and point to the paper.
 - Cite results by NAME, with the Draft 4 number in parentheses.
 - "OPN conjecture" = the claim that no odd perfect number exists. Never use
   "OPN" alone as a statement; it could mean the conjecture or its opposite.
@@ -76,23 +104,29 @@ RULES FOR THE MATHEMATICS
   has not been established; (3) observed by computation; (4) open question.
 
 CLOSING SECTIONS
-- "What have we gained?": two or three sentences on what this version makes
-  possible, what it loses, and what stays open. An equivalent statement is
-  not progress toward a proof by itself. Do not just name a field of
-  mathematics.
-- "Try it yourself": the one or two exercises given in the outline.
+- "What have we gained?": what this version makes possible, what it loses,
+  and what stays open. Include one concrete payoff if there is one. An
+  equivalent statement is not progress toward a proof by itself. Do not just
+  name a field of mathematics.
+- "Try it yourself": the exercises given in the outline, two or three.
 
 FORMAT
 - WordPress math: $latex ...$ only. No $...$ and no $$...$$.
 - Subscripts: \sb{...} instead of _ (underscores turn into italics).
-- Diagrams: high-resolution PNG files with alt text. They may be made with
-  TikZ and exported; do not paste TikZ, SVG or ASCII art into the post. Use
-  the same colors and arrow style in every post. The first image is the
-  thumbnail, so make it the picture described in the outline.
-- Length: 1,200-1,600 words including the opening. Exception: Post 11 may
-  run to about 2,000. Shorten proofs to sketches before cutting examples.
-- Code: where computations are quoted, link examples/graph_equivalences.py
-  in github.com/wdjoyner/opn-sigma-graphs and name the commit used.
+- Diagrams: high-resolution PNG files with alt text, exported from TikZ. Do
+  not paste TikZ, SVG or ASCII art into the post. Use the same colors and
+  styles in every post: a filled circle for a prime that divides n, a dashed
+  open circle for one that only receives, red for the prime 2, blue for odd
+  primes. The first image is the thumbnail, so make it the picture described
+  in the outline.
+- Also produce a proofreading copy in LaTeX (12pt Times, letter paper,
+  pdflatex) with the TikZ code inline and exactly the same wording.
+- Length: about 1,500-2,200 words. Do not cut examples or proofs to save
+  space; cut side remarks first.
+- Code: show complete output for at least one example that satisfies the
+  condition and one that does not. Where the paper's computations are quoted,
+  link examples/graph_equivalences.py in github.com/wdjoyner/opn-sigma-graphs
+  and name the commit used.
 
 TOP OF POST (one line, italic)
 "The paper behind this series was written by the AI models Claude (credited
@@ -101,67 +135,50 @@ not been independently certified by a human referee."
 Then links to the previous post, next post and series index.
 ```
 
-### Shared notation (paste only the lines a post needs)
+### Shared notation (paste only the lines a post needs, each with an example)
 
 - `n` is a positive integer; for each prime `q` dividing it, `a_q` is the exponent of `q`. *(Posts 2–12)*
 - `σ(n)` is the sum of all divisors of `n`, including `n`. Perfect means `σ(n) = 2n`. *(2–12)*
 - The *local sum* of `q` is `σ(q^{a_q}) = 1 + q + … + q^{a_q}`. *(3–6, 10–12)*
-- `v_r(m)` is the exponent of the prime `r` in `m`. *(3–6, 9–12)*
-- `w(s,r) = v_r(σ(s^{a_s}))` is the number of copies of `r` that `s` supplies. *(5, 6, 10, 11)*
+- `v_r(m)` is the exponent of the prime `r` in `m`, and is 0 when `r` does not divide `m`. Example: `v_2(40) = 3`, `v_7(40) = 0`. *(3–6, 9–12)*
+- `w(s,r) = v_r(σ(s^{a_s}))` is the number of copies of `r` that `s` supplies. Example for `n = 135`: `w(3,2) = v_2(σ(3³)) = v_2(40) = 3`. *(5, 6, 10, 11)*
 - `I(n) = σ(n)/n` is the abundancy index. Perfect means `I(n) = 2`. *(4, 8, 9, 12)*
 - *Closed odd support* means that every odd prime factor of `σ(n)` divides `n`. *(5, 6, 11)*
 
 ---
 
+## Post 0. Twelve Ways to See a Perfect Number: An Introduction
+
+**Written:** `blog-posts/opn-blog-post-00.md`. Perfect numbers, the origins of the word, the unsolved problem, a road map of the twelve posts, and what the reader needs to know. It can serve as the series index once links are added.
+
+- Historical sources: Euclid, *Elements* VII (definition) and IX.36; Genesis 1; Exodus 26:2; Quran 7:54 (six days) and 36:39 (stages of the moon, which commentators count as 28); Philo, *On the Creation*; Augustine, *City of God* XI.30.
+- Keep the scriptural material descriptive and respectful. David's own remark, "I have always suspected a connection", stays in his voice. Say plainly that there is no known evidence that scripture suggested the Greek name.
+
+---
+
 ## Post 1. Balancing the Books: Perfect Numbers as Supply and Demand
 
-### Opening (draft)
+**Written.** The current text is `blog-posts/opn-blog-post-01.md` (December 30, 2026), and it is the model for the level and pattern of the later posts. It replaces the opening that was drafted here. The history of the word "perfect" is now in Post 0.
 
-> This is the first of twelve posts about one of the oldest unsolved problems in mathematics, and about some pictures that might help us think about it.
->
-> The number 28 can be divided evenly by 1, 2, 4, 7 and 14. Add those up and you get 28 again. The ancient Greeks called such numbers *perfect*. The first few are 6, 28, 496 and 8128.
->
-> Perfect numbers have attracted more than mathematicians. The Bible never mentions the idea, which is Greek, but the first two perfect numbers turn up in it anyway. In Genesis the world is made in 6 days. In Exodus the linen curtains of the tabernacle are each [28 cubits long](https://www.biblegateway.com/verse/en/Exodus%2026:2).
->
-> Later readers who knew their Greek arithmetic couldn't leave that alone. In the first century, [Philo of Alexandria](https://en.wikipedia.org/wiki/Philo_of_Alexandria) connected the 6 days of creation, and the 28 days he gave the moon to go around, with the perfection of those numbers. Four centuries later [Augustine](https://bkv.unifr.ch/en/works/cpl-313/versions/the-city-of-god/divisions/331) went further: creation took six days *because* six is perfect. The meaning was supplied by the readers, not by the text, but it shows how long these numbers have fascinated people.
->
-> Our question is more down to earth. All the perfect numbers above are even. Is there an *odd* one?
->
-> Nobody knows. In 2012 Pascal Ochem and Michaël Rao [proved](https://www.ams.org/mcom/2012-81-279/S0025-5718-2012-02563-4/) that an odd perfect number must have more than 1,500 digits, and Ochem has since [reported](https://mathworld.wolfram.com/OddPerfectNumber.html) pushing that past 2,200. Yet nobody has proved that there isn't one.
->
-> Here is a way to see what makes 28 work. A *prime* is a number like 2, 3, 5 or 7 that can't be broken into smaller factors. Break 28 into pieces, each built from a single prime: 4 = 2 × 2, and 7. Treat each piece as a small supplier, and add up its divisors:
->
-> - 4 gives 1 + 2 + 4 = 7. It *supplies* one 7.
-> - 7 gives 1 + 7 = 8 = 2 × 2 × 2. It *supplies* three 2s.
->
-> Why look at the pieces separately? Because every divisor of 28 is a divisor of 4 times a divisor of 7. So (1 + 2 + 4) × (1 + 7), multiplied out, is the sum of *all* the divisors of 28, including 28 itself. That is 7 × 8 = 56, twice 28.
->
-> Now look at the demand. Twice 28 is 2 × 2 × 2 × 7, which calls for three 2s and one 7. Supply equals demand exactly, and that is what "perfect" means.
->
-> Try the odd number 135 = 27 × 5. The piece 27 gives 1 + 3 + 9 + 27 = 40 = 2 × 2 × 2 × 5, and the piece 5 gives 1 + 5 = 6 = 2 × 3. Together they supply four 2s, one 3 and one 5. But twice 135 is 2 × 3 × 3 × 3 × 5, which calls for one 2, three 3s and one 5. Too many 2s, not enough 3s. The books don't balance.
->
-> So the old question becomes: can the books ever balance for an odd number?
-
-**Signpost:** "Drawing an arrow from each supplier to what it supplies turns this bookkeeping into a graph. The rest of this post makes that precise."
-
-**Lead picture:** two circles, 2 and 7; one arrow from 2 to 7, three arrows from 7 to 2.
+**Lead picture:** the σ-graph of 28, with its weights.
 
 ### The mathematics
 
 - State that `σ` is multiplicative on coprime factors, `σ(28) = (1+2+4)(1+7)`, and that the whole series rests on this.
 - Define `v_r`, local sums, `w(s,r)` and the extended σ-graph `G(n)`. No loops, because `q` never divides `σ(q^a)`.
 - **Defect form (Thm 3.1).** For `n > 1`, `n` is perfect iff every vertex `r` of `G(n)` has weighted in-degree `v_r(2n)`. Prove it, including the case where 2 is not a vertex.
-- Odd case in words: each prime of `n` receives exactly its exponent, 2 receives exactly one unit, and nothing else appears.
-- Examples: 28 (balanced) and 135 (not).
+- Odd case as a corollary: `n` is perfect iff each prime of `n` receives exactly its exponent, 2 receives exactly one unit, and nothing else is supplied. The three conditions are necessary, and together sufficient.
+- Vertices that only receive: primes dividing `σ(n)` but not `n`, such as 2 for `n = 135`.
+- Examples: 28 (balanced), 135 (not), and 9, where 2 is not a vertex.
 - Mention Euler's theorem in one sentence, to be proved in Post 3: in an odd perfect number exactly one prime occurs an odd number of times.
-- Historical sources, if more detail is wanted: Euclid, *Elements* VII (definition) and IX.36; Genesis 1; Exodus 26:2; Philo, *On the Creation*; Augustine, *City of God* XI.30. Keep the biblical material descriptive. Do not suggest that the biblical authors had perfect numbers in mind.
 
 **What have we gained?** The books turn one equation about a huge number into many small local accounts, one for each prime, and that is how computer searches rule out candidates. Nothing has been lost, since the accounts are equivalent to the equation, but nothing has been proved either.
 
 **Try it yourself**
 
 1. Draw the supply graph of 496 = 16 × 31 and check that it balances.
-2. Do the same for 30 = 2 × 3 × 5. Which prime is oversupplied?
+2. Do the same for 30 = 2 × 3 × 5. Which primes get too many deliveries, and which gets too few?
+3. For 45 = 3² × 5, find the nonzero weights, the vertices that only receive, and which of the three conditions hold.
 
 **Next:** a different picture, using all the divisors at once.
 
@@ -648,8 +665,10 @@ Then links to the previous post, next post and series index.
 
 ## Editor's checklist
 
-- [ ] Someone outside mathematics has read the opening aloud and can say what the post is about.
-- [ ] The opening has a worked example and no undefined term.
+- [ ] Someone who knows high-school algebra, but no graph theory, has read the post and can say what it is about.
+- [ ] Every abstract definition comes after an example and is followed by one.
+- [ ] The opening has a worked example, exponent notation and no undefined term.
+- [ ] The transition invites the reader on.
 - [ ] The first image makes sense as a thumbnail.
 - [ ] Examples outside a theorem's domain are identified, with the change explained.
 - [ ] Each claim is marked as known, proved in the project, computed, or open.
