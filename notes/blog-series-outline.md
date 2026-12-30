@@ -56,7 +56,7 @@ TWO TIERS
 - The Opening, then "The precise version". They differ in mathematical
   abstraction and depth, NOT in arithmetic literacy.
 - Start from the drafted Opening. Keep its worked example and its comparison,
-  but adapt it to this reader. The drafts of Posts 2-12 were written for an
+  but adapt it to this reader. The drafts of Posts 3-12 were written for an
   earlier, more elementary level.
 - Make the transition inviting: say what the general version will let us do
   that the examples could not. Never tell readers that they can stop.
@@ -186,29 +186,9 @@ Then links to the previous post, next post and series index.
 
 ## Post 2. A Number Drawn as a Grid
 
-### Opening (draft)
+**Written.** The current text is `blog-posts/opn-blog-post-02.md` (December 30, 2026). It replaces the opening that was drafted here.
 
-> Last time we met perfect numbers, such as 28, and treated their prime pieces as suppliers. This time we will draw a number as a picture and ask whether the picture alone can tell us that it is perfect.
->
-> Here are the divisors of 28, arranged in a grid. Each step to the right multiplies by 2, and the step up multiplies by 7:
->
-> 7 – 14 – 28
-> 1 – 2 – 4
->
-> Add all six numbers and you get 56, which is exactly twice the number in the top corner. That is what makes 28 perfect.
->
-> Now take 45 = 3 × 3 × 5. Its divisors make a grid of *exactly the same shape*. Each step to the right multiplies by 3, and the step up multiplies by 5:
->
-> 5 – 15 – 45
-> 1 – 3 – 9
->
-> This time the total is 78, well short of twice 45. The shape is the same but the verdict is different.
->
-> That is the lesson of this post. Every whole number has a grid, sometimes in three, four or more dimensions. The shape does tell us something: how many divisors there are, for instance. But it can't tell us whether a number is perfect, because two numbers with the same shape can have different verdicts. For that we need the labels.
-
-**Signpost:** "Now let's say this for every number, in any number of dimensions."
-
-**Lead picture:** the two grids side by side, with totals 56 = 2 × 28 and 78 ≠ 2 × 45.
+**Lead picture:** the grids of 12, 28 and 45 side by side: one shape, three verdicts (abundant, perfect, deficient).
 
 ### The mathematics
 
@@ -216,13 +196,16 @@ Then links to the previous post, next post and series index.
 - **Product of paths (Thm 3.2).** With weight `∏ q_i^{j_i}` at `(j_1,…,j_k)`, `n` is perfect iff the total weight is twice the weight of the top corner. Short proof.
 - What the unlabeled graph knows: the multiset of exponents, hence `τ(n)` and `ω(n)`. What it cannot decide: perfection, since replacing the primes by large ones gives a deficient number with the same grid. (Draft 4 says that it "carries no information"; that is too strong and should not be copied.)
 - The shape is still constrained. By Euler's theorem (Post 3), the grid of an odd perfect number has exactly one side with an odd exponent.
+- Added in writing: the bound `σ(q^a)/q^a < q/(q−1)`; no odd perfect number has a flat grid (at least three different primes; classical, and Nielsen has at least ten); every shape contains a deficient number.
 - Preview of Post 12: Descartes's impostor also passes this test, if 22021 is treated as a prime and formal divisors are used.
 
 **What have we gained?** The grid separates what depends only on the exponents from what depends on the primes. It loses the primes, so it cannot decide perfection alone. Which grids could belong to an odd perfect number is partly answered by Euler's theorem and otherwise open.
 
 **Try it yourself**
 
-1. Find three numbers with the same grid as 45. Is any of them perfect?
+1. Draw the grid of 496 with its labels, and check that it is perfect.
+2. Find two more numbers with the same grid as 28, one abundant and one deficient.
+3. Show that the bound for the primes 3, 5 and 7 exceeds 2, and check that 945 is abundant.
 
 **Next:** one graph that holds every number at once.
 
