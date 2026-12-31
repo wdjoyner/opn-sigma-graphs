@@ -136,10 +136,11 @@ FORMAT
   link examples/graph_equivalences.py in github.com/wdjoyner/opn-sigma-graphs
   and name the commit used.
 
-TOP OF POST (one line, italic)
-"The paper behind this series was written by the AI models Claude (credited
-as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. It has
-not been independently certified by a human referee."
+TOP OF POST (one line, italic, with the words "paper behind this series"
+linked to the paper; replace N by the post's number)
+"Twelve Ways to See a Perfect Number, Part N. The paper behind this series
+was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed
+by Gemini, and edited by David Joyner."
 Then links to the previous post, next post and series index.
 ```
 
