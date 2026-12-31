@@ -57,7 +57,7 @@ TWO TIERS
 - The Opening, then "The precise version". They differ in mathematical
   abstraction and depth, NOT in arithmetic literacy.
 - Start from the drafted Opening. Keep its worked example and its comparison,
-  but adapt it to this reader. The drafts of Posts 3-12 were written for an
+  but adapt it to this reader. The drafts of Posts 4-12 were written for an
   earlier, more elementary level.
 - Make the transition inviting: say what the general version will let us do
   that the examples could not. Never tell readers that they can stop.
@@ -222,27 +222,9 @@ Then links to the previous post, next post and series index.
 
 ## Post 3. One Infinite Catalog
 
-### Opening (draft)
+**Written.** The current text is `blog-posts/opn-blog-post-03.md` (December 31, 2026). It replaces the opening that was drafted here.
 
-> In this series we are looking for an odd perfect number, or for a reason that there isn't one. In Post 1 we saw that each prime-power piece of a number supplies certain primes, and that a number is perfect when supply matches demand.
->
-> So far we have drawn a new picture for each number. Let's instead imagine one enormous catalog, listing every possible supplier and what it ships. A few entries:
->
-> - 9 ships one 13 (because 1 + 3 + 9 = 13)
-> - 169, which is 13 squared, ships one 3 and one 61 (because 1 + 13 + 169 = 183 = 3 × 61)
-> - 61 ships one 2 and one 31 (because 1 + 61 = 62 = 2 × 31)
->
-> Finding an odd perfect number means choosing a finite list of odd suppliers from this catalog. There are three rules. Use each prime at most once, so 3 × 3 and 3 × 3 × 3 × 3 can't both be on the list. Supply must match demand exactly, with nothing missing and nothing left over. And the number 2 must be supplied exactly once, because we are aiming for *twice* an odd number.
->
-> Watch what happens if you try. Pick 9. It ships a 13, so 13 has to be part of your number. Suppose you put in 13 squared. That ships a 61, so 61 must be in too. That ships a 31, and so on. Each purchase creates new obligations.
->
-> The rule about 2 is stronger than it looks. Some suppliers, like 9 and 169, ship no 2s at all. Others, like 61, ship at least one. Since only one 2 is allowed, a list can contain exactly one supplier of the second kind. Leonhard Euler worked this out in the eighteenth century, and it is still the first thing anyone learns about odd perfect numbers.
->
-> For one to exist, the chase must stop, with every account settled at the same moment. Nobody has seen that happen, and nobody has proved that it can't.
-
-**Signpost:** "The catalog is really a graph with infinitely many vertices. Here is the exact statement."
-
-**Lead picture:** suppliers on the left (9, 169, 61), primes on the right (2, 3, 13, 31, 61), arrows as above.
+**Lead picture:** a corner of the catalog, with the suppliers of 28 shaded. Second picture: the dead end `{3², 13², 61², 97²}`.
 
 ### The mathematics
 
@@ -250,6 +232,7 @@ Then links to the previous post, next post and series index.
 - **One fixed graph (Thm 3.5).** An odd perfect number exists iff `𝒰` has a finite nonempty left set `T` with odd distinct bases such that `deg_T(r) = a` if `r^a ∈ T`, `1` if `r = 2`, and `0` otherwise. For fixed `n` this is the bipartite supply graph of `n`.
 - Even analog: `T = {4, 7}`, with the condition at 2 changed to `a + 1`.
 - `T = {3², 7², 11², 13²}` has right-degrees 2 at 3, 1 at 7, 0 at 11, 1 at 13, 2 at 19, 1 at 61. It fails in two ways: 19 and 61 are supplied but not wanted, while 7, 11, 13 and 2 are undersupplied.
+- Added in writing: the selection `{3², 13², 61², 97²}` supplies three 3s when only two are allowed, so no odd perfect number has all four of these prime-power factors. The surplus of `{3², 7², 11², 13²}` multiplies to 22021, and `σ` of a pretended prime 22021 supplies exactly what is missing (preview of Post 12).
 - **Euler's theorem (classical), with proof.** For odd `n`, the condition `v_2(σ(n)) = 1` holds iff `n = p^e m^2` with `p` prime, `p ∤ m` and `p ≡ e ≡ 1 (mod 4)`. So every odd perfect number has this form.
   - `σ(q^a)` is a sum of `a + 1` odd numbers, so it is even iff `a` is odd. Exactly one exponent `e` is therefore odd.
   - For that prime, `σ(p^e) = (1+p)(1+p²+…+p^{e−1})` must be 2 mod 4. The first factor gives `p ≡ 1 (mod 4)`. The second must be odd, and it has `(e+1)/2` odd terms, so `e ≡ 1 (mod 4)`.
@@ -260,7 +243,9 @@ Then links to the previous post, next post and series index.
 
 **Try it yourself**
 
-1. Start with 3 × 3 × 3 × 3 = 81. What does it ship? Choose a power of that prime and follow the chain for three more steps.
+1. Start with 3⁴ and follow the chain for three more steps, choosing even powers.
+2. Which of 3, 5, 5³, 7², 13 and 17⁵ does Euler's theorem allow?
+3. Show that `q²` supplies a 3 whenever `q` leaves the remainder 1 when divided by 3, and say what this means if 3 has exponent 2.
 
 **Next:** turning multiplication into addition.
 

@@ -2,7 +2,7 @@
 
 When I was a teenager, many years ago, the odd perfect number (OPN) conjecture was the first serious mathematical question that grabbed my attention, and it led to a lifelong love of mathematics. This series is written with teens in mind, in the hope that it inspires some of them in the same way.
 
-*These blog posts are based on an unpublished, AI-written [expository paper](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex), with significant edits by David Joyner. The paper collects several statements equivalent to the OPN conjecture, some known and some possibly new.*
+*These blog posts are based on an unpublished, AI-written [expository paper](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex), with significant edits by David Joyner. The paper collects several statements equivalent to the OPN conjecture, some known and some possibly new. The posts were drafted with the help of AI.*
 
 Some numbers are exactly the sum of their parts.
 

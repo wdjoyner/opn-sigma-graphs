@@ -1,0 +1,337 @@
+\documentclass[12pt,letterpaper]{article}
+% Proofreading copy. Generated from opn-blog-post-03.md; the wording is identical.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,xcolor,parskip}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[mathlines]{lineno}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{proposition}{Proposition}
+\setcounter{secnumdepth}{0}
+% Colors and arrow styles shared by every post in the series
+\definecolor{ink}{HTML}{1F2A44}\definecolor{two}{HTML}{C8553D}
+\definecolor{odd}{HTML}{2B6F8A}\definecolor{good}{HTML}{2E7D4F}
+\definecolor{bad}{HTML}{B3261E}\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{c1}{HTML}{2B6F8A}\definecolor{c2}{HTML}{C8553D}
+\definecolor{c3}{HTML}{D9A441}\definecolor{c4}{HTML}{5B7F5E}
+\definecolor{c5}{HTML}{6C5B8C}
+\tikzset{prime/.style={circle,draw=ink,line width=1.4pt,minimum size=17mm,
+    font=\bfseries\LARGE,text=white,fill=#1},
+  ship/.style={-{Stealth[length=3.4mm]},line width=1.6pt,draw=#1},
+  tag/.style={align=center,font=\normalsize}}
+\title{One Infinite Catalog}
+\author{}
+\date{Proofreading copy, December 31, 2026}
+\begin{document}
+\maketitle
+\linenumbers % delete this line to remove the line numbers
+\emph{Twelve Ways to See a Perfect Number, Part 3. The \href{https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex}{paper behind this series} was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner.}
+
+This is the third of twelve posts about perfect numbers, the numbers that equal the sum of their proper divisors. In this one we stop testing numbers one at a time, and set out to \emph{build} an odd perfect number instead.
+
+We will use the idea of Part 1. Each prime-power factor of a number \(n\) is a supplier. To find out what it supplies, we add up its divisors and factor the sum. The demand is the prime factorization of \(2n\), and \(n\) is perfect when supply and demand agree.
+
+\section*{Why a catalog?}
+
+In Part 1 we drew a new graph for every number. That is wasteful, because the same suppliers keep turning up. The factor \(3^2\) appears in \(45=3^2\cdot 5\), in \(63=3^2\cdot 7\), and in infinitely many other numbers. Each time it supplies the same thing, one 13, because \(1+3+3^2=13\). What a supplier supplies doesn't depend on the number it is part of.
+
+So we only have to work it out once. Imagine an enormous mail-order catalog, with an entry for every prime power and a list of what it supplies:
+
+\begin{itemize}
+\item
+  \(3^2\) supplies one 13, since \(1+3+3^2=13\).
+\item
+  \(5\) supplies one 2 and one 3, since \(1+5=6=2\cdot 3\).
+\item
+  \(7\) supplies three 2s, since \(1+7=8=2^3\).
+\item
+  \(13^2\) supplies one 3 and one 61, since \(1+13+13^2=183=3\cdot 61\).
+\end{itemize}
+
+\begin{center}
+\resizebox{0.86\textwidth}{!}{\sffamily
+\begin{tikzpicture}[
+ sup/.style={rectangle,rounded corners=2mm,draw=ink,line width=1.3pt,minimum width=20mm,minimum height=10mm,fill=white,text=ink,font=\Large},
+ pick/.style={sup,fill=ink!18,line width=2.4pt},
+ pr/.style={circle,draw=ink,line width=1.3pt,minimum size=11mm,font=\bfseries\large,text=white,fill=#1,inner sep=0pt}]
+\node[font=\bfseries\Large] at (4.5,2.4){One catalog for every number};
+\node[font=\bfseries\large] at (0,1.3){suppliers};\node[font=\bfseries\large] at (9,1.3){primes supplied};
+\node[pick](a) at (0,0){$2^2$};\node[sup](b) at (0,-1.6){$3^2$};\node[sup](c) at (0,-3.2){$5$};\node[pick](d) at (0,-4.8){$7$};\node[sup](e) at (0,-6.4){$13^2$};
+\node[pr=two](r2) at (9,0){2};\node[pr=odd](r3) at (9,-1.6){3};\node[pr=odd](r7) at (9,-3.2){7};\node[pr=odd](r13) at (9,-4.8){13};\node[pr=odd](r61) at (9,-6.4){61};
+\draw[ship=odd,line width=2.6pt](a)--(r7);
+\draw[ship=odd](b)--(r13);
+\draw[ship=two](c)--(r2);\draw[ship=odd](c)--(r3);
+\draw[ship=two,line width=2.6pt](d) to[bend left=5](r2);\draw[ship=two,line width=2.6pt](d)--(r2);\draw[ship=two,line width=2.6pt](d) to[bend right=5](r2);
+\draw[ship=odd](e)--(r3);\draw[ship=odd](e)--(r61);
+\node[font=\LARGE] at (0,-7.7){$\vdots$};\node[font=\LARGE] at (9,-7.7){$\vdots$};
+\node[tag] at (4.5,-8.5){The shaded suppliers $2^2$ and $7$ are the ones that make up $28$.};
+\end{tikzpicture}}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} A catalog drawn as two columns. On the left are the suppliers 2 squared, 3 squared, 5, 7 and 13 squared. On the right are the primes 2, 3, 7, 13 and 61. Arrows run from each supplier to the primes it supplies. The suppliers 2 squared and 7, which make up 28, are shaded.\end{minipage}
+\end{center}
+
+The picture shows a small corner of the catalog. The boxes on the left are suppliers, and the circles on the right are the primes they supply. As in Part 1, an arrow is one delivery, so there are three arrows from 7 to 2. The three dots at the bottom of each column are a reminder that the catalog never ends.
+
+Now every number is a \emph{selection} from the catalog. The number 28 is the selection \(2^2\) and \(7\), which is shaded. Instead of asking whether some number is perfect, we can go shopping: which selections balance?
+
+\section*{The rules of shopping}
+
+To make an odd perfect number, a selection has to follow these rules.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Choose finitely many suppliers, all of them powers of odd primes.
+\item
+  Use each prime at most once. A number can't contain both \(3^2\) and \(3^4\), because its factorization has only one power of 3.
+\item
+  If you choose \(q^a\), then the prime \(q\) must be supplied exactly \(a\) times.
+\item
+  The prime 2 must be supplied exactly once, because the demand is \emph{twice} an odd number.
+\item
+  Nothing else may be supplied at all.
+\end{enumerate}
+
+Here the comparison with a real catalog breaks down. A real customer may leave things out, or buy a little too much. We can't. Every item that arrives has to be wanted, and that makes shopping hard.
+
+\section*{A shopping trip}
+
+Let's try. Choose \(3^2\) as the first supplier.
+
+\begin{itemize}
+\item
+  \(3^2\) supplies a 13. By rule 5, somebody has to want it, so a power of 13 must be on our list. Let's take \(13^2\).
+\item
+  \(13^2\) supplies one 3 and one 61. So a power of 61 must be on the list. Let's take \(61^2\).
+\item
+  \(61^2\) supplies one 3, one 13 and one 97, since \(1+61+61^2=3783=3\cdot 13\cdot 97\). So a power of 97 must be on the list. Let's take \(97^2\).
+\item
+  \(97^2\) supplies one 3 and one 3169, since \(1+97+97^2=9507=3\cdot 3169\).
+\end{itemize}
+
+Stop there and look at the prime 3.
+
+\begin{center}
+\resizebox{0.86\textwidth}{!}{\sffamily
+\begin{tikzpicture}[
+ pick/.style={rectangle,rounded corners=2mm,draw=ink,line width=2pt,minimum width=20mm,minimum height=10mm,fill=ink!18,text=ink,font=\Large},
+ pr/.style={circle,draw=ink,line width=1.3pt,minimum size=13mm,font=\bfseries\large,text=white,fill=odd,inner sep=0pt}]
+\node[font=\bfseries\Large] at (5,1.7){A dead end: too many 3s};
+\node[pick](a) at (0,0){$3^2$};\node[pick](b) at (0,-2){$13^2$};\node[pick](c) at (0,-4){$61^2$};\node[pick](d) at (0,-6){$97^2$};
+\node[pr,draw=bad,line width=3pt](r3) at (8,0){3};\node[pr](r13) at (8,-2){13};\node[pr](r61) at (8,-4){61};\node[pr](r97) at (8,-6){97};
+\node[pr,fill=paper,draw=odd,text=odd,dashed,line width=2pt](rz) at (8,-8){3169};
+\draw[ship=odd](a)--(r13);
+\draw[ship=bad](b)--(r3);\draw[ship=odd](b)--(r61);
+\draw[ship=bad](c)--(r3);\draw[ship=odd](c)--(r13);\draw[ship=odd](c)--(r97);
+\draw[ship=bad](d)--(r3);\draw[ship=odd](d)--(rz);
+\node[tag,anchor=west] at (9.2,0){needs 2, gets 3: \textcolor{bad}{\bfseries too many}};
+\node[tag,anchor=west] at (9.2,-2){needs 2, gets 2: \textcolor{good}{\bfseries balanced}};
+\node[tag,anchor=west] at (9.2,-4){needs 2, gets 1 so far};
+\node[tag,anchor=west] at (9.2,-6){needs 2, gets 1 so far};
+\node[tag,anchor=west] at (9.2,-8){not chosen yet};
+\end{tikzpicture}}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\small\textbf{Image description (alt text).} Four chosen suppliers, 3 squared, 13 squared, 61 squared and 97 squared, with arrows to the primes they supply. Three arrows arrive at the prime 3, which needs only two. The prime 13 needs two and gets two. The primes 61 and 97 need two and have one so far. The prime 3169 is dashed because no power of it has been chosen yet.\end{minipage}
+\end{center}
+
+We chose \(3^2\), so we need exactly two 3s. We already have three of them, one each from \(13^2\), \(61^2\) and \(97^2\). The bright red arrows in the picture are the ones that cause the trouble.
+
+Could we fix this by choosing more suppliers? No.~New suppliers can only add deliveries, and a delivery can never be sent back. So this trip is over, whatever we might have bought next.
+
+That is more than one failed attempt. It proves that no odd perfect number has \(3^2\), \(13^2\), \(61^2\) and \(97^2\) among its prime-power factors. With a few lines of arithmetic we have ruled out infinitely many numbers.
+
+It doesn't rule out \(3^2\) itself. At each step we made a choice, and we could go back and choose \(13\), or \(13^4\), or some other power instead. Each choice opens a new branch. Computer searches for odd perfect numbers work much like this, following an enormous number of branches and trying to show that every one of them dies.
+
+Two questions come up right away. How do we state exactly what we are looking for? And are there choices we never need to try? The precise version answers both, and the second answer is a famous theorem.
+
+\section*{The precise version}
+
+\textbf{The notation.} We need three things from Part 1. The sum of all the divisors of \(m\) is \(\sigma(m)\), so \(\sigma(3^2)=13\). For a prime \(r\), the exponent of \(r\) in the factorization of \(m\) is \(v\sb{r}(m)\), and it is 0 if \(r\) doesn't divide \(m\). For example, \(\sigma(13^2)=183=3\cdot 61\), so \(v\sb{3}(183)=1\) and \(v\sb{5}(183)=0\). Finally, \(\sigma(n)\) is the product of the numbers \(\sigma(q^a)\), where \(q^a\) runs over the prime-power factors of \(n\).
+
+\textbf{The catalog as a graph.} The catalog has two kinds of vertices. A graph like this, whose vertices are split into two groups so that every edge joins one group to the other, is called \emph{bipartite}. We call our graph \(\mathcal{U}\), for ``universal''. It has
+
+\begin{itemize}
+\item
+  a left vertex for every prime power \(q^a\), with \(a\ge 1\);
+\item
+  a right vertex for every prime \(r\);
+\item
+  an edge joining \(q^a\) to \(r\), with weight \(v\sb{r}(\sigma(q^a))\), whenever that weight isn't zero.
+\end{itemize}
+
+For example, \(7\) is joined to \(2\) by an edge of weight \(v\sb{2}(8)=3\). The graph is infinite, but each left vertex has only finitely many edges, because \(\sigma(q^a)\) has only finitely many prime factors. We have drawn the edges as arrows to show which way the goods travel.
+
+\textbf{Selections.} A selection is a finite set \(T\) of left vertices. Rule 2 says that no two members of \(T\) are powers of the same prime. We then say that \(T\) has \emph{distinct bases}. The number made by the selection is the product of its members. For \(T=\{2^2,7\}\) it is 28.
+
+\textbf{Deliveries.} To check the other rules, we have to count what arrives at each prime. In our shopping trip, \(T=\{3^2,13^2,61^2,97^2\}\), and the prime 3 received \(0+1+1+1=3\) deliveries. In general, the \emph{right-degree} of \(r\) is the total weight of the edges that join \(r\) to members of \(T\). We write it \(\deg\sb{T}(r)\). So here \(\deg\sb{T}(3)=3\) and \(\deg\sb{T}(13)=2\).
+
+\section*{The theorem}
+
+In words: an odd perfect number exists exactly when some selection from the catalog balances.
+
+\begin{theorem}[One fixed graph]
+There is an odd perfect number if and only if $\mathcal{U}$ has a finite, nonempty set $T$ of left vertices, all of them powers of odd primes, with distinct bases, such that (1) $\deg\sb{T}(q)=a$ for every $q^a$ in $T$; (2) $\deg\sb{T}(2)=1$; (3) $\deg\sb{T}(r)=0$ for every other prime $r$.
+\end{theorem}
+
+This is Theorem 3.5 in Draft 4 of the paper.
+
+\textbf{Proof.} Every odd number \(n>1\) gives a selection, the set of its prime-power factors. Every selection that follows rules 1 and 2 gives an odd number \(n>1\), the product of its members. These two steps undo each other, so odd numbers and selections match up perfectly.
+
+Now let \(T\) be the selection for \(n\). Since \(\sigma(n)\) is the product of the numbers \(\sigma(q^a)\) for \(q^a\) in \(T\), and exponents add when we multiply, we have \(\deg\sb{T}(r)=v\sb{r}(\sigma(n))\) for every prime \(r\). So \(\deg\sb{T}(r)\) is the number of times \(r\) is supplied in the sense of Part 1. The three conditions are then exactly the three conditions for odd numbers in Part 1, and we proved there that they hold if and only if \(n\) is perfect. \(\blacksquare\)
+
+What is new here is not the arithmetic but the point of view. The graph \(\mathcal{U}\) is fixed once and for all. One of the oldest questions about \emph{all} odd numbers has become a question about \emph{one} graph.
+
+The even numbers live in the same graph. For \(T=\{2^2,7\}\) the right-degrees are 3 at the prime 2 and 1 at the prime 7. Since 28 is even, the demand for 2s changes: it is \(2+1=3\), the exponent of 2 in \(2\cdot 28\). With that change, this selection balances. For \(T=\{3^2,5\}\), which makes 45, the right-degrees are 1 at 2, 1 at 3 and 1 at 13. The prime 2 is satisfied, but 3 is short by one, 5 gets nothing, and nobody wants the 13.
+
+\section*{Choices we never need to try}
+
+Rule 4 looks like the least of the rules, since it is about a single prime. In fact it is the one that tells us most. Let's look up how many 2s are supplied by some small prime powers.
+
+\begin{itemize}
+\item
+  Powers of 3: \(3^1,3^2,3^3,3^4,3^5\) supply 2, 0, 3, 0, 2 copies of 2.
+\item
+  Powers of 5: \(5^1,5^2,5^3,5^4,5^5\) supply 1, 0, 2, 0, 1.
+\item
+  Powers of 7: \(7^1,7^2,7^3,7^4,7^5\) supply 3, 0, 4, 0, 3.
+\item
+  Powers of 13: \(13^1,13^2,13^3,13^4,13^5\) supply 1, 0, 2, 0, 1.
+\end{itemize}
+
+Even exponents always give 0. Odd exponents always give at least 1, so a selection can contain only one of them. And that one has to supply \emph{exactly} one 2, which seems to happen only for certain primes and certain exponents. In our list it happens for 5 and 13, with exponents 1 and 5. Those four numbers have something in common: each leaves the remainder 1 when divided by 4. Leonhard Euler proved in the eighteenth century that this is no coincidence.
+
+\begin{theorem}[Euler]
+Let $n>1$ be odd. The prime 2 is supplied exactly once if and only if $n=p^e m^2$, where $p$ is a prime that doesn't divide $m$, and both $p$ and $e$ leave the remainder 1 when divided by 4. In particular, every odd perfect number has this form.
+\end{theorem}
+
+\textbf{Proof.} Let \(q^a\) be a prime-power factor of \(n\). Then
+
+\[\sigma(q^a)=1+q+q^2+\cdots+q^a\]
+
+is a sum of \(a+1\) odd numbers. So it is odd when \(a\) is even, and even when \(a\) is odd. In other words, \(q^a\) supplies no 2s when \(a\) is even, and at least one when \(a\) is odd.
+
+Therefore 2 is supplied exactly once if and only if exactly one exponent is odd, and the prime power \(p^e\) with that exponent supplies exactly one 2. The other exponents are all even, so the other factors multiply together to a perfect square, \(m^2\). What is left is to find out when \(p^e\) supplies exactly one 2.
+
+Since \(e\) is odd, the sum \(\sigma(p^e)\) has an even number of terms, and we can take them in pairs. For example, when \(e=5\),
+
+\[1+p+p^2+p^3+p^4+p^5=(1+p)+p^2(1+p)+p^4(1+p)=(1+p)(1+p^2+p^4).\]
+
+In the same way, for any odd \(e\),
+
+\[\sigma(p^e)=(1+p)(1+p^2+p^4+\cdots+p^{e-1}).\]
+
+The first factor, \(1+p\), is even. So \(p^e\) supplies exactly one 2 if and only if \(1+p\) is not divisible by 4 and the second factor is odd.
+
+\begin{itemize}
+\item
+  An odd prime \(p\) leaves the remainder 1 or 3 when divided by 4. If the remainder is 3, then \(1+p\) is divisible by 4. If it is 1, then \(1+p\) is not. So the remainder must be 1.
+\item
+  The second factor is a sum of \(\frac{e+1}{2}\) odd numbers, so it is odd exactly when \(\frac{e+1}{2}\) is odd. That means \(e+1\) is twice an odd number, so \(e\) leaves the remainder 1 when divided by 4.
+\end{itemize}
+
+Finally, an odd perfect number has 2 supplied exactly once, by the theorem above, so it has this form. \(\blacksquare\)
+
+This keeps the promise made in Parts 1 and 2: in an odd perfect number, exactly one prime has an odd exponent. It also divides the catalog into two kinds of suppliers. Those with even exponents supply no 2s, and we may choose as many as we like. We must choose exactly one of the other kind, and its prime is called the \emph{Euler prime}.
+
+The theorem says a lot about our shopping trip. After choosing \(3^2\) we needed a power of 13. The possible exponents are not 1, 2, 3, 4 and so on, but only 1, 2, 4, 5, 6, 8, 9 and so on. The exponents 3, 7, 11 and so on are never allowed. And once we have chosen an Euler prime, every other exponent must be even.
+
+\section*{A near miss}
+
+Most selections fail badly. Here is one that fails in a remarkable way. Take \(T=\{3^2,7^2,11^2,13^2\}\), which supplies
+
+\begin{itemize}
+\item
+  \(3^2\): one 13;
+\item
+  \(7^2\): one 3 and one 19, since \(1+7+7^2=57\);
+\item
+  \(11^2\): one 7 and one 19, since \(1+11+11^2=133\);
+\item
+  \(13^2\): one 3 and one 61.
+\end{itemize}
+
+The prime 3 is balanced, with two needed and two supplied. But two 19s and one 61 arrive that nobody wants. And some things are missing: one 2, one 7, two 11s and one 13.
+
+Multiply the unwanted primes together: \(19^2\cdot 61=22021\). Now suppose, just for a moment, that 22021 were a prime number. We could add it to our list as a fifth supplier. It would want one 22021, which is just what the unwanted primes make. And it would supply
+
+\[1+22021=22022=2\cdot 7\cdot 11^2\cdot 13,\]
+
+which is exactly the list of missing items!
+
+Of course 22021 isn't prime, so it isn't in the catalog, and the sale falls through. But the product \(3^2\cdot 7^2\cdot 11^2\cdot 13^2\cdot 22021\) is famous. It is the number that Descartes found in 1638, and we'll come back to it in Part 12.
+
+\section*{Check it yourself by computer}
+
+This program prints the accounts for any selection of odd prime powers. A selection is written as a list of primes with their exponents. It uses the \href{https://www.sympy.org/}{SymPy} library, as before.
+
+\begin{verbatim}
+from sympy import factorint
+
+def accounts(chosen):
+    supply = {}
+    for q, a in chosen.items():
+        localsum = sum(q**j for j in range(a + 1))
+        for r, k in factorint(localsum).items():
+            supply[r] = supply.get(r, 0) + k
+    for r in sorted({2} | set(chosen) | set(supply)):
+        needs = 1 if r == 2 else chosen.get(r, 0)
+        print(r, "needs", needs, "gets", supply.get(r, 0))
+
+print("dead end")
+accounts({3: 2, 13: 2, 61: 2, 97: 2})
+print("near miss")
+accounts({3: 2, 7: 2, 11: 2, 13: 2})
+\end{verbatim}
+
+The output is
+
+\begin{verbatim}
+dead end
+2 needs 1 gets 0
+3 needs 2 gets 3
+13 needs 2 gets 2
+61 needs 2 gets 1
+97 needs 2 gets 1
+3169 needs 0 gets 1
+near miss
+2 needs 1 gets 0
+3 needs 2 gets 2
+7 needs 2 gets 1
+11 needs 2 gets 0
+13 needs 2 gets 1
+19 needs 0 gets 2
+61 needs 0 gets 1
+\end{verbatim}
+
+The project's own programs are in the \href{https://github.com/wdjoyner/opn-sigma-graphs}{opn-sigma-graphs} repository. One of its papers, ``Odd perfect numbers with two large even exponents'', carries out searches of this kind, starting from a chosen power of 3.
+
+\section*{What have we gained?}
+
+We can now search for an odd perfect number step by step, instead of testing one number after another. When a branch dies, it takes infinitely many numbers with it. Euler's theorem removes many branches before we start.
+
+The price is that the graph is infinite. At each step there are infinitely many exponents to try, and nothing guarantees that a branch will ever end, either in success or in failure. Nobody has found a balanced selection of odd prime powers, and nobody has proved that there isn't one.
+
+\section*{Try it yourself}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Start a new shopping trip with \(3^4\). What does it supply? Choose an even power of that prime, and follow the trip for three more steps.
+\item
+  Which of \(3\), \(5\), \(5^3\), \(7^2\), \(13\) and \(17^5\) could be a prime-power factor of an odd perfect number, as far as Euler's theorem can tell?
+\item
+  In the dead end, \(13^2\), \(61^2\) and \(97^2\) each supplied a 3. Show that \(q^2\) supplies at least one 3 whenever the prime \(q\) leaves the remainder 1 when divided by 3. What does this say about how many such primes can have exponent 2, if 3 has exponent 2?
+\end{enumerate}
+
+\textbf{Next time:} we turn suppliers into arrows on graph paper, and multiplication into addition.
+
+\end{document}
