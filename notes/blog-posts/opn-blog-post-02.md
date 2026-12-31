@@ -1,6 +1,6 @@
 # A Number Drawn as a Grid
 
-*Twelve Ways to See a Perfect Number, Part 2. The [paper behind this series](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex) was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. This post was drafted by Claude and edited by David Joyner. The paper has not been independently certified by a human referee.*
+*Twelve Ways to See a Perfect Number, Part 2. The [paper behind this series](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex) was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner.*
 
 This is the second of twelve posts about perfect numbers, the numbers that equal the sum of their proper divisors. In Part 1 we treated the prime-power factors of a number as suppliers. This time we'll look at the divisors themselves, and at a pattern they make.
 

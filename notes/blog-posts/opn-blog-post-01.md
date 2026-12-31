@@ -1,6 +1,6 @@
 # Balancing the Books: Perfect Numbers as Supply and Demand
 
-*Twelve Ways to See a Perfect Number, Part 1. The [paper behind this series](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex) was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. This post was drafted by Claude and edited by David Joyner. The paper has not been independently certified by a human referee.*
+*Twelve Ways to See a Perfect Number, Part 1. The [paper behind this series](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex) was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner.*
 
 This is the first of twelve posts about one of the oldest unsolved problems in mathematics, and about some pictures that might help us think about it. The introduction has the history and a road map, but you can start here.
 
@@ -12,9 +12,9 @@ In this post we'll see what perfection looks like to a bookkeeper.
 
 ## What makes 28 work
 
-The sum of all the divisors of a number $latex n$ always includes $latex n$ itself. For $latex n$ to be perfect, the other divisors must add up to a second $latex n$. So the target is $latex 2n$, whatever number we start with.
+The sum of all the divisors of a number $latex n$ always includes $latex n$ itself. For $latex n$ to be perfect, the other divisors must add up to a second $latex n$. Whatever number we start with, the target is $latex 2n$.
 
-Think of the target as an order to be filled. For $latex 28=2^2\cdot 7$ the order is $latex 2\cdot 28=2^3\cdot 7$, that is, three 2s and one 7. We call this the *demand*. Nothing in the arithmetic really wants these primes; the demand is a goal that we set. But we can write it down for any number, perfect or not, before we add up any divisors.
+Think of the target as an order to be filled, with a bookkeeper keeping track. For $latex n=28=2^2\cdot 7$ the order is $latex 2\cdot 28=2^3\cdot 7$. We call this the *demand*.
 
 Now for the *supply*. Think of each prime-power factor of 28, $latex 2^2$ and $latex 7$, as a supplier. To find out what a factor supplies, add up its divisors and factor the sum:
 

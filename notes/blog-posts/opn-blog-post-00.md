@@ -1,6 +1,8 @@
 # Twelve Ways to See a Perfect Number: An Introduction
 
-*The [paper behind this series](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex) was written by the AI models Claude (credited as Fable) and ChatGPT, reviewed by Gemini, and edited by David Joyner. It has not been independently certified by a human referee. The posts are drafted by Claude and edited by David, and "I" means David.*
+When I was a teenager, many years ago, the odd perfect number (OPN) conjecture was the first serious mathematical question that grabbed my attention, and it led to a lifelong love of mathematics. This series is written with teens in mind, in the hope that it inspires some of them in the same way.
+
+*These blog posts are based on an unpublished, AI-written [expository paper](https://github.com/wdjoyner/opn-sigma-graphs/blob/main/notes/graph-equivalences-draft4.tex), with significant edits by David Joyner. The paper collects several statements equivalent to the OPN conjecture, some known and some possibly new.*
 
 Some numbers are exactly the sum of their parts.
 
@@ -26,7 +28,7 @@ Whatever one believes, it is a reminder of how long these numbers have held peop
 
 Every perfect number anyone has ever found is even. Is there an *odd* one?
 
-Nobody knows. In 2012 Pascal Ochem and Michaël Rao [proved](https://www.ams.org/mcom/2012-81-279/S0025-5718-2012-02563-4/) that an odd perfect number must have more than 1,500 digits, and Ochem has since [reported](https://mathworld.wolfram.com/OddPerfectNumber.html) pushing that past 2,200. Yet nobody has proved that there isn't one. Most of this series is about that question.
+Nobody knows. In 2012 Pascal Ochem and Michaël Rao [proved](https://www.ams.org/mcom/2012-81-279/S0025-5718-2012-02563-4/) that an odd perfect number must have more than 1,500 digits, and Ochem has since [reported](https://mathworld.wolfram.com/OddPerfectNumber.html) pushing that past 2,200. Yet nobody has proved that there isn't one. The *odd perfect number conjecture* says that there are none. Most of this series is about that question.
 
 ## What this series does
 
