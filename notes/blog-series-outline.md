@@ -46,6 +46,7 @@ Write a blog post for yetanothermathblog.com from the outline below and the
 attached LaTeX paper (Draft 4, December 28, 2026). American English spelling.
 
 READER
+- Write with teenagers in mind.
 - Has studied high-school algebra: prime factorization, exponents, and
   elementary algebraic notation such as n = 2m or a formula with subscripts.
 - Has not necessarily studied graph theory or university-level number theory.
