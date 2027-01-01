@@ -7,7 +7,7 @@ from sigmagraph import m7c_balance as m
 
 class Balance(unittest.TestCase):
     def test_record(self):
-        path = Path(__file__).resolve().parents[1] / "notes/m7c-4.json"
+        path = Path(__file__).resolve().parents[1] / "notes/m7c-balance.json"
         self.assertEqual(path.read_text(),
                          json.dumps(m.record(), indent=2, sort_keys=True)+"\n")
 

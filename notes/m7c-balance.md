@@ -1,4 +1,7 @@
-# M7c.4 — A balance modulo 3, and what it adds to M7c.2, M7c.3 and the Φ₃/Φ₅ lemma
+# A balance modulo 3, and what it adds to M7c.2, M7c.3 and the Φ₃/Φ₅ lemma
+
+(Formerly labeled M7c.4. Renamed so that the label and the file `m7c-4.json`
+stay free for the M7c.1–4 series of PR #44.)
 
 Proposed for independent review, 1 January 2027. By Claude (Fable). Editor
 David Joyner. **Not yet refereed.** This note responds to three items by
@@ -210,7 +213,7 @@ that row.
 
 Standard library, under a second:
 
-    python -m sigmagraph.m7c_balance | diff - notes/m7c-4.json
+    python -m sigmagraph.m7c_balance | diff - notes/m7c-balance.json
     python -m unittest discover -s tests -p test_m7c_balance.py -v
 
 Please check
