@@ -1,0 +1,503 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[Two paths and abundancy]{Two increasing paths give insufficient abundancy\\
+{\normalfont\small M7c.1--M7c.4, draft 2 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+Suppose that 3 is the only nonspecial prime of exponent greater
+than two in an odd perfect number. We prove that at least two
+ordinary primes $p\equiv1\pmod3$ have composite $(p^2+p+1)/3$.
+Two short cycles of forced divisors exclude small primes. The remaining
+prime images grow rapidly enough to bound the abundancy strictly
+below two if there are at most two paths. We also give separate bounds on
+prime images, second incoming factors, and the Euler exponent.
+\end{abstract}
+\maketitle
+
+\section{Statement and notation}
+Let $N$ be an odd perfect number of the form
+\[
+ N=3^f E^e\prod_{p\in P}p^2\prod_{q\in Q}q^2,
+ \qquad E\equiv e\equiv1\pmod4,\qquad f\ge4\text{ even},
+\]
+where $E$ is the Euler prime. The ordinary primes in $P$ and $Q$
+are respectively 1 and 2 modulo 3. Put $F(x)=x^2+x+1$ and
+$T(p)=F(p)/3$ for $p\in P$. Write $U$ for the number of $p\in P$
+with $T(p)$ composite, counted by $C_1+D_1$ in the project's notation.
+
+\begin{theorem}\label{thm:two}
+Under these hypotheses $U\ge2$.
+\end{theorem}
+
+For each odd prime $r$, the total multiplicity at $r$ in the divisor
+sums of the prime powers of $N$ is its exponent in $N$, since
+$\sigma(N)=2N$. Every prime $r\ne3$ dividing $F(x)$ gives order
+three for $x$ modulo $r$, hence $r\equiv1\pmod3$. Also $T(p)$
+is 1 modulo 3 by expansion at $p=1+3j$. For $q\in Q$ we have
+$3\nmid F(q)$.
+
+The prime $E$ divides an ordinary divisor sum or $\sigma(3^f)$
+since it cannot divide $\sigma(E^e)$. In the latter case 3 has
+odd order modulo $E$ and is therefore a square there. Quadratic
+reciprocity and $E\equiv1\pmod4$ give $E\equiv1\pmod3$.
+Thus in either case $E\equiv1\pmod{12}$. This also shows why
+primes 2 modulo 3 in the support must be ordinary.
+
+\section{Two cycles of forced divisors}
+Assume $U\le1$ for the rest of the argument. In this section an
+arrow $s\to t$ means $t\mid F(s)$. The following cycles consist
+entirely of primes 7 modulo 12.
+\[
+\begin{gathered}
+ 7\to19\to127\to5419\to31\to331\to7,\\
+ 43\to631\to307\to43.
+\end{gathered}
+\]
+Every vertex that occurs in $N$ must be ordinary. Its successor must
+then occur as well. Each cycle contains two distinct sources of
+composite reduced images, as witnessed by
+\[
+\begin{aligned}
+ T(5419)&=31\cdot313\cdot1009,& T(331)&=7\cdot5233,\\
+ T(631)&=307\cdot433,& T(307)&=43\cdot733.
+\end{aligned}
+\]
+Hence every vertex of both cycles is excluded. The following additional
+arrows, taken in order, exclude their sources as well. Each source
+would have exponent two because it is neither 3 nor 1 modulo 12.
+\[
+ 67\to7,\quad 5\to31,\quad 11\to7,\quad 17\to307,\quad
+ 23\to7,\quad 29\to67,\quad 53\to7 .
+\]
+Consequently the first two distinct primes of $P\cup\{E\}$, if
+present, are at least 13 and 37 in increasing order. Likewise the
+first five distinct primes in $Q$ are at least 41, 47, 59, 71 and 83.
+These lower bounds hold for subsets too.
+
+\section{Path structure and the remaining factors}
+Now use only edges $p\to T(p)$ with $p\in P$ and $T(p)$ prime,
+on the vertex set $P\cup\{E\}$. These edges are more restrictive
+than the divisibility arrows above. They form disjoint paths since
+$T$ is injective and $T(p)-p=(p-1)^2/3>0$. Each vertex has at
+most one outgoing edge. The terminal vertices are exactly $E$ and
+the $U$ composite-image sources. Counting isolated vertices as paths
+gives $U+1\le2$ paths. In particular $E$ is counted even when isolated.
+
+For each $q\in Q$ with some $r\in P$ dividing $F(q)$, choose just
+one such $r$ and assign $q$ to it. Each initial vertex in $P$ can
+receive at most two assignments since it has exponent two. An initial
+Euler vertex receives none by convention. Reserve one additional position for a prime $q$ with $F(q)=E$.
+There is at most one by strict monotonicity. The contribution of 3,
+the initial vertices, their at most four assigned primes, and this
+optional fifth prime to
+$\sigma(N)/N$ is bounded above by
+\begin{equation}\label{eq:head}
+ H=\frac32\frac{13}{12}\frac{37}{36}
+       \frac{41}{40}\frac{47}{46}\frac{59}{58}\frac{71}{70}\frac{83}{82}.
+\end{equation}
+Indeed each prime $t$ contributes less than $t/(t-1)$, a decreasing
+function. A missing position only reduces the bound.
+
+\subsection{Noninitial vertices}
+Suppose $r=T(s)$ is noninitial. If $r\in P$, the predecessor
+already uses one incoming unit, leaving at most one assignment.
+If $r=E$, there are no assignments. For an assigned $q$ the
+roots of $F$ modulo $r$ are $s$ and $-1-s$. Since $q\ne s$,
+\[
+ q\ge r-s-1>r/2,
+\]
+where $T(s)>2(s+1)$ for $s\ge13$. Thus $r$ and its possible
+assignment contribute at most $3/r$ to the reciprocal sum.
+Order the paths by their initial vertices. Their second vertices,
+when present, are at least $T(13)=61$ and $T(37)=469$.
+The latter is only a numerical lower bound. Since $T(x)>20x$
+for $x\ge61$, the combined reciprocal sum for these positions is at most
+\[
+ 3\frac{20}{19}\left(\frac1{61}+\frac1{469}\right).
+\]
+
+\subsection{Primes that feed only the Euler prime}
+Each unassigned $q$ satisfies $F(q)=E^a$ for some $a\ge1$.
+Even $a$ is impossible since $q^2<F(q)<(q+1)^2$. The case $a=1$ is
+already included in \eqref{eq:head}. For each $a=3+2j$, $j\ge0$,
+there is again at most one such $q$. We have
+\[
+ q+1>E^{a/2}\ge13^{3/2}13^j>46\cdot13^j,
+ \qquad q>45\cdot13^j .
+\]
+The reciprocal sum of these remaining primes is therefore at most
+$13/(12\cdot45)$. This estimate uses no bound on the Euler exponent.
+
+\section{The contradiction}
+\begin{proof}[Conclusion of the proof of Theorem \ref{thm:two}]
+The reciprocal sum for all primes outside \eqref{eq:head} is bounded by
+\[
+ S=3\frac{20}{19}\left(\frac1{61}+\frac1{469}\right)
+      +\frac{13}{12\cdot45}=\frac{24238423}{293528340}.
+\]
+For any finite set of primes the product of $1-1/t$ is at least
+one minus the sum of $1/t$, by induction. Applying this to the
+remaining primes gives the contradiction
+\[
+ 2=\frac{\sigma(N)}N <\frac{H}{1-S}
+   =\frac{140853462733587}{70741218319360}<2 .
+\]
+\end{proof}
+
+
+\section{Euler capacity in the same restricted family}\label{sec:budget}
+We now drop the assumption $U\le1$. This section gives the separate
+M7c.3 estimate. It is useful even though Theorem~\ref{thm:two}
+already excludes the case of all prime reduced images.
+Write $A$ for the primes of $P$ with prime $T(p)$, $b=|A|$,
+and $D=P\setminus A$. Thus $U=|D|$.
+Put $m=(e+1)/2$, which is odd, and let
+\[
+ R=\{q\in Q:E\mid F(q),\ q\equiv1\pmod4\}.
+\]
+\begin{lemma}\label{lem:budget}
+We have
+\begin{equation}\label{eq:budget}
+ \frac{E^m+1}{2}\le 3^b E
+       \prod_{u\in D}u^2\prod_{q\in R}q^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The odd integer $L=(E^m+1)/2$ divides $\sigma(E^e)$ by factoring
+$E^{2m}-1$. Neither 3 nor $E$ divides $L$. If $E\mid F(q)$, then
+$q$ has order three modulo $E$ and is a square there. By reciprocity
+$E$ is a square modulo $q$. Thus $q\equiv3\pmod4$ precludes
+$E^m\equiv-1\pmod q$.
+
+Let $Q_0=\{q\in Q:E\nmid F(q)\}$ and let $I$ be the product of
+the targets of the edges from $A$ that end in $P$. Write $L_P$
+for the part of $L$ supported on $P$. We have
+\[
+ L\mid L_P\prod_{q\in Q_0}q^2\prod_{q\in R}q^2,\qquad
+ I L_P\prod_{q\in Q_0}F(q)\ \mid\ \prod_{p\in P}p^2 .
+\]
+The second divisibility counts three disjoint groups of sources,
+namely $A$, the Euler prime, and $Q_0$. All factors of $F(q)$
+for $q\in Q_0$ lie in $P$. This simultaneous count prevents
+using a target's capacity twice. Since $q^2<F(q)$, it follows that
+\[
+ L\le\frac{\prod_{p\in P}p^2}{I}\prod_{q\in R}q^2 .
+\]
+Finally $\prod_{p\in A}p^2\le3^b\prod_{p\in A}T(p)\le3^b I E$
+by injectivity. This proves \eqref{eq:budget}.
+\end{proof}
+
+\subsection{An independent exclusion when $U=0$}
+\begin{proof}[Alternative argument]
+Assume $D$ is empty. Every path starting in $P$ ends at $E$.
+By injectivity there can be only one such path if $P$ is nonempty.
+All primes in $P$ are 1 modulo 4 since the edges preserve this
+residue. For $q\in Q$, all factors of $F(q)$ belong to $P\cup\{E\}$.
+Hence $F(q)\equiv1\pmod4$ and $q\equiv11\pmod{12}$. In particular
+$R$ is empty.
+
+If $b>0$, write the path as $p_1,\ldots,p_b,E$. Since
+$p_1\ge13$ and $T(p)>3p$ for $p\ge13$, we have $E>3^b$.
+This also holds for $b=0$. Thus $E^2>2\cdot3^b$.
+Lemma \ref{lem:budget} rules out $m\ge3$, so $m=1$ and $e=1$.
+Now $3\nmid E+1$ and $v_3(\sigma(N))=b$, whence $b=f\ge4$.
+The final path edge exhausts the exponent of $E$, so every $q\in Q$
+has all its outgoing factors in $P$.
+
+Assign each $q$ to one prime $p_i$ dividing $F(q)$. At most two
+can be assigned to $p_1$ and at most one to each later $p_i$,
+since its predecessor already uses one unit. For $i\ge2$ put
+$s=p_{i-1}$. The roots modulo $p_i$ are $s$ and $-1-s$.
+Since $q\ne s$, any assigned prime satisfies
+\[
+ q\ge p_i-s-1>p_i/2 .
+\]
+In particular $p_2\ge61$ and its assigned prime is at least 47
+because $T(s)-s-1$ increases for $s\ge13$.
+
+The smallest possible distinct primes assigned to $p_1$ are bounded
+below by 11 and 23. Using $\sigma(t^a)/t^a<t/(t-1)$, the contribution
+of 3, the first two path primes and their assigned primes is bounded by
+\[
+ H=\frac32\frac{13}{12}\frac{11}{10}\frac{23}{22}
+       \frac{61}{60}\frac{47}{46}.
+\]
+For the remaining path positions include $E$ as $p_{b+1}$ with no
+assigned prime. At each position the reciprocal sum is at most
+$4/p_i$. Since $p_3\ge1261$ and labels more than double, the total
+is at most $8/1260$. The inequality $\prod(1-x_j)\ge1-\sum x_j$
+for $0\le x_j\le1$ now gives
+\[
+ 2=\frac{\sigma(N)}N < \frac{H}{1-8/1260}
+   =\frac{782691}{400640}<2 .
+\]
+This contradiction completes the proof.
+\end{proof}
+
+
+\section{Image separation and parity in the general model}
+The remaining estimates allow arbitrary nonspecial exponents.
+The prime 3 need not occur. We continue to call the primes other than
+3 of exact exponent two ordinary. The Euler prime is still $E$.
+The following M7c.1 calculation compares two cyclotomic layers.
+
+Write $F(x)=x^2+x+1$ and $G(y)=y^4+y^3+y^2+y+1$.
+
+\begin{lemma} For positive integral $x$ and odd prime $y$, neither
+$F(x)=G(y)$ nor $F(x)=3G(y)$ is possible.
+
+\end{lemma}\begin{proof} Set $z=y^2+(y-1)/2$. Then
+$G(y)-F(z)=(3y^2+4y+1)/4$ lies strictly between zero and
+$F(z+1)-F(z)=2y^2+y+1$. This proves the first assertion by monotonicity.
+
+For the second, subtract 3 and factor to obtain
+$(x-1)(x+2)=3y(y+1)(y^2+1)$.
+Suppose $y\ge11$. One factor on the left is divisible by $y$.
+Writing $x=1+ky$ or $x=-2+ky$, dividing by $y$ and reducing modulo
+$y$ gives $3k\equiv3$ or $-3k\equiv3$, respectively. Thus
+$x\equiv 1+y$ or $-2-y\pmod{y^2}$. But
+
+\begin{gather*}
+F(y^2+y+1)-3G(y)=-y^2(y+1)(2y-1),\\
+F(2y^2-y-2)-3G(y)=y^2(y-8)(y+1).
+\end{gather*}
+
+The endpoints are consecutive members of the union of the two residue
+classes, and $x$ must lie strictly between them. For $y=3,5,7$ the
+values $3G(y)=363,2343,8403$ lie strictly between $F(j)$ and $F(j+1)$
+for $j=18,47,91$, respectively. \end{proof}
+
+\subsection{Capacity consequence} In any target set $T$, let $A,B,C$ count
+distinct source primes with prime image in $T$ under $F,F/3,G$ respectively.
+Each map is injective. The lemma gives
+$C+\max(A,B)\le |T|$. For high nonspecial targets their total exponent
+mass is therefore at least $4(C+\max(A,B))$. For a singleton Euler
+target a full prime quartic image precludes either kind of prime image of index three there. Here the indices are 5 and 3, respectively.
+This does not separate $F$ from $F/3$, treat $G/5$, or constrain
+arbitrary common factors. Indeed $G(3)=121$, and $G(24979)$ and
+$G(44491)$ share largest prime factor 363731. The lemma is separate
+from the implemented rows because their columns do not count these images.
+
+\section{Three necessary inequalities}
+
+For an odd perfect number $N$, let $E$ be its Euler prime, congruent to
+1 modulo 4. Every other exponent is even. For types $s,t$ let $x_s$
+count labels, $m_s$ sum exponents, and $y_{st}$ count outgoing prime
+factor units with multiplicity from $\sigma(q^b)$ for $q^b\Vert N$ in
+type $s$ to primes of type $t$. At an odd target the incoming sum equals
+its exponent by $\sigma(N)=2N$. Subscripts on $Y_s(R)$ indicate the
+source, with the sum over destinations of residues $R$ modulo 12.
+A star restricts destinations to nonspecial primes. Ordinary sources
+below have exponent two and exclude 3.
+
+\subsection{Quartic row} For each nonspecial type with minimum exponent at
+least four and residue 1 or 7 modulo 12,
+
+\[m_s-6x_s+2Y_s(\{5,7\})\ge0.\]
+
+For exponent four, $G(q)$ is 1 modulo 4 and 2 modulo 3, hence 5
+modulo 12. The subgroup $\{1,11\}$ of the units modulo 12 has index
+two. An odd number of factors must lie in the other coset $\{5,7\}$.
+For exponents at least six the mass term alone suffices. This argument
+needs no exponent cap. The same factor requirement holds whenever
+$5\mid b+1$ by divisibility of the geometric sum.
+
+\subsection{Odd parity row} For ordinary types of residue 5 or 7,
+
+\[Y_s(\{7\})\ge x_s.\]
+
+In $F(q)$ the valuation at 3 is one for $q\equiv1\pmod3$ (expand at
+$q=1+3a$), zero otherwise. Every other prime divisor gives order three
+for $q$ and has residue 1 or 7 modulo 12. After removing the 3 if present,
+the product for residues 5 and 7 is 3 modulo 4, proving the assertion.
+
+\subsection{Even parity row with an external premise} For ordinary sources of
+residue 11 the product is 1 modulo 4, with no factor 3. Thus the
+number of factors of residue 7 is even. With AE the Clayton--Hansen
+count of single-factor ordinary images at $E$, we obtain
+
+\[2\,\mathrm{AE}+\sum_{s\equiv11\ \mathrm{ordinary}}
+(2Y_s^*(\{1\})+Y_s(\{7\})-2x_s)\ge0.\]
+
+A nonspecial factor of residue 1 suffices, as do two factors of residue
+7. Otherwise $F(q)=E^v$. The Nagell--Ljunggren result \cite[Theorem NL(ii)]{BM07} for
+index 3 gives only $x=18$ for a proper power $x^2+x+1$ with $x>1$,
+impossible here. Hence $v=1$ and this source contributes to AE.
+
+Only the even parity row uses this external premise. It is disabled
+by default. The main theorem uses the geometric estimate instead.
+
+\subsection{Tests on the earlier families}
+In the two typed M6.1 families, $16k$ and $10k$ sources respectively
+have residue 7 and exponent four, with all outgoing units at residue
+11. Their quartic slacks are $-32k$ and $-20k$. The M7a family
+has $k$ ordinary sources of residue 11 sending $k$ units to ordinary
+residue 7 and $2k$ to $E$, with $\mathrm{AE}=0$. Its even parity
+slack is $-k$. Changing the ordinary residue 7 to residue 1 throughout
+gives slack zero and preserves feasibility in the original model.
+This relabeled family would require every ordinary residue-one
+source to have a single reduced image inside that finite set.
+The largest label makes this impossible. The next argument quantifies
+the obstruction by counting second incoming factors.
+\section{Second incoming factors in the path forest (M7c.2)}
+Let $E$ be the Euler prime of an odd perfect number $N$, with exponent
+$e$. Call a prime other than 3 with exact exponent two ordinary.
+Write $F(p)=p^2+p+1$. For ordinary $p\equiv1\bmod3$ put
+$T(p)=F(p)/3$. Expansion at $p=1+3u$ gives $T(p)\equiv1\bmod3$.
+Any prime other than 3 dividing $F(p)$ is $1\bmod3$ by order three.
+Each odd target receives exactly its exponent in factor units, counted
+with multiplicity, since $\sigma(N)=2N$.
+
+Draw $p\to r$ when $r=T(p)$ is an ordinary prime. These edges form
+vertex-disjoint paths, including isolated vertices on the ordinary
+residue-one set. Indeed $T$ is injective and
+$T(p)-p=(p-1)^2/3>0$. Thus $b$ vertices and $h$ paths give $b-h$
+internal edges. For example $7,19,127,5419$ form one such arithmetic
+chain. This example makes no assertion about their membership in $N$.
+Acyclicity by itself permits a single path of arbitrary size in an
+abstract graph.
+
+\begin{lemma}
+Fix $E$ and $a\ge1$. Among all the path targets $r=T(p)$ together,
+at most two ordinary primes $q\equiv2\bmod3$ satisfy
+$F(q)=rE^a$. For $a=0$ there are none.
+\end{lemma}
+\begin{proof}
+The roots of $F$ modulo $r$ are $p$ and $-1-p$.
+As $q\ne p$, we have $q\ge r-p-1$. For $p\ge7$,
+$r>2(p+1)$, so $q>r/2$. Consequently $D=F(q)/r>q/2$.
+This rules out $D=1$. For $D=E^a$, there are at most two roots
+modulo $D$. Each root modulo $E$ lifts uniquely at each step since
+$(2q+1)^2=4F(q)-3$ and $E\ge5$. In $(0,2D)$ each class offers
+at most two candidates differing by $D$, and at most one is
+$2\bmod3$. This proves the bound over the entire forest.
+\end{proof}
+For example $F(13)=3\cdot61$ and $F(47)=37\cdot61$.
+Thus a second parent really can occur in local arithmetic.
+
+
+\section{A linear inequality in the existing columns}
+Use the repository's Clayton--Hansen notation. Let $B_1$ count ordinary
+residue-one sources with $T(p)$ prime, and let $U=C_1+D_1$ count
+the remaining ordinary residue-one sources. Let $H_1$ count nonspecial
+primes $1\bmod3$ of exponent at least four. In this section and the next, $Q$ denotes the number
+of ordinary residue-two sources. From these $Q$ sources count all
+units going to ordinary primes as $Y$, to the $H_1$ primes as $Z$,
+and to $E$ as $W$. These are all destinations since $3\nmid F(q)$.
+Let $B_2,C_2$ count ordinary residue-two sources with precisely two, respectively
+three, outgoing units.
+
+At least $B_1-H_1-1$ distinct ordinary targets lie on the receiving
+end of a path edge by injectivity. Among the $B_1+U$ ordinary
+residue-one primes, at most $U+H_1+1$ are therefore outside that
+image. They can absorb at most $2(U+H_1+1)$ units altogether.
+
+\begin{theorem}
+For $L$ equal to $B_2$, $C_2$ or their sum, respectively,
+\[
+  Y+2Z+2(U+H_1)+c\ \ge\ 2L,\qquad c=4,\ 6,\ 8
+\]
+in the indicated order.
+\end{theorem}
+\begin{proof}
+Charge two units per selected source. Any source hitting a high
+nonspecial target or at least two ordinary factors pays in full from
+$2Z+Y$. A source hitting precisely one ordinary factor and no high
+target lacks one unit. Outside the path image the preceding capacity
+bound pays for these shortfalls. Inside it the lemma allows at most
+two per selected class, with $a=1$ or $2$. A source hitting only $E$
+would have $F(q)=E^2$ or $E^3$. The square lies strictly out of reach
+since $q^2<F(q)<(q+1)^2$. The cube costs at most two missing units
+by injectivity of $F$. Adding the allowances gives the constants.
+\end{proof}
+
+\subsection{Application}
+In the M7c.1 relabeling of the M7a family the ordinary residue-seven
+type modulo 12 becomes residue one. The data are
+$B_1=C_2=Q=Y=k$, $W=2k$, $U=H_1=Z=0$.
+The $C_2$ inequality has slack $6-k$. This excludes every even
+$k\ge8$ and has directional slack $-2$ per step of two. For $k=4,6$
+this particular row permits the counts. The original all-internal
+$B_1$ edges still contradict acyclicity for every positive $k$.
+Unlike the endpoint argument the linear deficit persists under
+sublinear perturbations of these counts.
+
+
+\section{An uncapped valuation bound}
+Put $n=\max(0,2Q-Y-2Z-2(U+H_1+1))$. After the same capacity
+allowance at least $n$ missing units must come from the following
+two cases, now allowing all exponents.
+\begin{itemize}
+\item At most two sources per $a\ge1$ have $F(q)=rE^a$ at path
+targets. Each lacks one unit and consumes $a$ valuations at $E$.
+\item At most one source per odd $a\ge1$ has $F(q)=E^a$. It lacks
+two units and consumes $a$ valuations. Even $a$ is impossible.
+\end{itemize}
+Allow the last pair to split into two individual units costing $a/2$
+each. The relaxed list in each interval $(j,j+1]$, $j\ge0$, has two
+slots at $j+1/2$ and two at $j+1$. Taking the cheapest $n=4j+t$
+slots, $0\le t<4$, and rounding the total up proves
+\[
+ e\ge W\ge
+ 2j^2+j+jt+\left\lceil\frac{\min(t,2)}2\right\rceil
+              +\max(0,t-2)\ \ge\ n^2/8 .
+\]
+The final inequality also follows because slot $i$ costs at least
+$i/4$ for $i$ starting at one. No prime-power theorem is needed.
+
+\subsection{Consequence when 3 is the only high nonspecial prime}
+Here $H_1=Z=0$. At least $B_1-1$ units of ordinary capacity are
+occupied by path edges, so $Y\le B_1+2U+1$. Hence
+\[
+ \boxed{8e\ \ge\ \max(0,2Q-B_1-4U-3)^2.}
+\]
+For instance, along hypothetical families with $B_1\to\infty$,
+$U=o(B_1)$ and $e=o(B_1^2)$, this forces
+$Q\le B_1/2+o(B_1)$. There is no such upper bound on $e$ assumed
+in the theorem. Large $U$ or large Euler valuation can defeat this
+corollary. No global slope improvement or nonexistence follows.
+
+
+\section{Scope and referee replay}
+Theorem~\ref{thm:two} gives $C_1+D_1\ge2$ when 3 is the only high
+nonspecial prime. For $U=2$ the two cycles need no longer contradict
+the count and a third path is possible. The products on the right
+of \eqref{eq:budget} still depend on unknown labels. Neither the full
+restricted case nor a global improvement in the asymptotic slope
+follows here. The proof is independent of the two-high-exponent
+work in PR 41.
+
+The four modules are diagnostics. The production model builders
+and certificate verifier are unchanged. The JSON files record
+selected direction tests and finite arithmetic. From the repository
+root with SymPy installed run
+\begin{verbatim}
+python -m unittest discover -s tests -p 'test_m7c*.py'
+python -m sigmagraph.m7c_parity    | diff notes/m7c-1.json -
+python -m sigmagraph.m7c_paths     | diff notes/m7c-2.json -
+python -m sigmagraph.m7c_capacity  | diff notes/m7c-3.json -
+python -m sigmagraph.m7c_two_paths | diff notes/m7c-4.json -
+\end{verbatim}
+Check especially the change from divisibility edges to prime images,
+the isolated Euler vertex, the fifth position in \eqref{eq:head},
+and the simultaneous divisibility in Lemma~\ref{lem:budget}.
+The infinite estimates require the proofs in the text.
+
+\begin{thebibliography}{BM07}
+\bibitem[BM07]{BM07}
+Y. Bugeaud and P. Mih\u{a}ilescu,
+On the Nagell--Ljunggren equation,
+\emph{Math. Scand.} \textbf{101} (2007), 177--183.
+\end{thebibliography}
+\end{document}

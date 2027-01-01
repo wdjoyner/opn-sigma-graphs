@@ -1,0 +1,16 @@
+{
+  "negative_direction_slacks": {
+    "M6.1": {
+      "m7c:quartic:Q4+_r7_p5": -32
+    },
+    "M6.1-free": {
+      "m7c:quartic:Q4+_r7_p5": -20
+    },
+    "M7a": {
+      "m7c:even-seven": -2
+    },
+    "M7a-moved": {}
+  },
+  "premise": "Bugeaud-Mihailescu Theorem NL(ii), n=3",
+  "scope": "selected directions only; modified M7a ray survives"
+}
