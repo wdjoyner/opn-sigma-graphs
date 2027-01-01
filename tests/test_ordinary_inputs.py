@@ -83,3 +83,10 @@ class OrdinaryInputs(TestCase):
     def test_invalid(self):
         with self.assertRaises(ValueError):
             m.bounds(-1)
+
+    def test_small_weight_K(self):
+        # Referee finding: at W=245000 fifteen inputs at 3217 are allowed.
+        result = m.bounds(245000)
+        self.assertEqual(result["J"], 15)
+        self.assertLessEqual(3217**result["J"], m.M**result["K"])
+

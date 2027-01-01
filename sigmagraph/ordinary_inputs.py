@@ -151,7 +151,10 @@ def bounds(W):
     require(P0**13 < M and P0 > 56**2)
     h = min(max(0,W-1)//(CUTOFF*M),shifted(W))
     j = packing(W,P0)
-    k = log_floor(M,F(W)) + 1 + isqrt(2*W)//(13*55) if j else 0
+    # J log_M p <= log_M F(W) + sqrt(2W)/776. The slack between 776 and 715
+    # absorbs the two floors once sqrt(2W) >= 13*715. Below that add one.
+    k = (log_floor(M,F(W)) + 1 + isqrt(2*W)//(13*55)
+         + int(isqrt(2*W) < 13*715)) if j else 0
     # A second K bound uses a dyadic partition of possible p.
     if j:
         k2, low = 0,P0

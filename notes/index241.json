@@ -1,5 +1,5 @@
 {
-  "scope": "H=2, 241 divides f+1; reduction only",
+  "scope": "H=2, 241 divides f+1; reduction to high 7, completed by the high-7 lemma",
   "trees": {
     "0": {
       "abundance": 1,

@@ -1,0 +1,112 @@
+{
+  "certificates": 155,
+  "extra": 185,
+  "scope": "H=2; each listed prime d does not divide f+1",
+  "trees": {
+    "251": {
+      "abundance": 29,
+      "capacity": 3,
+      "nodes": 113
+    },
+    "257": {
+      "abundance": 32,
+      "capacity": 9,
+      "nodes": 147
+    },
+    "263": {
+      "abundance": 29,
+      "capacity": 31,
+      "nodes": 257
+    },
+    "269": {
+      "abundance": 7,
+      "capacity": 9,
+      "nodes": 75
+    },
+    "271": {
+      "abundance": 22,
+      "capacity": 2,
+      "nodes": 120
+    },
+    "277": {
+      "abundance": 24,
+      "capacity": 7,
+      "nodes": 109
+    },
+    "281": {
+      "abundance": 6,
+      "capacity": 16,
+      "nodes": 107
+    },
+    "283": {
+      "abundance": 16,
+      "capacity": 13,
+      "nodes": 134
+    },
+    "293": {
+      "abundance": 13,
+      "capacity": 6,
+      "nodes": 95
+    },
+    "307": {
+      "abundance": 6,
+      "capacity": 2,
+      "nodes": 30
+    },
+    "311": {
+      "abundance": 25,
+      "capacity": 13,
+      "nodes": 181
+    },
+    "313": {
+      "abundance": 19,
+      "capacity": 12,
+      "nodes": 148
+    },
+    "317": {
+      "abundance": 21,
+      "capacity": 30,
+      "nodes": 205
+    },
+    "331": {
+      "abundance": 33,
+      "capacity": 21,
+      "nodes": 232
+    },
+    "337": {
+      "abundance": 14,
+      "capacity": 2,
+      "nodes": 63
+    },
+    "347": {
+      "abundance": 49,
+      "capacity": 13,
+      "nodes": 281
+    },
+    "349": {
+      "abundance": 20,
+      "capacity": 13,
+      "nodes": 118
+    },
+    "353": {
+      "abundance": 25,
+      "capacity": 17,
+      "nodes": 233
+    },
+    "359": {
+      "abundance": 22,
+      "capacity": 11,
+      "nodes": 139
+    },
+    "367": {
+      "abundance": 14,
+      "capacity": 10,
+      "nodes": 111
+    },
+    "373": {
+      "abundance": 17,
+      "capacity": 7,
+      "nodes": 97
+    }
+  }
+}

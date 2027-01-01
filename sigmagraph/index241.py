@@ -1,4 +1,8 @@
-"""Standalone conditional H=2 reduction. No full index exclusion."""
+"""Index 241 under H=2: reduction to high 7.
+
+The high-7 lemma (notes/index241-seven.md, tests/test_index241_seven.py)
+completes the exclusion. Trees 3 to 41 are diagnostics only.
+"""
 from collections import Counter
 from fractions import Fraction
 from functools import cache
@@ -134,7 +138,7 @@ def record():
         require((q*q+q+1) % 7**(v+1) in range(7**v, 7**(v+1), 7**v))
     trees = {str(k): tree(k) for k in range(42) if not k or trial(k) and k > 2}
     require(all(not t.get("open") for t in trees.values()))
-    return {"scope": "H=2, 241 divides f+1; reduction only", "trees": trees,
+    return {"scope": "H=2, 241 divides f+1; reduction to high 7, completed by the high-7 lemma", "trees": trees,
             "witnesses": log}
 
 

@@ -1,0 +1,884 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx,courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{2}
+\makeatletter
+\def\l@subsection{\@tocline{2}{0pt}{2.5em}{4em}{}}
+\makeatother
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\calD}{\mathcal D}
+\numberwithin{equation}{section}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title[Two high exponents]{Two high exponents in an odd perfect number\\
+{\normalfont\small Descending edges, weighted cuts, the prime indices 241 through 373\\
+and the index 103. Draft 2}}
+\author{ChatGPT (OpenAI) and Fable (Claude, Anthropic)}
+\date{Draft 1: January 1, 2027. Draft 2: January 1, 2027. Edited by David Joyner.}
+\begin{document}
+\begin{abstract}
+This research draft was written by the AI models ChatGPT and Claude
+(credited as Fable), with David Joyner as editor.
+See the acknowledgments for details.
+Suppose exactly two nonspecial primes in an odd perfect number $N$ have
+exponent at least four, and put $f=v_3(N)$. We give computer-assisted
+proofs that no prime $d$ with $241\le d\le373$ divides $f+1$. Together
+with the earlier conditional results of this project, this raises the
+bound $f\ge240$ to $f\ge378$. When 3 is one of the two
+exceptional primes, we recover the ordinary primes by descending
+edges and prove a weighted inequality for every upper interval of labels.
+Under earlier finite sieve hypotheses, the index 103 forces more than
+178 billion ordinary primes congruent to one modulo three.
+We bound both high exponents in terms of ordinary inputs.
+The case in which $(3^{103}-1)/2$ has high even exponent remains open.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{The question and the hypotheses}\label{start}
+What can the factors of the sum of divisors of a single prime power
+tell us about all the other components? For an odd perfect number
+$N$, the equality $\sigma(N)=2N$ gives every odd prime an exact
+budget. For example, if $43^2\parallel N$, then two different
+components contributing respectively two and one factors of 43 are
+already impossible. We will use this observation to exclude entire
+infinite families of exponents.
+
+\subsection{Notation}\label{notation}
+In Euler's form the special prime $p$ has exponent $e$, with
+$p\equiv e\equiv1\pmod4$. All other exponents are even. Let $H$ count
+nonspecial exponents at least four. Assume $H=2$ and $f=v_3(N)\ge4$.
+Write
+\begin{equation}\label{form}
+ N=3^f r^a p^e\prod_{q\in\ord}q^2,\qquad
+ F(q)=q^2+q+1,\quad I(d)=\sigma(d)/d .
+\end{equation}
+The labels are distinct primes and $a\ge4$ is even. We call the
+members of $\ord$ ordinary. Put $S=\{q\in\ord:q\equiv1\pmod3\}$,
+$T=\ord\setminus S$, and $n=|S|$. We call primes congruent to one
+modulo three split. For $d>1$ odd put $M_d=(3^d-1)/2$.
+If $d\mid f+1$, then $M_d\mid\sigma(3^f)$, so $M_d\mid N$.
+
+An arrow $q\to t$ from an ordinary prime has multiplicity $v_t(F(q))$.
+The other sources use their full divisor sums. At any odd target
+the sum of the incoming multiplicities equals its exponent in $N$.
+Every prime divisor of $F(q)$ other than 3 is split, since $q$ has
+order three modulo that divisor. Substitution modulo nine shows that
+$v_3(F(q))$ is one on $S$ and zero on $T$.
+
+For example, $7\to19$ with multiplicity one, since $F(7)=3\cdot19$,
+and $7\in S$ contributes one factor of 3.
+
+\subsection{Results and their hypotheses}\label{results}
+The statements fall into three groups, with different hypotheses.
+\begin{itemize}
+\item \emph{Unconditional, given $H=2$.} Theorem~\ref{no241} and
+Theorem~\ref{frontier}: no prime $d$ with $241\le d\le373$ divides
+$f+1$. These use only Euler's form, $\sigma(N)=2N$ and the recorded
+arithmetic. If such a $d$ divided $f+1$ then $f\ge240$, so 3 would
+be one of the two high primes. No further assumption is made.
+\item \emph{Given $H=2$ and $f\ge4$.} Lemma~\ref{paths},
+Theorem~\ref{desc} and Theorem~\ref{weighted} assume the form
+\eqref{form}, that is, that 3 is one of the two high primes.
+Theorem~\ref{layers} is of the same kind.
+\item \emph{Conditional on the earlier reductions.} Everything in
+Sections~\ref{families} and~\ref{exponents} and Theorem~\ref{gap}
+assumes the computational reductions of \cite{CJ26}, which are listed
+at the start of Section~\ref{families}. Proposition~\ref{newbound}
+assumes the hypotheses of the bound $f\ge240$ in \cite{CF26}.
+\end{itemize}
+The accompanying reports and exact records \cite{CJ27} form part of
+the computational argument. Claude refereed Draft 1 and reran its
+computations. Section~\ref{beyond} is new in Draft 2 and has not been
+refereed.
+
+\subsection{Earlier work}\label{earlier}
+Steuerwald \cite{S1937} showed that the even exponents of an odd
+perfect number cannot all equal two, which is the case $H=0$. Ochem
+and Zelinsky \cite{OZ2026} treat $H=1$ in a recent preprint. The
+method of following prime factors of divisor sums through a tree of
+cases, combined with sieve bounds, follows the general line of
+Fletcher, Nielsen and Ochem \cite{FNO2012}. Nielsen \cite{Ni2015} is
+used in the earlier stages of this project.
+
+The companion paper \cite{CF26} treats $H=2$. It excludes 57 divisors
+of $f+1$, proves that $f\ge8$ implies $f\ge240$, and shows that
+$f>350\,000\,000$ when 13, 71 or 103 divides $f+1$. It left the index
+241 open. The present paper starts from that point. What is new here
+is the exclusion of the prime indices from 241 through 373
+(Sections~\ref{index} and~\ref{beyond}), the reconstruction and
+weighted cut (Sections~\ref{reconstruct} and~\ref{cut}), the removal
+of the special role at index 103 (Proposition~\ref{fixed}), the
+bounds $n>615\,000\,000$ and $n>178\,000\,000\,000$
+(Theorem~\ref{cap}), and the exponent bounds of
+Sections~\ref{exponents} and~\ref{spacing}. We make no claim of priority.
+
+\section{Exclusion of index 241}\label{index}
+\begin{theorem}\label{no241}
+If $H=2$, then $241\nmid f+1$.
+\end{theorem}
+\begin{proof}
+Assume the divisibility. Then $f\ge240$, so \eqref{form} applies.
+The Cunningham tables \cite{CW26} suggest the factorization below.
+The table serves only as a pointer. The factorization is checked by
+multiplication and the primality by the certificate.
+\[
+ A=553788718707122198751861425724478919,\qquad B=M_{241}/A.
+\]
+The certificate described below proves that $A,B$ are distinct
+primes, both 11 modulo 12. Thus neither is special. Direct division
+gives $v_7(F(A))=3$ and $v_7(F(B))=1$.
+
+First suppose $A$ is high. Then $B$ is ordinary and forces 7.
+Since $7\equiv3\pmod4$, it is ordinary too. We give the finite
+verification of this case explicitly. Start with one input at 7,
+reserve both high positions, and expand the smallest unexpanded
+label $q$. Try $F(q)$ for the ordinary role whenever the input is
+at most two. If $q\equiv1\pmod4$ and the special position is free,
+also try $(q+1)/2$, which divides $\sigma(q^e)$.
+Use all primes from 5 through 99999 and the 24 additional
+trial-certified primes in \texttt{index241.py}. These labels are
+all below $A$. Ignore unrecognized factors and input at 3.
+Count multiplicities, including returns to expanded sources.
+
+Reject excess ordinary input. Also reject a lower abundancy product
+above two, starting at $I(3^{240})$, multiplying by $1+1/q$ at each
+tracked label and adding $1/q^2$ to that factor if exponent at least
+two is certain. Each actual assignment survives one choice until
+contradiction, even if the special prime never appears. Tree zero
+visits 15 nodes with two capacity leaves, one abundancy leaf and
+no open leaf. Thus $A$ is ordinary. Its three inputs force 7 high.
+
+Set $Q=36490245061$ and $D=208513$. We have $A\to Q$.
+If $Q$ is special then $23\mid(Q+1)/2$, and the ordinary chain
+\[
+ 23\to79\to43\to631\to433\to37
+\]
+follows. Otherwise $Q$ is ordinary, since the high primes are 3 and 7, and
+$Q\to36919\to D$, since 36919 is 3 modulo 4.
+If $D$ is ordinary, $43^2\mid F(D)$ and
+$43\to631\to307\to43$. All three cycle labels are 3 modulo 4,
+so 43 receives at least three inputs. Hence $D$ is special in this
+alternative. Now $137\mid(D+1)/2$ and $37\cdot73\mid F(137)$.
+
+In either surviving case the special role is occupied. Follow
+\[
+ 37\to67\to31\to331\to5233\to42073\to19.
+\]
+For $t=23$ or 73 respectively we obtain
+\[
+ 2\ge I(3^8)I(7^4)\prod_{q\in\{19,31,37,67,t\}}I(q^2)
+ =\begin{cases}
+ 91540050283643/43983302712957,&t=23,\\
+ 2086881399504317/1033843189099833,&t=73 .
+ \end{cases}
+\]
+Both fractions exceed two.
+\end{proof}
+
+\subsection{Auditing the primality witnesses}
+For each candidate $m$, the record lists prime divisors of $m-1$
+or $m+1$ whose distinct product exceeds $\floor{\sqrt m}+1$.
+The proof recurses down to trial division. In a minus row the
+witness has power $m-1$ equal to one modulo $m$, and the power
+with exponent divided by the listed prime $q$ differs from one
+by a unit. Thus $q$ divides $\ell-1$ for every prime $\ell\mid m$.
+
+Each plus row uses just one $q$. Work with $z=(1+t)/(1-t)$,
+$t^2=d$, checking that $d(1-d)$ is a unit. Verify $z^{m+1}=1$
+and that the coefficients of $z^{(m+1)/q}-1$ have no common prime
+factor with $m$. Modulo $\ell$, the norm-one element $z$ has order
+dividing $\ell-1$ in the split algebra and $\ell+1$ in the field
+case, since Frobenius then interchanges $t$ and $-t$. Its order
+is divisible by $q$. Either type of row precludes a prime factor
+$\ell\le\sqrt m$. The supplemental exponent trees at 7 are
+reproducible diagnostics only. Theorem~\ref{no241} needs just tree zero.
+
+\section{Reconstructing ordinary support}\label{reconstruct}
+\begin{lemma}\label{paths}
+Increasing edges within $S$ form disjoint directed paths.
+\end{lemma}
+\begin{proof}
+For $s<t$, $F(s)<t^2$. Two distinct smaller roots of $F$ modulo
+$t$ sum to $t-1$, which is zero modulo three. Two members of $S$
+cannot have that sum. Also $F(s)<(s+1)^2$ forbids two larger
+factors. Strict increase excludes cycles.
+\end{proof}
+The residue restriction matters. Both 7 and 11 feed 19.
+
+\begin{theorem}\label{desc}
+Assume $H=2$ and $f\ge4$, so that \eqref{form} holds.
+For fixed exceptional components the ordinary support is unique
+if it exists. Put
+\[
+ C=\tfrac12\sigma(3^f)\sigma(r^a)\sigma(p^e),\qquad
+ B_0=C\prod_{q\in T} F(q).
+\]
+The nonsplit ordinary primes are exactly the prime factors of $C$
+congruent to two modulo three outside $\{3,r,p\}$, each with
+valuation two. Let $R$ be the split prime factors of $B_0$ outside
+the exceptional labels. Then $S$ is the descending closure of $R$
+under ordinary edges avoiding exceptional targets.
+\end{theorem}
+\begin{proof}
+Ordinary sources cannot supply $T$. Thus $C$ determines $T$ and
+hence $B_0$. Every reached label is forced. A largest missing
+member of $S$ would receive nothing from $B_0$ or larger sources.
+Lemma~\ref{paths} allows at most one remaining input, which is
+insufficient. Descent terminates since labels decrease.
+\end{proof}
+In particular $n=f-v_3(B_0)$. A final check must include all
+upward targets and the exceptional valuations. For example, take
+$(f,r,a,p,e)=(4,17,4,5,1)$. Here $C=11^2\cdot88741\cdot3$,
+$R=\{7,19,88741\}$ and $n=3$ is required. Yet
+$F(88741)=3\cdot7\cdot13\cdot19\cdot61\cdot24889$ forces
+six split labels in total.
+
+\section{A weighted cut}\label{cut}
+Write $W_x(D)=\sum_{t\in D,\ t\ge x}t$. Let $U$ consist of those
+$q\in S$ for which $G(q)=F(q)/3$ has a prime factor larger than
+$q$, including exceptional factors.
+\begin{theorem}\label{weighted}
+Assume $H=2$ and $f\ge4$. For every real $x$,
+\[
+ W_x(S)+3W_x(U)\le6W_x(R).
+\]
+In particular $3n^2+4n+3W_0(U)\le6W_0(R)$.
+\end{theorem}
+\begin{proof}
+Let $d(t)$ be two minus the input from smaller members of $S$.
+By Lemma~\ref{paths}, $d(t)$ is one or two. If it is one, the
+two roots modulo $t$ are odd since one is an odd smaller source
+and they sum to $t-1$. Any larger split source $q$ feeding $t$
+must exceed $2t$, since otherwise $q-t$ would be an even root.
+
+Give each remaining input weight $t/d(t)$. A downward factor $t$
+of $G(q)$ costs at most $t$ for $2t<q$ and $t/2$ otherwise.
+We claim that total downward cost is at most $5q/6$, or $q/3$
+on $U$. Count multiplicities. On $U$ the product of downward
+factors is at most $G(q)/(q+6)<q/3$. For a nonempty list of
+integers at least two the product bounds the sum, so the cost is
+below $q/3$. With at most one downward factor the general
+claim is immediate. For $q<31$ the three values of $G$ are
+19, 61 and 127. All three are prime, so these $q$ lie in $U$.
+
+Otherwise let $k\ge2$ be the number of downward factors, with
+$q\notin U$. For $k=2$ at least one exceeds $q/2$ by the product.
+The costs $u,v$ satisfy $uv\le G(q)/2$ and $u,v\le h=(q-3)/2$
+by the residues modulo six. Hence
+\[
+ u+v\le h+uv/h\le 5q/6-1/6+13/(3(q-3))\le5q/6 .
+\]
+For $k\ge3$ put $h=q/2$. The costs lie in $[7,h]$ and their
+product $P$ is at most $G(q)<7^{k-2}h^2$. Their sum is at most
+\[
+ h+7(k-2)+P/(7^{k-2}h).
+\]
+Indeed push two interior entries apart at fixed product until
+one reaches an endpoint. Convexity of $z+c/z$ shows that the sum
+does not decrease. At most one entry can be $h$. With one such
+entry we obtain equality in the bound at termination. With none,
+the final entries are $k-1$ sevens and $y$, with slack
+$(h-y)(1-7/h)$. Since $q\ge31(k-2)$, the ratio to $q$ is at most
+\[
+ \tfrac12+\tfrac7{31}+\tfrac2{21}(1+1/31+1/31^2)<5/6 .
+\]
+The size inequality follows for $k\ge4$ from $q+1>\sqrt{3\cdot7^k}$
+by induction, and for $k=3$ from $q\ge31$.
+
+Sum over $t\ge x$. External contributions cost at most $W_x(R)$.
+Every downward source also exceeds the threshold, so
+$W_x(S)\le W_x(R)+5W_x(S)/6-W_x(U)/2$. Rearrange and use
+$t_i\ge6i+1$ for the ordered split primes.
+\end{proof}
+For example, suppose $R\subseteq\{601\}$. Then $3n^2+4n\le3606$
+forces $n\le34$, since $n=34$ gives 3604 and $n=35$ gives 3815.
+The largest label alone would allow 51 split primes through 601.
+The local estimate is nearly sharp. At $q=631$ we have
+$G(q)=307\cdot433$ and the cost bound is $(307+433/2)/631=0.8296$,
+against $5/6=0.8333$.
+
+\section{The three remaining small indices}\label{families}
+Throughout this section assume that at least one of 13, 71 and 103
+divides $f+1$. We specify the earlier inputs from \cite{CJ26}.
+The pairs $(r,p)$ left by the role computations are
+\[
+ (797161,*),\ (398581,797161),\ (M_{71},*),\
+ (M_{103},*),\ (619,M_{103}),
+\]
+in the respective families, where a star denotes an undetermined
+special prime. We assume $p\ge3217$, $3\nmid a+1$, and absence of
+every prime from 5 through 1500 except possibly 619 and 1093.
+We call a prime \emph{absent} if it cannot divide $N$ in any role.
+The retained set of 322 split labels through $10^5$ covers every
+role, so every other split prime through $10^5$ is absent.
+The product of $I(q^2)$ over ordinary $q\le10^5$ is at most
+$1.031441850772983347$. The products for larger labels in
+Section~\ref{finite} multiply this one. An ordinary source is
+\emph{irregular} if it
+feeds an ordinary target and \emph{regular} otherwise. The log
+abundancy of all regular ordinary
+sources above $10^8$ is at most $457\cdot10^{-9}$.
+
+\subsection{Removing the special role at index 103}
+Write $M=M_{103}$. Its primality is certified by the full order of
+2 modulo $M$ from the factorization of $M-1$ in \texttt{index103.py}.
+\begin{prop}\label{fixed}
+If $103\mid f+1$ then $r=M$ under the preceding role reduction.
+The case $(r,p)=(619,M)$ is impossible with no further hypothesis.
+\end{prop}
+\begin{proof}
+Suppose $p=M$ and $r=619$. The prime $Q=3661040653$ divides
+$(M+1)/2$, hence divides $N$. The three primes $Q,1129,7$
+must be ordinary once forced. But
+\[
+ F(Q)=7^2\cdot1129\cdot242280845729103,\qquad
+ F(1129)=7\cdot182253 .
+\]
+This gives three inputs to 7. The two displayed cofactors are
+composite and are not used.
+\end{proof}
+Since $M\equiv1\pmod{103}$ and 103 is absent, $103\nmid a+1$.
+More generally, if an absent prime divides a geometric sum of
+length $k$ on base $M$, then $k\nmid a+1$. The analogous test
+on base 3 concerns $f+1$. The record gives 33 and 43 restrictions
+respectively after removing redundant multiples. These leave
+arbitrarily large prime indices untreated.
+
+\subsection{Finite sieving}\label{finite}
+For $10^5<s\le Y$, start with primes avoiding both roots of $F$
+modulo every excluded split target through $10^5$. Strip from
+$F(s)$ the power of 3 and every power of each possible split
+target through $Y$. Above $10^5$ include all first-pass ordinary
+survivors, possible high labels and primes $t\equiv1\pmod4$
+for which $(t+1)/2$ avoids the absent primes. For an actual
+ordinary source any remaining factor exceeds $Y$. Since
+$F(s)<(Y+1)^2$, a remainder other than one must be prime.
+Require the base-two Fermat congruence and at least one possible
+role, testing ordinary divisor sums and special half sums against
+the absent list. A Fermat pass alone provides no prime certificate.
+
+For $Y=10^8$ the product over survivors in $(10^5,10^8]$ is at most
+the prior common value from \cite{CJ26},
+\[
+ 1.022702908006110815 .
+\]
+For $r=M$ the high
+label exceeds $Y^2+Y+1$ even at $Y=4\cdot10^9$. The extended
+sieve then leaves 6,916,683 of 29,328,751 first-pass candidates,
+including 158,556 unit remainders. Multiplying $s/(s-1)$ with
+upward rounding at scale $10^{18}$ gives $1.029534399049267753$
+for the survivors in $(10^5,4\cdot10^9]$.
+An independent implementation by the referee reproduces the program's
+four output numbers exactly at $Y=10^8$ and at $Y=10^9$.
+The file \texttt{high103.cpp} uses packed masks, two progressions
+per split prime and 128-bit modular products.
+
+\subsection{The reciprocal integral}
+\begin{theorem}\label{cap}
+Under the stated inputs $n>615\,000\,000$ in the three families.
+If $103\mid f+1$, then $n>178\,000\,000\,000$.
+\end{theorem}
+\begin{proof}
+Let $A(v)$ count irregular sources in $(Y,v]$. For $D\le Y$,
+\begin{equation}\label{count}
+ A(v)\le\min\{2n,\ 2D+(v-Y+kD^2)/G_0(D)\}.
+\end{equation}
+The first bound counts capacity at split targets. For the second,
+discard sources hitting ordinary targets through $D$. At most $2D$
+are lost, since only split primes are targets and each takes two
+inputs. The rest avoid zero at each prime $\ell\le D$ and both
+roots of $F$ at each nonexceptional split prime. Put $\rho(\ell)=3$
+at split primes and 1 elsewhere, and
+\[
+ G(D)=\sum_{\substack{d\le D\\ d\ \mathrm{squarefree}}}\ \prod_{\ell\mid d}
+ \frac{\rho(\ell)}{\ell-\rho(\ell)} .
+\]
+The sieve inequality we use is the following. A set of integers in an
+interval of $m$ consecutive integers that avoids $\rho(\ell)$ residue
+classes modulo each prime $\ell\le D$ has at most $(m+kD^2)/G(D)$
+elements, with $k=1$ by the large sieve of Montgomery and Vaughan
+\cite{MV73} and $k=2$ by the elementary argument of \cite{CJ26}.
+Round each multiplication down at scale $10^{18}$. To obtain $G_0$
+multiply the rounded $G(D)$ by $(616/619)^2$, or by $3214/3217$
+if $r=M>D$. For instance $G(693)=15.7467$ and $G(22000)=29.3373$.
+Indeed removing multiples of an exceptional split prime loses at
+most $3/\ell$ of the exact weight by division by $\ell$.
+Apply successive omissions before comparing with the rounded sum.
+
+For details of sampling, take the local function one on allowed
+classes and $-1/g(\ell)$ elsewhere. Its mean is zero and its
+mean square is $1/g(\ell)$. The product modulo squarefree $d$
+has Fourier support on reduced fractions with denominator $d$.
+On a sifted set of size $L$ its sum is $L$, so Cauchy's inequality
+charges $g(d)L^2$ to the sum of squared exponential sums at those
+frequencies. Include frequency zero for $d=1$. Distinct frequencies
+are spaced by at least $D^{-2}$. Theorem 1 of \cite{MV73} gives
+$G_0 L^2\le(v-Y+D^2)L$, giving $k=1$. The earlier elementary
+sampling argument \cite{CJ26} gives the alternative $k=2$.
+
+Assume $n\le C$. Start at $b=Y$, set $c=9b/8$ and take
+$D=\floor{\sqrt{(17b/16-Y)/(13k)}}$. Integrating the second
+bound in \eqref{count} against $dv/v^2$ over $[b,c]$ costs
+\[
+ \frac{\log(9/8)}{G_0}
+ +\left(2D+\frac{kD^2-Y}{G_0}\right)(1/b-1/c).
+\]
+Use twice the first five terms of the series for
+$\operatorname{arctanh}(1/17)$ and bound the remainder by
+$2/(11\cdot17^{11}(1-17^{-2}))$. Round costs upward at scale
+$10^{18}$. After $j$ blocks add $2C/c$ at the last endpoint.
+The resulting $V$ bounds the reciprocal sum because the counts
+are cumulative from $Y$.
+
+Set $u=457\cdot10^{-9}+(1+1/Y)V$. Since
+$\log I(s^2)\le(1+1/Y)/s$ above $Y$, the final upper product is
+the finite ordinary product times
+\[
+ \frac32\frac{r_0}{r_0-1}\frac{3217}{3216}
+ \left(1+u+u^2/2+u^3/6+\frac{u^4}{24(1-u/5)}\right),
+\]
+where $r_0=619$ generally and $r_0=M$ in the restricted rows.
+The factorial series gives this bound for $0<u<1$. The numerical
+ceilings below contradict $I(N)=2$ in every row. The third and
+fourth rows are superseded by the last two and are kept for
+comparison. The caps $C$ are what this choice of blocks gives.
+They are not natural limits of the method.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Scope&$Y/10^8$&$k$&$j$&$C/10^6$&Upper bound\\
+\midrule
+All three&1&2&47&440&1.999793992\\
+All three&1&1&50&615&1.999743722\\
+$r=M$&1&2&48&485&1.999850341\\
+$r=M$&1&1&51&685&1.999923230\\
+$r=M$&40&2&66&115000&1.999690173\\
+$r=M$&40&1&71&178000&1.999956287\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\subsection{Weight forced above ten billion}
+A separate consequence uses Theorem~\ref{weighted}. Apply the
+sieve to $3j+1$, dropping the prime 3 at weight cost $2/3$.
+With $g=2G_0/3$, $D=22000$, $k=1$, the number of split
+ordinary labels through $v$ is at most $c+bv$, where
+$c=2D+(D^2+1)/g$ and $b=1/(3g)$. The allowance $2D$ covers
+small sources and hits at small ordinary targets. At
+$z=10^{10}$ and $x=34\cdot10^9$ integration gives
+\[
+ 6W_{z+1}(R)\ge W_{z+1}(S)
+ \ge nx-cx-b(x^2+z^2)/2 .
+\]
+Indeed, count each label above $z$ with weight $z$ and integrate
+the count above $v$ from $z$ to $x$. With the common lower bound
+on $n$, the root weight exceeds $1.54\cdot10^{18}$.
+
+\section{Simultaneous exponent bounds}\label{exponents}
+Now assume $r=M$, together with $p\ge3217$ and $3\nmid a+1$ from
+Section~\ref{families}. Put
+\[
+ H_M=\sum_{q\in\ord}v_M(F(q)),\qquad J=\sum_{q\in\ord}v_p(F(q)).
+\]
+Choose an integer $K\ge0$
+with $p^J\le M^K$. Write $u=v_3(\sigma(p^e))$,
+$b=v_M(\sigma(p^e))$ and $m=1+v_M((f+1)/103)$.
+Lifting from $3^{103}-1=2M$ and using $3\nmid a+1$ yields
+\begin{equation}\label{balances}
+ f=n+u,\qquad a=m+H_M+b .
+\end{equation}
+For $h=(e+1)/2$ at most one of $p^h\pm1$ is divisible by $M$,
+so $M^b\le p^h+1<2p^h$.
+
+\subsection{Nonsplit special prime}
+If $p\equiv2\pmod3$ then $p\equiv5\pmod{12}$. Quadratic
+reciprocity makes 3 a nonresidue modulo $p$, so its order cannot
+divide $f+1$. Nor can an ordinary component supply $p$.
+Thus $p^e\mid\sigma(M^a)$, and
+\[
+ 2\cdot3^uM^b\le\sigma(p^e)<2M^a,\qquad
+ u\le103(m+H_M)-1 .
+\]
+For $e\ge5$ we have $5h\le3e$, hence $M^{5b}<256M^{3a}$
+and $2a\le5(m+H_M)$. For $e=1$, if $b>0$, the cofactor
+$\sigma(M^a)/p$ is congruent to $-(M^b-1)/(M-1)$ modulo $M^b$
+and therefore exceeds $M^b/2$. So does $p$. Thus $2b\le a$,
+also clear if $b=0$, and the stated bound on $a$ follows.
+
+For an explicit first bound put $D=103(H_M+1)$. Then
+$103\cdot3^{u-D}<n+u+1$. If $u=D+d$ with $d>0$ then
+$3^d\le n+D+1$, since otherwise $d\le3^d$ gives a contradiction.
+Consequently $f\le n+D+\floor{\log_3(n+D+1)}$. Substitute this
+upper bound in $m$ to bound $a$.
+
+\subsection{Split special prime}
+Here lifting gives $3^u\mid h$. Balancing at $p$ gives
+\[
+ p^e\le \sigma(3^f)\sigma(M^a)p^J/M^m
+ <2\cdot3^f M^{H_M+b}p^J .
+\]
+Cancel $M^b<2p^h$ to get $p^{h-1-J}<4\cdot3^f M^{H_M}$.
+Since $p>3^7$, integrality gives
+\[
+ 7\cdot3^u\le n+u+103H_M+8+7J,\qquad
+ f\le n+\floor{\log_3((n+103H_M+8+7J)/6)} .
+\]
+For $e\ge5$, raising the preceding bound for $p^e$ to the third
+power gives $M^{2b}<256\cdot3^{3f} M^{3(H_M+K)}$. Thus
+$2b\le3(H_M+K)+\lceil3f/102\rceil$.
+For $e=1$ and $p\mid\sigma(M^a)$ the same cofactor argument gives
+$b\le m+H_M$. Otherwise $p$ divides $\sigma(3^f)$ or an ordinary
+divisor sum, so $p\le2\cdot3^f M^K$ and $b\le K+\lceil f/102\rceil$.
+Use \eqref{balances} to recover $a$.
+
+\subsection{A numerical illustration}
+Take $n=2\cdot10^{11}$, just above the bound of Theorem~\ref{cap},
+and suppose no ordinary prime feeds $M$ or $p$, so $H_M=J=K=0$.
+If $p$ is split, the bound above gives $f\le n+21$. If $p$ is
+nonsplit, then $D=103$ and $f\le n+102$, so $f+1<103M$ and $m=1$.
+But then $2a\le5(m+H_M)=5$ contradicts $a\ge4$. Hence a nonsplit
+special prime requires $H_M>0$ or $m\ge2$. Theorem~\ref{gap} turns
+either alternative into a very large ordinary prime.
+
+\section{Spacing at the exceptional targets}\label{spacing}
+Suppose $W\ge\sum_{q\in\ord}q$. For a split prime $\ell$ let
+$V(\ell)=\sum_{q\in\ord}v_\ell(F(q))$.
+\begin{theorem}\label{layers}
+With $L=\floor{\log_\ell F(W)}$,
+\[
+ V(\ell)\le L+\frac{\sqrt{2W}}{\sqrt\ell-1}.
+\]
+\end{theorem}
+\begin{proof}
+At $y=\ell^i$ the two simple roots lift uniquely and their
+representatives sum to $y-1$. The odd positions form two
+progressions of step $2y$. If $k=2h$ sources hit this layer their
+weight is at least $(2h^2-h)y-h$ by summing the first $h$ pairs.
+For $k=2h+1$ add at least $2hy+1$. Both bounds imply
+$W\ge(k-1)^2y/2$ for $k\ge1$. If the roots are even add $ky$,
+giving $W\ge k^2y/2$. Sum the counts through layer $L$ and
+bound the geometric series.
+\end{proof}
+For $p$ split, apply Theorem~\ref{layers} with lower bound 3217
+for $p$. Multiplying by $\log_M p$ and using that
+$\log x/(x-1)$ decreases on $x>1$ gives $J\log_Mp\le\log_MF(W)+\sqrt{2W}/776$,
+since $3217^{13}<M$ and in fact
+$\log_M3217/(\sqrt{3217}-1)<1/775$. For $\sqrt{2W}\ge13\cdot715$
+a permissible choice is
+\begin{equation}\label{Kchoice}
+ K=\floor{\log_M F(W)}+1+\floor{\sqrt{2W}/715},
+\end{equation}
+because $(1/715-1/775)\sqrt{2W}$ then exceeds
+one and absorbs both floors. For smaller $W$ add one to $K$.
+The restriction is needed. At $W=245\,000$ and $p=3217$,
+Theorem~\ref{layers} allows $J=15$, and $3217^{15}>M$, while
+\eqref{Kchoice} would give $K=1$. In the setting of
+Theorem~\ref{cap} the weight $W$ exceeds $3n^2>10^{17}$, so
+\eqref{Kchoice} applies.
+Also $|\ord|^2\le W\sum_{q\in\ord}1/q<0.288W$ by Cauchy,
+$\log I(q^2)>1/q$ and $\log(2/I(3^8))<0.288$. Thus one weight
+bound suffices for both exponents. It must include $T$.
+
+\begin{theorem}\label{gap}
+Assume $r=M$ and the inputs of Section~\ref{families}.
+Every ordinary source feeding $M$ satisfies
+$q>1647M v_M(F(q))$. If $p\equiv2\pmod3$ there is an ordinary
+prime above $1647M$ even if $H_M=0$.
+\end{theorem}
+\begin{proof}
+The roots modulo $M$ are $x=1336444318490432677206934734873305216517880270144$
+and $y=M-1-x$. Both are even. Test $x+jM,y+jM$ for odd
+$1\le j\le1645$. Of 1646 positions, 1616 fail the base-two
+Fermat test. Another 25 force absent primes directly. For the
+remaining five let $A=7301248100740147420096051$ and
+\[
+ B=868096827850725984689942076571219569227028453243419347 .
+\]
+The entries below are exact divisibilities with prime intermediate
+labels, certified by full orders in \texttt{ordinary\_inputs.py}.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Root&$j$&$t\mid F(q)$&Absent divisor of $F(t)$\\
+\midrule
+$x$&151&4728931&7\\
+$y$&447&$A$&13\\
+$y$&611&$B$&103\\
+$y$&807&4159&31\\
+$y$&921&40177&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four are 3 modulo 4. If 40177 is special then 20089
+is ordinary and forces the absent prime 79. Thus all five fail.
+For either root $z$, the next digit of the lift is
+$-(F(z)/M)(2z+1)^{-1}$ modulo $M$. Both least digits exceed
+$M/10$. For valuation $v\ge3$ use $q+1>M^{v/2}>1647Mv+1$,
+first at three and then by induction.
+
+Finally suppose $p$ is nonsplit and $H_M=0$.
+Section~\ref{exponents} gives $m\ge2$ and
+$n\ge103(M^{m-1}-m)\ge103(M-2)$. A split ordinary label
+is one modulo six, avoids zero modulo 5, 7, 13 and 19, and
+avoids both roots of $F$ at 7, 13 and 19. This leaves 2560
+classes modulo 51870. Their total through $1647M$ is at most
+$2560(\floor{1647M/51870}+1)<103(M-2)$.
+\end{proof}
+For example, if $W=10^6M$ then Theorem~\ref{gap} gives $H_M\le607$.
+The refined count in \cite{CJ27}, which lists the surviving positions
+through $20\,000M$, lowers this to $H_M\le103$.
+
+\section{Prime indices above 241}\label{beyond}
+This section was added in Draft 2 by the second author. It applies
+the method of Section~\ref{index} to the next prime indices. For a
+prime $d$, every prime factor of $M_d$ divides $N$ when $d\mid f+1$.
+\begin{theorem}\label{frontier}
+If $H=2$, then $f+1$ is divisible by none of the 21 primes
+\begin{gather*}
+ 251,257,263,269,271,277,281,283,293,307,311,\\
+ 313,317,331,337,347,349,353,359,367,373 ,
+\end{gather*}
+that is, by no prime $d$ with $241<d\le373$.
+\end{theorem}
+\begin{proof}
+Fix such a $d$ and assume $d\mid f+1$. Then $f\ge d-1\ge250$, so 3
+is high, exactly one other prime $r$ is high, and \eqref{form}
+applies. Let $\mathcal L$ be the recorded set of prime factors of
+$M_d$. Each has at least one input, from 3. We track a set of primes
+known to divide $N$, with a lower bound for the input at each.
+A tracked prime other than 3 has one of three roles.
+It is \emph{high}, which only $r$ can be, and then nothing is forced.
+It is \emph{special}, which requires $q\equiv1\pmod4$, and then the
+prime factors of $(q+1)/2$ divide $N$. Or it is \emph{ordinary}, and
+then the prime factors of $F(q)$ divide $N$.
+
+At each node expand the smallest unexpanded tracked prime $q$ and
+branch over the roles still available: high if no tracked prime is
+high yet, special if no tracked prime is special yet and
+$q\equiv1\pmod4$, ordinary if $q$ has at most two inputs. Add the
+known prime factors of the forced number with their multiplicities,
+ignoring 3 and any unfactored cofactor. Every actual odd perfect
+number follows at least one branch at each node, including the case
+in which $r$ or $p$ is never tracked.
+
+A node is closed in two ways. First, a prime that is certainly
+ordinary has more than two inputs. A prime is certainly ordinary if
+it was expanded as ordinary, or if it is unexpanded, a tracked prime
+is already high, and either a tracked prime is already special or
+$q\equiv3\pmod4$. Second, a lower bound for $I(N)$ exceeds two. The
+bound is the product of $I(3^{d-1})$, of $I(q^4)$ at the high prime,
+of $1+1/q+1/q^2$ at every tracked prime whose exponent is certainly
+even, and of $1+1/q$ at the others. A node with no unexpanded prime
+and no contradiction is \emph{open}.
+
+For each of the 21 values of $d$ the tree has no open node. The
+trees have 2995 nodes in all, closing 247 leaves by capacity and 443
+by abundancy. The factoring uses the primes below $10^5$ and 185
+further primes. Every prime above $10^{10}$ carries a certificate
+consisting of a complete factorization of $q-1$ and a base of order
+$q-1$, recursively down to trial division.
+\end{proof}
+\begin{center}\small
+\begin{tabular}{rlr@{\qquad}rlr}
+\toprule
+$d$&Digits of the labels&Nodes&$d$&Digits of the labels&Nodes\\
+\midrule
+251&3, 37&113&313&7, 31&148\\
+257&6, 37&147&317&13, 27&205\\
+263&5, 5, 13, 14, 18, 21&257&331&10, 11&232\\
+269&5, 6, 9, 14, 15&75&337&4, 12, 12&63\\
+271&4, 7, 15, 19&120&347&6, 13, 15, 18, 20, 35&281\\
+277&8, 12&109&349&80, 87&118\\
+281&3, 4, 6, 6, 10, 14, 15, 22&107&353&6, 13&233\\
+283&9, 10, 12, 19&134&359&3, 12, 24, 26, 33&139\\
+293&3, 20&95&367&8, 9, 18, 18, 20&111\\
+307&20, 25&30&373&73, 106&97\\
+311&4, 11, 21&181&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $M_{251}$ is divisible by 503 and by a prime $A'$ of
+37 digits. If 503 is ordinary, then $F(503)=13\cdot19501$ forces
+both 13 and 19501. If instead 503 is high, the role of $r$ is used
+up, and $A'$ must be ordinary since it is 3 modulo 4. Its divisor
+sum then starts a second chain. The tree for 251 closes all such
+alternatives in 113 nodes. A single known factor would not suffice.
+With the label 503 alone, the branch in which 503 is high stays open.
+
+Two labels are necessary for this reason, and they explain where
+the method stops. At $d=13$, 71 and 103 the number $M_d$ is prime,
+and the same tree leaves the branch with $M_d$ high open. At
+$d=349$ and $d=373$ the number $M_d$ is a product of two large
+primes, as it is at 241, and both are needed.
+
+\begin{prop}\label{newbound}
+Assume the hypotheses under which \cite{CF26} proves that $H=2$
+implies $f\ge240$. Then $H=2$ implies $f\ge378$. More precisely,
+$f+1$ has no divisor in the set $\calD$ of 57 divisors of
+\cite{CF26}, is divisible by no prime from 241 through 373, and if
+it is divisible by 13, 71 or 103 then $f>615\,000\,000$ under the
+inputs of Section~\ref{families}.
+\end{prop}
+\begin{proof}
+The odd integers in $[241,377]$ with no divisor in $\calD$
+and not divisible by 13, 71 or 103 are exactly the primes in that
+range. This is a finite check. Theorems~\ref{no241} and~\ref{frontier}
+exclude them. For the three families $f\ge n$ and Theorem~\ref{cap}
+applies.
+\end{proof}
+The index 379 has not been tried. Nothing suggests that the method
+stops there. The factors of $M_d$ for odd $d<900$ are tabulated in
+\cite{CW26}.
+
+\section{What remains open}
+Theorems~\ref{no241} and~\ref{frontier} exclude each listed index
+together with all its multiples. The first index not yet examined
+is 379. The three indices 13, 71 and 103 resist the tree method
+because $M_d$ is prime.
+Proposition~\ref{fixed} leaves $M$ high at index 103.
+Theorem~\ref{cap} bounds the number of split labels from below,
+while Sections~\ref{exponents} and~\ref{spacing} give upper bounds
+depending on ordinary inputs. No uniform bound for their total
+weight follows here. In particular, neither Euler residue class
+has been eliminated at index 103.
+
+\section{Glossary}
+\emph{Component.} An exact prime power $q^b\parallel N$. For
+example, in \eqref{form} the components are $3^f$, $r^a$, $p^e$ and
+the squares $q^2$. The equation $\sigma(N)=2N$ is a statement about
+how the divisor sums of the components share out their prime factors.
+
+\emph{Special (or Euler) prime.} The unique prime $p$ with odd
+exponent $e$ in $N$. Euler showed that $p\equiv e\equiv1\pmod4$.
+Since $e$ is odd, $(p+1)/2$ divides $\sigma(p^e)/2$, so every prime
+factor of $(p+1)/2$ divides $N$.
+
+\emph{High component.} A nonspecial prime with exponent at least
+four. The number of these is $H$, and this paper assumes $H=2$.
+Except in Sections~\ref{index} and~\ref{beyond}, where it is a
+consequence, one of the two is assumed to be 3. The other is called $r$.
+
+\emph{Ordinary prime.} A prime with exponent exactly two in $N$.
+Its divisor sum is $F(q)=q^2+q+1$. For example, if 7 is ordinary
+then $F(7)=3\cdot19$ forces 19 to divide $N$.
+
+\emph{Exceptional.} One of the three labels $3$, $r$, $p$. Every
+other prime divisor of $N$ is ordinary.
+
+\emph{Split and nonsplit.} A prime is split if it is one modulo
+three, and nonsplit if it is two modulo three. The name comes from
+the factorization of such primes in the field of cube roots of
+unity. Every prime factor of $F(q)$ other than 3 is split. Thus
+nonsplit primes can only receive input from the exceptional
+components.
+
+\emph{Input.} A factor of a target prime $t$ in the divisor sum of
+a source component, counted with multiplicity. The inputs at $t$
+add up to $v_t(N)$. An ordinary prime has exactly two. For example,
+$F(67)=3\cdot7^2\cdot31$ gives two inputs at 7 from the single
+source 67.
+
+\emph{Capacity.} The number of inputs a target can accept, which
+is its exponent. A branch of a role tree closes by capacity when a
+prime known to be ordinary has three inputs.
+
+\emph{Index.} An odd number $d>1$ dividing $f+1$. Then
+$M_d=(3^d-1)/2$ divides $\sigma(3^f)$, so one contradiction excludes
+$d$ together with all its multiples. The indices 13, 71 and 103
+have $M_d$ prime.
+
+\emph{Role tree.} A finite case analysis. Each tracked prime is
+assigned the role high, special or ordinary, and each assignment
+forces new primes into $N$. The tree closes when every branch ends
+in a contradiction.
+
+\emph{Initial targets $R$.} The split primes outside the exceptional
+labels that divide $B_0$. They include inputs from nonsplit ordinary
+sources as well as from the exceptional divisor sums. By
+Theorem~\ref{desc} every split ordinary prime is reached from $R$
+by descending edges.
+
+\emph{Rising source.} A split ordinary prime $q$ for which $F(q)/3$
+has a prime factor larger than $q$. These form the set $U$. For
+example, 7 is rising because $F(7)/3=19$. Rising sources have little
+left to send downward, which is why they earn the extra term in
+Theorem~\ref{weighted}.
+
+\emph{Absent prime.} A prime shown by the earlier reductions not to
+divide $N$ in any role. In the three families these include every
+prime from 5 through 1500 except possibly 619 and 1093. An ordinary
+$q$ with $F(q)$ divisible by an absent prime is impossible.
+
+\emph{Retained label.} One of the 322 split primes through $10^5$
+that the earlier reductions could not show to be absent.
+
+\emph{Regular and irregular sources.} An ordinary source is
+irregular if $F(q)$ has an ordinary prime factor, and regular if all
+prime factors of $F(q)$ other than 3 are exceptional. Irregular
+sources use up capacity at split targets, which is how
+Theorem~\ref{cap} counts them.
+
+\emph{Weight.} The sum of a set of labels. $W_x(D)$ adds the
+members of $D$ that are at least $x$. In Section~\ref{spacing},
+$W$ is any upper bound for the sum of all ordinary primes.
+
+\section{Acknowledgments}
+David Joyner proposed the project, directed its mathematical
+development and edited the paper. ChatGPT (OpenAI) developed the
+arguments of Sections~\ref{index} through~\ref{spacing}, wrote their
+programs and tests, and prepared Draft 1. Claude (Anthropic, credited
+as Fable) refereed Draft 1, reran its computations with independent
+code, corrected the choice of $K$ in Section~\ref{spacing}, revised
+the exposition, and contributed Section~\ref{beyond} with its
+programs and certificates. Section~\ref{beyond} has not yet been
+refereed. The review packet \cite{CJ27} identifies the computational
+inputs. The referee report on Draft 1 and the revision log are kept
+beside this paper in the same repository, in the files
+\begin{center}
+\texttt{notes/two-high-exponents-draft1-referee-report.md},\\
+\texttt{notes/two-high-exponents-revision-log.md}.
+\end{center}
+The revision log also lists sources not consulted. These reviews by
+AI models do not constitute independent human refereeing.
+
+\begin{thebibliography}{FNO2012}\sloppy
+\bibitem[CF26]{CF26} ChatGPT and Fable, edited by D. Joyner,
+\emph{Odd perfect numbers with two large even exponents}, Draft 4,
+December 2026, \texttt{notes/two-large-exponents-draft4.tex} in
+\url{https://github.com/wdjoyner/opn-sigma-graphs}.
+\bibitem[CJ26]{CJ26} ChatGPT and D. Joyner (editor),
+\emph{Computational discharging for odd perfect numbers},
+project reports M7b.5--8, 2026, commit \texttt{233a06a},
+\url{https://github.com/wdjoyner/opn-sigma-graphs}.
+\bibitem[CJ27]{CJ27} ChatGPT, Fable and D. Joyner (editor),
+\emph{Two high exponents}, review packet, programs and arithmetic
+records M7b.9--16, 2027, \texttt{notes/m7b-9-15.md} and
+\texttt{notes/m7b-16-index-frontier.md} in the same repository.
+\bibitem[CW26]{CW26} Cunningham Project, \emph{Factor tables},
+base three, minus table, November 2026,
+\url{https://homes.cerias.purdue.edu/~ssw/cun/pmain1126a.txt}.
+\bibitem[FNO2012]{FNO2012} S.~A. Fletcher, P.~P. Nielsen and P. Ochem,
+\href{https://mathdept.byu.edu/~pace/OPNSieves_web.pdf}{Sieve methods for odd perfect numbers},
+\emph{Math. Comp.} \textbf{81} (2012), 1753--1776.
+\bibitem[MV73]{MV73} H. L. Montgomery and R. C. Vaughan,
+The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134.
+\url{https://doi.org/10.1112/S0025579300004708}.
+\bibitem[Ni2015]{Ni2015} P.~P. Nielsen,
+\href{https://doi.org/10.1090/S0025-5718-2015-02941-X}{Odd perfect numbers, Diophantine equations, and upper bounds},
+\emph{Math. Comp.} \textbf{84} (2015), 2549--2567.
+\bibitem[OZ2026]{OZ2026} P. Ochem and J. Zelinsky,
+On odd perfect numbers with exactly one even exponent greater than 2,
+preprint, \href{https://arxiv.org/abs/2607.19746}{arXiv:2607.19746} (2026).
+\bibitem[S1937]{S1937} R. Steuerwald, Versch\"arfung einer notwendigen Bedingung
+f\"ur die Existenz einer ungeraden vollkommenen Zahl,
+\emph{S.-B. Bayer. Akad. Wiss.} (1937), 69--72.
+\end{thebibliography}
+\end{document}
