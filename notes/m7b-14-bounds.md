@@ -2,6 +2,9 @@
 
 Proposed for independent review. The high-M case stays open.
 
+Note (Draft 2): the 151M gap of §5 is superseded by the 1647M gap of
+[M7b.15](m7b-15-report.md). In this note H means ordinary input at M.
+
 ## 1. Setup and results
 
 Assume an odd perfect number in the surviving index-103 case

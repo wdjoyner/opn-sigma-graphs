@@ -382,3 +382,15 @@ the ordinary reciprocal tail above x≥exp(24) is ≤59.1/log x,
 improved to 35.35/log x on the three families. The uniform product
 bound remains insufficient. The earlier conditional f≥240 stands,
 with index 241 open.
+
+## M7b.9–16 — Two high exponents (under review)
+
+See the [review packet](m7b-9-15.md) and the paper
+[Two high exponents in an odd perfect number, Draft 2](two-high-exponents-draft2.pdf).
+Under H=2 no prime from 241 through 373 divides f+1 (M7b.9 for 241 by ChatGPT,
+refereed; [M7b.16](m7b-16-index-frontier.md) for 251–373 by Claude, not yet
+refereed). With the earlier premises this raises f≥240 to **f≥378**. The first
+index not examined is 379. At index 103 the fixed Euler case is excluded and the
+remaining case (M₁₀₃ high) forces more than 178 billion split ordinary primes,
+conditional on M7b.5–8. Index 103 with M₁₀₃ high, and the indices 13 and 71,
+remain open. H=1 and H=2 remain open.
