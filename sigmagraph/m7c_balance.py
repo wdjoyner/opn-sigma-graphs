@@ -1,6 +1,6 @@
-"""M7c.4: the balance modulo 3 and checks for the sharpened M7c.2 bounds.
+"""The balance modulo 3 and checks for the sharpened M7c.2 bounds.
 
-Standard library only. The proofs are in notes/m7c-4-balance.md. This module
+Standard library only. The proofs are in notes/m7c-balance.md. This module
 checks the local congruences on a finite range and records small tables.
 """
 from fractions import Fraction
