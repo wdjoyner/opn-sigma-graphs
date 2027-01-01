@@ -1,0 +1,10 @@
+{
+  "limit": 20000,
+  "peak_q": 631,
+  "sources": 1124,
+  "targets": [
+    307,
+    433
+  ],
+  "twice_weight": 1047
+}
