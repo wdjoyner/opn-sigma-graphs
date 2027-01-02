@@ -1,0 +1,199 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[External inputs and multiplicative orders]{External inputs and multiplicative orders\\
+{\normalfont\small M7c.7, draft 1 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+Under the M7c.5 computational bounds, an ordinary prime exceeding
+$530\,000\,000\,000$ must divide one of the two exceptional divisor
+sums. If no such prime exceeds $10^{18}$, the full Euler power
+comes from the divisor sum at 3. We give a conditional upper bound
+on the number of composite reduced images and describe the
+remaining obstruction.
+\end{abstract}
+\maketitle
+\section{The external product}
+Suppose $N$ is odd perfect with exceptional factors $3^f,E^e$,
+where $f\ge4$ is even and $E\equiv e\equiv1\bmod4$ with $E$ prime.
+The remaining primes have exponent two. Write $P,Q$ for these
+ordinary primes of residues 1 and 2 modulo 3, respectively. Let
+$F(x)=x^2+x+1$, let $U$ count $p\in P$ with $F(p)/3$ composite,
+and put
+\[
+ n=f+1,\quad m=e+1,\quad A=\sigma(3^f),\quad B=\sigma(E^e).
+\]
+We assume the M7c.5 computations and argument, in particular
+$U>K=650\,000\,000\,000$, the small exclusions, the finite counts
+and the interval sieve. We need no conclusion from M7c.6.
+
+Each odd target receives its exponent in incoming factors because
+$\sigma(N)=2N$. Except for 3, factors of $F(x)$ have order three
+for $x$, hence are 1 modulo 3. As in M7c.5, $E\equiv1\bmod3$.
+Indeed if $E\mid A$, then 3 has odd order modulo $E$, so quadratic
+reciprocity gives the assertion. Otherwise $E$ divides an ordinary
+divisor sum. Thus $u=v_3(B)=v_3(m)$ by lifting, and
+$f=|P|+u$ by expansion of $F(1+3j)$. Write
+\[
+ v=v_E(A),\quad J=e-v,\qquad C=\frac{AB}{2\cdot3^u E^v}.
+\]
+Here $J$ counts ordinary inputs to $E$. The integer $C$ consists
+precisely of the ordinary factors of $AB$, each with multiplicity
+at most two. All $q\in Q$ occur exactly twice. Put $H$ equal to
+the largest prime factor of $C$. The basic size comparison is
+\begin{equation}\label{eq:prod}
+ 2C>3^{|P|}E^J,\qquad
+ U\le |P|<\frac{\log(2C)-J\log E}{\log3}.
+\end{equation}
+It follows from $A>3^f$ and $B>E^e$.
+
+\begin{theorem}\label{thm}
+Assuming the stated M7c.5 inputs, $H>530\,000\,000\,000$.
+Moreover either $H>10^{18}$ or all of the following hold:
+\[
+ \operatorname{ord}_E(3)=n,\quad E^e\mid A,\quad J=0,\quad
+ m<1\,700\,000\,000,\quad \log E>235,
+\]
+\[
+ e\log E>400\,000\,000\,000,\qquad |P|-U>8\,000\,000\,000.
+\]
+\end{theorem}
+
+\section{The first threshold}
+Suppose $H\le h=530\,000\,000\,000$. Up to $Y=10^{11}$ the
+M7c.5 sieve allows at most $74+613164751$ ordinary primes.
+For $(Y,h]$ use its interval estimate at $D=111803$. The downward
+rounded squarefree weight sum is $37.087628283771575$.
+Allowing the Euler target retains at least $3997/4000$ of this
+weight, still more than 37. Thus the number of distinct prime
+factors of $C$ is at most
+\[
+ 74+613164751+D+
+ \left\lfloor\frac{h-Y+2D^2}{37}\right\rfloor
+ =12\,910\,569\,104.
+\]
+The sieve applies to this subset of ordinary primes because the
+discarded hits at ordinary targets through $D$ are bounded by
+their total incoming capacity. Since $\log h<27$ and $\log3>1.09$,
+\eqref{eq:prod} gives $U\le639\,606\,175\,795$, a contradiction.
+
+\section{Orders at the second threshold}
+Now suppose $H\le X=10^{18}$. We use $\log X<42$.
+Since $\log C\le 2X\log X$, we have $|P|<84X+1$.
+Also $B\le2mX^{2X}$ since $3^u\le m$. Hence
+$2(m-1)<(m-1)\log E<84X+\log(2m)<84X+m$.
+Both $m$ and $n=|P|+u+1$ are below $10^{21}$ and have logarithm
+below 49. None of $3,5,7,11$ divides the odd integer $n$.
+Indeed the corresponding forced factors of $A$ would respectively
+be $13,11,1093,23$, all excluded. Consequently
+\begin{equation}\label{eq:phi}
+ \varphi(n)>0.62n,\qquad \varphi(m)>m/8 .
+\end{equation}
+For each estimate multiply the smallest eligible distinct primes,
+starting at 13 or 2, until the product would reach $10^{21}$.
+The product of $1-1/p$ for the primes before that step bounds
+the ratio below, since replacing any prime by a larger one increases
+the ratio.
+
+\begin{lemma}
+For $(a,d)=(3,n)$ or $(E,m)$ one has
+$\Phi_d(a)>a^{\varphi(d)}/2$. The product with multiplicity of
+the prime factors of $\Phi_d(a)$ at which $a$ has order less than
+$d$ divides $d$.
+\end{lemma}
+\begin{proof}
+In the cyclotomic product formula, after removing the leading
+power of $a$, the numerator is at least
+$\prod_{j=1}^d(1-a^{-j})>1-1/(a-1)$ and the denominator is
+at most one. For an odd prime $\ell$ of order $r$ for $a$
+(that is, $r=\operatorname{ord}_\ell(a)$), lifting gives
+$v_\ell(a^{rk}-1)=v_\ell(a^r-1)+v_\ell(k)$.
+In the factorization into cyclotomic layers the initial valuation
+therefore occurs at index $r$, and one additional unit at each
+$r\ell^j$, $j\ge1$. This follows by summing over divisors and
+uniqueness of divisor inversion. For 2, the odd index $n>1$
+contributes nothing. Since $m$ is twice an odd integer and
+$E\equiv1\bmod4$, the only even-index layer of $B$ divisible by
+2 is $\Phi_2(E)$ with valuation one.
+\end{proof}
+
+A full-order ordinary prime at index $d$ is 1 modulo $d$, so at
+most $X/d$ such primes occur, each at most twice. At index $n$
+the Euler prime is the only possible extra full-order factor.
+The lemma gives, with $v_*=v$ if $E$ has order $n$ and zero otherwise,
+\[
+ v_*\log E>\varphi(n)\log3-1-\log n-84X/n
+ >400\,000\,000\,000=:V.
+\]
+Here even $\log3>1$ suffices by \eqref{eq:phi} and $n>K$.
+Thus $E$ has order $n$. At index $m$ the prime 3 cannot have full
+order since $E\equiv1\bmod3$. The prime $E$ does not divide $B$.
+We obtain
+\[
+ V/8<m\log E/8<50+84X/m .
+\]
+This forces $m<1\,700\,000\,000$, so $\log E>235$.
+
+Every $q\in Q$ is at most $X$. The largest $t\in P$ must receive
+a factor from $A,B$ or some $F(q)$ with $q\in Q$. Indeed a smaller
+$p\in P$ can supply at most one unit since $F(p)<t^2$, and two
+distinct smaller roots would sum to $t-1$, impossible modulo 3.
+Therefore $t\le X^2+X+1$. Every ordinary divisor sum is smaller
+than $(X^2+X+2)^2<\exp(235)<E$. This proves $J=0$ and $E^e\mid A$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm}]
+All non-3 factors of the ordinary divisor sums now go to $P$.
+The $P$ sources send at least $|P|+U$ units there, the $Q$
+sources at least $|Q|$, and the exceptional sources exactly
+$\Omega(C)-2|Q|$, where $\Omega$ counts with multiplicity.
+Thus
+\[
+ |P|-U\ge\Omega(C)-|Q|\ge\tfrac12\Omega(C)
+ >\frac{1.09K-1}{84}>8\,000\,000\,000
+\]
+by \eqref{eq:prod} and $\log H<42$.
+\end{proof}
+
+\section{Consequences for the fractional moment}
+The M7c.6 set $R$ consists of the split ordinary primes dividing
+$C\prod_{q\in Q}F(q)$. Put $W=\sum_{t\in R}t^{2/3}$. The two
+exceptional sums alone determine the bound
+\[
+ W\le \sum_{\substack{p\mid C\\p\equiv1\ (3)}}p^{2/3}
+       +\sum_{\substack{q\mid C\\q\equiv2\ (3)}}F(q)^{2/3},
+\]
+where the indices are distinct primes. For integers at least four
+the sum of their two-thirds powers is at most the two-thirds
+power of their product, by induction. This proves the bound even
+when an image has repeated factors or feeds the Euler prime.
+
+This does not give a uniform bound of $10^{19}$. The size of $C$
+and its factorization remain uncontrolled. A large nonsplit factor
+need not itself lie in $R$. The second alternative is also open.
+The results restrict the possible input patterns without excluding
+the whole family.
+
+\section{Reproduction}
+Run from the extracted project root with Python and SymPy.
+\begin{verbatim}
+python -m sigmagraph.m7c_external | diff notes/m7c-7.json -
+python -m unittest discover -s tests -p test_m7c_external.py
+\end{verbatim}
+The replay checks the small support list, the sieve weight, rational
+bounds on logarithms via exponential series, the totient bounds
+and the numerical comparisons. The earlier full interval count
+is imported. Its C++ replay is described in the M7c.5 note.
+Independent review should check the handling of a full-order Euler
+factor, including the case $m=2$, and the use of two incoming units
+at the largest split ordinary prime.
+\end{document}

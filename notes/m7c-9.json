@@ -1,0 +1,24 @@
+{
+  "numerical": {
+    "external_cap": 6000000000000000000,
+    "layer_upper": 93153294858,
+    "log_E_floor": 179,
+    "lost_primes": [
+      2,
+      7,
+      3,
+      13,
+      5,
+      19,
+      31,
+      11,
+      37
+    ],
+    "m_ceiling": 3350000000,
+    "sieve_floor": "29332273876681620229/16600136718750000000"
+  },
+  "uniform": {
+    "error_millionths": 123754,
+    "weight_lower": "1442917/480000000"
+  }
+}

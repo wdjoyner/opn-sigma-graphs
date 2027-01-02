@@ -1,0 +1,244 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[External primes without a fixed cutoff]{External primes without a fixed cutoff\\
+{\normalfont\small M7c.9, draft 1 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+An interval sieve on two progressions of possible full-order primes
+gives a lower bound for the largest ordinary external factor.
+If the Euler prime receives any ordinary input, the bound is nearly
+quadratic in the index at 3. Otherwise an explicit small-factor
+hypothesis forces the whole Euler power into one cyclotomic layer.
+These results use the proposed M7c.5 bounds.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $N$ be odd perfect with $3^f\Vert N$, $f\ge4$ even, Euler
+factor $E^e$ and all other primes ordinary, of exponent two.
+Write $P,Q$ for the ordinary primes 1 and 2 modulo 3 respectively.
+Set
+\[
+ n=f+1,\quad m=e+1,\quad L=\log n,\quad
+ A=\sigma(3^f),\quad B=\sigma(E^e),\quad F(x)=x^2+x+1 .
+\]
+Let $H$ be the largest ordinary prime dividing $AB$.
+We assume the M7c.5 small-prime exclusion and count bound.
+Thus every support prime other than 3 exceeds 4000,
+$n>650\,000\,000\,000$ and $L>27$.
+Use the M7c.7 identities
+\[
+ u=v_3(m)=v_3(B),\quad v=v_E(A),\quad J=e-v,\quad
+ C=\frac{AB}{2\cdot3^u E^v},\qquad 2C>3^{|P|}E^J .
+\]
+Here $E\equiv1\bmod12$, $|P|=n-1-u$, and $J$ counts incoming
+units from ordinary primes at $E$. The ordinary part $C$ contains
+each factor at most twice and all $q\in Q$ exactly twice.
+These facts follow by order three for factors other than 3 of
+$F$, reciprocity at $E$ if $E\mid A$, and valuation balance.
+
+For primes $p$ put $\rho_p=3$ when $p\equiv1\bmod3$ and 1
+otherwise. Define
+\[
+ \lambda(j)=\prod_{p\mid j}(1-\rho_p/p)^{-1},\qquad
+ a=n/\varphi(n),\quad b=m/\varphi(m),\qquad
+ T=\frac{n^2}{64000(a\lambda(n)+a^2 b\lambda(m))}.
+\]
+\begin{theorem}\label{main}
+Without any assumed upper bound on $H$,
+\[
+ H>n\log n/2000.
+\]
+If $H\le T$, then $\operatorname{ord}_E(3)=n$, $E>n^{16}$,
+and $E^e\mid\Phi_n(3)$. In particular if $J>0$ then
+\[
+ H>T,\qquad H\gg\frac{n^2}{(\log\log n)^5}.
+\]
+Moreover $J>0$ implies $H>6\cdot10^{18}$.
+\end{theorem}
+The asymptotic notation hides an absolute positive constant.
+The displayed formula for $T$ is the explicit version.
+The theorem gives necessary growth of $H$. It does not bound the
+fractional moment $W$ from above.
+
+\section{An interval estimate with variable step}
+For $j\ge1$ let $M_j$ count ordinary primes $t\le H$ in the support
+with $t\equiv1\bmod j$. For an integer level $D\ge2$ write
+\[
+ G(D)=\sum_{\substack{d\le D\\d\ {\rm squarefree}}}
+ \prod_{p\mid d}\frac{\rho_p}{p-\rho_p}.
+\]
+\begin{lemma}\label{sieve}
+With $G_j$ the same sum omitting terms with a prime factor
+dividing $jE$, we have
+\[
+ M_j\le 2D+\frac{H/j+2D^2}{G_j},\qquad
+ G_j\ge\frac{3997G(D)}{4000\lambda(j)},\qquad
+ G(D)\ge\frac{(\log D)^2}{12}.
+\]
+\end{lemma}
+\begin{proof}
+Remove labels at most $D$ and sources hitting an ordinary prime
+through $D$. The latter cost at most $D$ since each odd target
+receives only two units. On $t=1+jk$ with $1\le k\le H/j$,
+the step is invertible modulo each remaining sieve prime.
+Forbid zero and, at split primes, the two roots of $F$.
+The latter targets would otherwise be absent or ordinary.
+The interval large sieve proved in M7c.5 gives the first bound.
+Removing multiples of $p$ retains at least $1-\rho_p/p$ of the
+weight by pairing with the term having $p$ deleted. Apply this
+once for each distinct prime in $jE$.
+
+For completeness we give a weaker version of the M7b.7 harmonic
+estimate. With $\chi$ the nonprincipal character modulo 3, consider
+$\sum_{rst\le D}\chi(t)/(rst)$. Summing over $t$ first gives
+at least half the double harmonic sum by pairing consecutive
+nonzero terms. The double sum is at least $(\log D)^2/2$
+by integrating $\log(D/x)/x$ from 1 to $D$.
+Grouping instead by product gives nonnegative local power series
+in $z$, namely $(1-z)^{-3}$ at split primes,
+$(1-z)^{-1}(1-z^2)^{-1}$ at inert primes and $(1-z)^{-2}$ at 3.
+Separate the quadratic factors at inert primes and one linear
+factor at 3. At $z=1/p$ these separated series cost at most
+$(3/2)\prod_{k\ge2}(1-k^{-2})^{-1}=3$.
+Group the remaining integers by radical, extending powers without
+limit. Each nonconstant local sum is at most $\rho_p/(p-\rho_p)$,
+since $(1-1/p)^3\ge1-3/p$. Thus the triple sum is at most $3G(D)$.
+\end{proof}
+
+\section{Two full-order layers}
+For the variable bounds we may assume $H\le n^2$.
+Since $B\le2m H^{2H}$ and $\log E>2$, we obtain
+$m<4H L+2<n^3$ by $\log(2m)<m$.
+Also $n$ is coprime to $2,3,5,7,11$ by the M7c.7 exclusions.
+Using the sum of reciprocals of squarefree divisors and the product
+of $(1-p^{-2})^{-1}$ gives
+\[
+ a\le(13/12)(1+L),\qquad b\le2(1+3L).
+\]
+Indeed the unrestricted product over integers from 13 onward
+telescopes to $13/12$, and from 2 onward to 2.
+
+Take $D=\lfloor n^{1/5}\rfloor$. Then $\log D>0.19L$ and
+$G_j>L^2/(400\lambda(j))$. The aggregate error satisfies
+\begin{equation}\label{error}
+ 1+3L+4L(2D+2D^2)\le10Ln^{2/5}<0.15n/(ab).
+\end{equation}
+For the last step the upper ratio
+$10L(13/6)(1+L)(1+3L)\exp(-3L/5)$ decreases from less than
+$0.124$ at $L=27$, by logarithmic differentiation.
+
+As $\log(2C)>|P|\log3>L^0 n=n$ for $L>27$
+(using $u<3L$ and $\log3>1.09$), we have
+$n<1+4LM_1$. Lemma~\ref{sieve} and \eqref{error} yield
+$n<0.15n+1600H/L$, proving the first assertion.
+
+For either layer $(x,j)=(3,n),(E,m)$ the M7c.7 cyclotomic
+lemma gives $\Phi_j(x)>x^{\varphi(j)}/2$ and a non-full-order
+part of size at most $j$. Each ordinary full-order prime is counted
+by $M_j$ and occurs at most twice. At $m$ the prime 3 cannot have
+full order. Let $v_*=v$ if $\operatorname{ord}_E(3)=n$ and
+zero otherwise. Consequently
+\begin{align}
+ \varphi(n)\log3 &<v_*\log E+0.15n/(ab)+1600H\lambda(n)/(nL),
+ \label{first}\\
+ (m/b)\log E &<0.15n/(ab)+1600H\lambda(m)/(mL).
+ \label{second}
+\end{align}
+If $H\le T$, the last term of \eqref{first} is at most
+$0.025n/(aL)$, forcing $m\log E\ge v_*\log E>0.8n/a$.
+If $\log E\le16L$ then $m>n/(20aL)$.
+The last term of \eqref{second} is now at most $0.5n/(ab)$,
+contradicting its left side exceeding $0.8n/(ab)$.
+
+Thus $E>n^{16}$. Every $q\in Q$ is at most $H$.
+The largest $t\in P$ receives at most one unit from smaller
+members of $P$ since $F(s)<t^2$ for $s<t$ and two distinct
+smaller roots sum to $t-1$, impossible modulo 3.
+Thus $t\le H^2+H+1$ by its other input.
+All ordinary divisor sums are below $(H^2+H+2)^2<n^{16}$.
+This forces $J=0$. Since $v_*>0$, all Euler input lies in
+$\Phi_n(3)$.
+
+\subsection{Size of the divisor losses}
+For $j<n^3$ we have $j/\varphi(j)\ll\log L$ and
+$\lambda(j)\ll(\log L)^2$. Here are details to avoid a distribution
+assumption on primes. Primes above $L$ dividing $j$ number at most
+$3L/\log L$, so their contribution is bounded. For $p\le L$
+replace $1/p$ by $p^{-s}$ with $s=1+1/\log L$. This costs $O(1)$
+in the logarithm of either product, since
+$\sum_{p\le L}(\log p)/p=O(\log L)$.
+The latter follows by summing dyadic intervals using
+$\prod_{k<p\le2k}p\le \binom{2k}{k}\le4^k$.
+Quadratic and higher terms in the logarithms are bounded absolutely.
+For the first product the linear sum is at most $\log\zeta(s)$.
+For the second use $\rho_p=2+\chi(p)$ away from 3.
+The series $\sum_p\chi(p)p^{-s}$ is bounded above by the Euler
+product logarithm of the character series plus $O(1)$, and the
+character series is at most one by alternating terms.
+Finally $\zeta(s)\le1+\log L$. Substituting these bounds into
+$T$ proves the claimed asymptotic estimate.
+
+\section{Numerical improvement near the initial range}
+\begin{proof}[Completion of Theorem~\ref{main}]
+Assume $H\le X=6\cdot10^{18}$. Then $\log X<44$.
+As in M7c.7, $m<88X+2$ and $|P|<88X+1$, hence
+$n,m<10^{22}$ with logarithms below 51.
+The crude count $M_j\le X/j$ gives
+\[
+ \varphi(n)\log3<v_*\log E+52+88X/n,\qquad
+ \varphi(m)\log E<52+88X/m .
+\]
+The totient ratio at $n$ exceeds $0.60$ by multiplying successive
+primes starting at 13 up to the product limit $10^{22}$.
+Thus $v_*>0$. All primes through 53 are now excluded from $n$
+by the M7c.8 table, since an index below $n$ cannot supply $E$.
+Starting the product at 59 improves the ratio to more than 0.85.
+With $n>650\,000\,000\,000$ this gives $m\log E>6\cdot10^{11}$.
+
+The totient ratio at $m$ exceeds $0.13$, implying $m<7\cdot10^9$
+from the second crude bound. Repeating at this ceiling gives
+ratio above $0.157$, hence $m<6\cdot10^9$.
+There are at most nine distinct primes dividing $m$. The nine
+smallest retention factors $1-\rho_p/p$ occur at
+$2,7,3,13,5,19,31,11,37$, as checked through 100, beyond which
+each factor exceeds $0.97$.
+At $D=6000$ the downward rounded M7c.5 weight sum exceeds
+$23.7424$. After these deletions and the Euler allowance,
+$G_m>1.76$. Lemma~\ref{sieve} gives
+\[
+ 0.157(6\cdot10^{11})<52+88\left(12000+
+                  \frac{X/m+2\cdot6000^2}{1.76}\right).
+\]
+This forces $m<3\,350\,000\,000$ and $\log E>179$.
+Since $(X^2+X+2)^2<\exp(179)$, no ordinary source can feed $E$.
+\end{proof}
+
+\section{Boundary of the result and replay}
+The fixed numerical bound and the variable bound both force
+exclusive Euler input in their respective small-factor ranges.
+Neither rules out larger external factors, and neither excludes
+the exclusive case. The earlier sharper estimates for $H\le10^{18}$
+are still useful. No Riemann hypothesis is used.
+
+Run from the supplied project root with Python and SymPy.
+\begin{verbatim}
+python -m sigmagraph.m7c_scale | diff notes/m7c-9.json -
+python -m unittest discover -s tests -p test_m7c_scale.py
+\end{verbatim}
+The checks cover the constants and finite sieve weights. They
+do not replace the proofs of the uniform estimates. The M7c.5
+large interval record is imported, with its replay described in
+the accompanying note.
+\end{document}
