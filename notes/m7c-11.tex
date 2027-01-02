@@ -1,0 +1,242 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[Nonsplit primes and the largest split prime]{Nonsplit primes and the largest split prime\\
+{\normalfont\small M7c.11, draft 1 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+In the high-3 case with exclusive Euler input, we bound the largest
+split ordinary prime in terms of the largest nonsplit ordinary prime
+and the exceptional divisor sums. A descending chain improves the
+exponent of the nonsplit prime from two to $3/2$. A sieve on small
+Eisenstein angles then forces a nonsplit prime above $1.3\cdot10^{15}$
+when the external cutoff is $6\cdot10^{18}$. The numerical exclusion
+depends on the specified M7c premises. The unrestricted case is open.
+\end{abstract}
+\maketitle
+
+\section{Statement and dependencies}
+Let $N$ be odd perfect, with $3^f\Vert N$ for even $f\ge20$,
+Euler factor $E^e$ and remaining primes ordinary of exponent two.
+Write $P,Q$ for ordinary primes congruent to 1 and 2 modulo 3,
+respectively. Let $F(x)=x^2+x+1$ and let $U$ count $p\in P$
+with composite $F(p)/3$. Put
+\[
+ A=\sigma(3^f),\quad B=\sigma(E^e),\quad
+ C=\prod_{s\in P\cup Q}s^{v_s(AB)},\quad
+ J=\sum_{s\in P\cup Q}v_E(F(s)).
+\]
+Let $H$ be the largest prime dividing $C$, $T=\max P$, and
+$q_0=\max Q$ with $q_0=0$ if $Q$ is empty. Assume $P$ is nonempty
+and every support prime other than 3 is at least 4297.
+The ordinary sources contribute one unit at 3 for each $p\in P$
+and none for $Q$. Valuation balance therefore gives
+$2C>3^{|P|}E^J$ as in M7c.7, so $H$ exists. Every $q\in Q$ divides
+$C$ twice since factors other than 3 of ordinary images are 1 modulo 3.
+
+\begin{theorem}\label{general}
+If $J=0$, then
+\[
+ T\le\max\{3H/2,\ 1.3(q_0+1)^{3/2}\}.
+\]
+For the M7c.10 cancellation graph of cycle rank $\beta$, put
+$Y_*=\max\{H,\,0.65(q_0+1)^{3/2}\}$. Then
+\[
+ U\log3<\log2+(\sqrt{Y_*}/2-2\beta)\log H .
+\]
+\end{theorem}
+\begin{theorem}\label{num}
+Assume the M7c.5 survivor list through $10^5$, its bound
+$U>650\,000\,000\,000$ and the M7c.9 implication
+$H\le6\cdot10^{18}\Rightarrow J=0$. If $H\le6\cdot10^{18}$, then
+\[
+ T>9.248\cdot10^{21},\qquad q_0>1.3\cdot10^{15}.
+\]
+Moreover there are at least 514 distinct members of $Q$ exceeding
+$5.1\cdot10^{12}$.
+\end{theorem}
+The structural input from M7c.10 is recalled below. Its separate
+lattice enumeration is unnecessary. All decimal constants are exact.
+
+\section{The descending chain}
+Suppose $J=0$ and $T>3H/2$. Start at $t=T$ and continue while
+$t>(2T+1)/3$. Each such $t$ exceeds $H$, so both inputs come
+from ordinary sources. They are at most $T$ and represent the two
+roots of $F$ modulo $t$.
+Indeed one smaller source cannot contribute twice since $F(t-1)<t^2$.
+A larger source $s$ lies in $P$, so $3\mid F(s)$ and
+$F(s)\le F(T)<3t^2$ excludes a double input.
+Two distinct odd sources in the same class would differ by at least
+$2t>T$. Opposite roots have sum plus one an odd multiple of $t$,
+at most $2T+1<3t$. Thus the sum is $t-1$ and reduction modulo 3
+gives one $q\in Q$ and one $p\in P$. Take the next $t$ to be $p$.
+In particular
+\[
+ p=t-q-1,\qquad F(q)=at,\qquad a>1.
+\]
+If $a=1$ then $p=q^2$, impossible. The primes $q$ are distinct,
+since two different visited targets both exceed $H$ and
+$F(q)\le F(H)<(H+1)^2$. The chain ends because $p<t$.
+Writing $L$ for its number of steps and $w=q_0+1$ gives
+\begin{equation}\label{length}
+ L\ge\frac{T-1}{3w},\qquad
+ 4297\le a< X=\frac{3F(q_0)}{2T}.
+\end{equation}
+Each step requires a further factor unit at a member of $P$ below
+$X$. Here $J=0$ excludes the Euler target and $3\nmid F(q)$.
+Selecting one such factor per step gives
+\begin{equation}\label{cap}
+ L\le2\,\#\{p\in P:p<X\}\le(X+5)/3,
+\end{equation}
+since $p\equiv1\bmod6$. The selected units come from distinct
+sources, so the capacity two is valid even with repeated cofactors.
+Thus $T^2\le1.5w^3+(5w+1)T$.
+Now $w\ge4298$ and $(5w+1)/w^{3/2}<0.08$.
+For $z=T/w^{3/2}\ge1.3$, $z(z-0.08)>1.5$, a contradiction.
+This proves the first claim of Theorem~\ref{general}.
+
+\subsection{Allowance for ordinary input at the Euler prime}
+The construction through \eqref{length} also works for $J>0$.
+Put $B_0=\min\{J,2(\lfloor q_0/E\rfloor+1)\}$. At most $B_0$
+steps have $E\mid a$, since each uses Euler capacity and all such
+distinct $q$ occupy at most two residue classes modulo $E$.
+In particular one can add $B_0$ to the right side of each upper
+bound for $L$ in \eqref{cap}. This gives, without assuming $J=0$,
+\[
+ T\le\max\{3H/2,\ 1.3w^{3/2}+3wB_0\},\qquad w=q_0+1.
+\]
+Indeed for $T>3H/2$ one has
+$T(T-3wB_0-5w-1)\le1.5w^3$. Exceeding the claimed ceiling
+makes the left side greater than $1.3(1.3-0.08)w^3$.
+When $E>q_0$ no step can use $E$, since
+$a=F(q)/t\le F(q)/(q+1)<q+1$ gives $a\le q$.
+In this case one may replace $B_0$ by zero.
+
+\section{Using the angle budget}
+Match opposite-root units maximally at each ordinary target other
+than 3, joining their ordinary sources. For clarity the matching
+only uses units from ordinary sources. In this section $J=0$.
+Let $K$ range over components, $d_K$ count unmatched units,
+and $k$ count components with $d_K=1$, called singletons.
+For $\omega=(-1+i\sqrt3)/2$, divide $\prod_{s\in K}(s-\omega)$
+by its positive integral content to obtain $a-b\omega$ with
+coprime coordinates. The M7c.10 argument gives
+\[
+ a^2+ab+b^2=3^{|K\cap P|\bmod2}
+       \prod_{\text{unmatched units in }K}r,\qquad
+ 0<\theta_K=-\arg(a-b\omega),\qquad \sum_K\theta_K<1/4 .
+\]
+Indeed evaluation at the two lifted roots removes equal valuations
+at each prime $r\ne3$ upon dividing by content. All matched units
+are internal to their component. The primitive norm has valuation
+at most one at 3. The angle bound follows by summing
+$-\arg(s-\omega)\le(\sqrt3/2)\log(F(s)/s^2)$ and using
+$(\sqrt3/2)\log(2\cdot3^f/A)<1/4$. In particular $a,b>0$ and
+$d_K=0$ is impossible since then $\sin\theta_K\ge1/2$.
+Counting the $2|P\cup Q|-\Omega(C)$ outgoing ordinary units away
+from 3 as twice the edge count plus $\sum d_K$ gives
+\[
+ k=\Omega(C)+2\beta+\sum_{d_K\ge3}(d_K-2).
+\]
+Here $\Omega$ counts factors with multiplicity. For a singleton
+label $r$ put $d=3^{|K\cap P|\bmod2}$, so
+\[
+ a^2+ab+b^2=dr,\qquad
+ 2\sin\theta_K=\sqrt3\,b/\sqrt{dr}.
+\]
+If $r>H$ both ordinary inputs have the same root, since otherwise
+they cancel. They come from distinct sources since a double input
+would stay in one component. Their difference is at least $2r$,
+so $T>2r$. Thus $r\le Y_*$ and $k<\sqrt{Y_*}/2$.
+Use $3^U<2C\le2H^{\Omega(C)}$ to finish Theorem~\ref{general}.
+
+\section{A sieve for singleton angles}
+Assume the hypotheses and cutoff in Theorem~\ref{num}.
+Since $\log H<44$ and $\log3>1.098$, we have
+$k\ge\Omega(C)>(1.098\cdot650\,000\,000\,000-1)/44>
+16\,200\,000\,000=:k_0$.
+Put $h=68\cdot10^9$. Suppose all singleton labels satisfy $r\le h^2$.
+Write $u_K=2h\sin\theta_K$ for singletons. Then
+$\sum u_K<h/2$.
+
+For $i=1,\ldots,340$, bound the count of $u_K<i/100$.
+The inequality $10000\cdot3b^2<i^2d$ leaves only
+$(b,d)=(1,3),(1,1),(2,3)$, since $d=3$ rules out $3\mid b$
+by primitivity. Such $r$ exceed $D=22000$ since $u_K\ge h/\sqrt r$.
+From $a\le\sqrt{dr}\le a+b$ it suffices to take
+\[
+ l=\lfloor100\sqrt3\, b h/i\rfloor-b
+ \le a\le v=\lfloor\sqrt d\,h\rfloor .
+\]
+Modulo 3, $a^2+ab+b^2\equiv(a-b)^2$. There are $m_d=1$ or 2
+permitted progressions for $d=3$ or 1 respectively, of length at
+most $M=\lfloor(v-l)/3\rfloor+1$ each.
+
+For primes $p\le D$ other than 3, forbid residues of $a$ giving
+$r=(a^2+ab+b^2)/d\equiv0\bmod p$. For $p\le4000$ with
+$p\equiv1\bmod3$ also forbid $F(r)\equiv0\bmod p$, because $r$
+is ordinary and those targets are absent. The number $\rho_p$ of
+forbidden residues is unchanged in each progression. For the first
+test it is one if $p\mid b$, otherwise two for $p\equiv1\bmod3$
+and zero elsewhere. For each extra forbidden value $x$ of $r$
+add the number of square roots of $4dx-3b^2$ modulo $p$.
+Set $\rho_3=0$. Apply the interval large sieve proved in M7c.5,
+Section 4, to the progression index.
+Its Fourier argument uses only the numbers of excluded classes.
+The per-progression count is at most $(M+2D^2)/G$ where
+\[
+ G=\sum_{\substack{j\le D\\j\ {\rm squarefree}}}
+         \prod_{p\mid j}\frac{\rho_p}{p-\rho_p}.
+\]
+The replay rounds every weight multiplication down at scale $10^{15}$,
+giving respective lower bounds $8.4840,7.2433,19.1714$ in the
+order listed above. Use the full stored lower bounds $g_{bd}$.
+Each label occurs at most twice. Hence an upper count $N_i$ is the
+sum over the eligible rows of
+$2m_d\lfloor(M+2D^2)/g_{bd}\rfloor$.
+For each positive $u$, at most $100u$ of our levels satisfy
+$i/100\le u$. Thus the exact computation gives
+\[
+ 100\sum u_K\ge\sum_{i=1}^{340}\max(0,k_0-N_i)
+ =3\,489\,785\,205\,000>50h .
+\]
+This contradicts the angle budget. Some $r>h^2>H$, so $T>2h^2$.
+
+\section{The cofactor count and verification}
+Now $T>3H/2$. If $q_0\le1.3\cdot10^{15}$, \eqref{length} gives
+$L\ge2\,371\,283$ and $X<275\,000\,000$. Through $10^5$ count the
+41 split members of the M7c.5 survivor list. Above that endpoint
+through $275\,000\,000$, count primes $p\equiv1\bmod6$ after
+discarding those with $F(p)$ divisible by an absent prime
+$1\bmod3$ through $10^5$. The combined count is $1\,116\,238$.
+Thus \eqref{cap} allows at most $2\,232\,476$ steps, impossible.
+Using only $q_0\le H$ gives $L\ge514$ and every participating
+$q$ satisfies $F(q)>4297\cdot 2T/3>F(5.1\cdot10^{12})$.
+This proves Theorem~\ref{num}.
+
+Run from the project root with Python 3.9 or later and a C++17 compiler.
+\begin{verbatim}
+python -m sigmagraph.m7c_chain | diff notes/m7c-11.json -
+python -m unittest discover -s tests -p test_m7c_chain.py
+g++ -O3 -std=c++17 notes/m7c-11-check.cpp -o /tmp/check11
+/tmp/check11
+\end{verbatim}
+The C++ replay independently sieves all integer positions and finds
+roots by direct search. Both counts use the same earlier list.
+The tests also check the angular sieve by direct residue counts
+and a weaker set of rounded weights. Earlier long computations
+are assumed. No lower bound on cycle rank beyond nonnegativity
+is required. Arbitrarily large $H$ and large $q_0$ remain possible
+under these inequalities. For $J>0$ a cofactor can use Euler
+capacity, so the ordinary cofactor count does not apply unchanged.
+\end{document}

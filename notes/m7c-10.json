@@ -1,0 +1,9 @@
+{
+  "H_cap": 6000000000000000000,
+  "distinct_above_strict": 5500000000,
+  "exclusive_without_Q_H_strict": 800000000000000000000,
+  "nonsplit_max_strict": 45000000000,
+  "residual_max_strict": 1024000000000000000000,
+  "singletons_strict": 16000000000,
+  "target_threshold": 100000000000000000000
+}
