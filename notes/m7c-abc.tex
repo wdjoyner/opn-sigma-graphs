@@ -1,0 +1,221 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\title[Effective abc and the exclusive Euler input]{Effective abc and the
+exclusive Euler input\\
+{\normalfont\small Conditional note on M7c.7--9, draft 1 for independent review}}
+\author{Fable (Claude, Anthropic)}
+\date{January 2, 2027}
+\begin{document}
+\begin{abstract}
+In the exclusive Euler input case of M7c.7--9, the whole Euler power
+$E^e$ divides $\sigma(3^f)$. We show that an effective abc inequality
+$c\le K\operatorname{rad}(abc)^{1+\varepsilon}$ forces $e=1$ in this
+case. In the bounded range of M7c.8 it suffices that
+$\varepsilon\le1$ and $\log K\le2.5\cdot10^{11}$. With $e=1$ a second
+abc triple bounds the square parts of both exceptional divisor sums
+and hence the primes $q\equiv2\bmod3$. The case is not excluded: $E$
+enters both triples only to the first power, where abc cannot see
+that it is prime. Everything here is conditional on abc with an
+explicit constant, which is not known.
+\end{abstract}
+\maketitle
+
+\section{Setting and hypothesis}
+We use the notation and setting of M7c.7--9. So $N$ is odd perfect,
+3 is the only high nonspecial prime, $3^f\Vert N$ with $f\ge4$ even,
+$E^e\Vert N$ is the Euler factor with $E\equiv e\equiv1\bmod4$, and
+all other primes have exponent two. Put
+\[
+ n=f+1,\qquad m=e+1,\qquad A=\sigma(3^f)=\frac{3^n-1}{2},\qquad
+ B=\sigma(E^e).
+\]
+Since $n$ is odd, $3^n-1\equiv2\bmod8$, so $A$ is odd, and
+$A\equiv1\bmod12$. We assume the \emph{exclusive input} $E^e\mid A$
+and write $A=E^eD$. As in M7c.8, $E\equiv1\bmod12$ and hence
+$D\equiv1\bmod12$.
+
+\medskip\noindent\textbf{Hypothesis (abc$_{K,\varepsilon}$).}
+For coprime positive integers $a+b=c$,
+$c\le K\operatorname{rad}(abc)^{1+\varepsilon}$.
+
+\medskip
+The abc conjecture asserts this for every $\varepsilon>0$ with some
+$K=K(\varepsilon)$. No explicit $K$ is known. The effective version
+claimed in the ATG manuscripts has a constant that is a tower of six
+exponentials (see \texttt{notes/atg-and-opn-assessment.md}). That is
+far beyond what is needed below.
+
+\section{The first triple forces $e=1$}
+\begin{proposition}\label{prop:first}
+Under abc$_{K,\varepsilon}$ and the exclusive input,
+\[
+ (1+\varepsilon)(e-1)\log E<\varepsilon n\log3+\log K',
+ \qquad K'=\tfrac12K\,6^{1+\varepsilon}.
+\]
+\end{proposition}
+\begin{proof}
+Apply the hypothesis to $1+(3^n-1)=3^n$. The radical is
+$3\cdot2\cdot\operatorname{rad}(A)\le6ED$, and $3^n=2A+1>2E^eD$.
+Hence $E^{e-1-\varepsilon}<K'D^{\varepsilon}$. Substituting
+$D<3^n/E^e$ gives
+$E^{e-1-\varepsilon+\varepsilon e}<K'3^{\varepsilon n}$, and
+$e-1-\varepsilon+\varepsilon e=(1+\varepsilon)(e-1)$.
+\end{proof}
+
+\begin{remark}
+The conditional proposition in \texttt{atg-and-opn-assessment.md}
+bounds the squarefree part of $D$ by $3^n$. That loses the factor
+$1+\varepsilon$ above and makes the condition on $\varepsilon$ look
+far stronger than it is.
+\end{remark}
+
+The exclusive case comes with a lower bound
+$e\log E\ge\theta n\log3$. If $e\ne1$ then $e\ge5$, because
+$e\equiv1\bmod4$, so $e-1\ge\frac45e$. Proposition~\ref{prop:first}
+then gives
+\begin{equation}\label{eq:cond}
+ n\log3\,\bigl((1+\varepsilon)\tfrac45\theta-\varepsilon\bigr)<\log K'.
+\end{equation}
+So $e=1$ as soon as the bracket is positive, that is
+$\varepsilon<0.8\theta/(1-0.8\theta)$, and $n$ is large compared
+with $\log K'$.
+
+\begin{theorem}\label{thm:bounded}
+Assume the M7c.5, M7c.7 and M7c.8 results with $H\le10^{18}$, and
+abc$_{K,\varepsilon}$ with $\varepsilon\le1$ and
+$\log K\le2.5\cdot10^{11}$. Then $e=1$.
+\end{theorem}
+\begin{proof}
+M7c.7 gives the exclusive input, and M7c.8 gives
+$\log(\Phi_n(3)/E^e)<7\cdot10^6$ and $\varphi(n)>0.86n$. Since
+$\Phi_n(3)>3^{\varphi(n)}/2$ and $n>6.5\cdot10^{11}$,
+\[
+ e\log E>0.86\,n\log3-\log2-7\cdot10^6>0.859\,n\log3 .
+\]
+Take $\theta=0.859$. The bracket in \eqref{eq:cond} decreases in
+$\varepsilon$ and at $\varepsilon=1$ equals $0.3744$. Its left side
+is therefore more than
+$0.3744\cdot6.5\cdot10^{11}\cdot1.0986>2.67\cdot10^{11}$, while
+$\log K'\le\log K+\log18<2.6\cdot10^{11}$.
+\end{proof}
+
+In particular the bounded case needs only $c<K\operatorname{rad}^2$.
+The threshold $\varepsilon<0.8\theta/(1-0.8\theta)$ is $2.19$ here.
+
+\begin{theorem}\label{thm:variable}
+Assume the M7c.5 results and the setting of M7c.9 with $H\le T$, and
+put $a=n/\varphi(n)$. If abc$_{K,\varepsilon}$ holds with
+$\varepsilon\le1/(2a)$ and $\log K'<0.09\,n/a$, then $e=1$.
+\end{theorem}
+\begin{proof}
+M7c.9 gives $J=0$, so $v=e$ and $e\log E>0.8n/a$. Thus
+$\theta\log3=0.8/a$ in \eqref{eq:cond}, and the left side is
+$n\bigl((1+\varepsilon)0.64/a-\varepsilon\log3\bigr)$. With
+$\varepsilon\le1/(2a)$ this is at least
+$(0.64-0.5\log3)\,n/a>0.09\,n/a$.
+\end{proof}
+
+By M7c.9, $a\le\frac{13}{12}(1+\log n)$, so the second condition is
+harmless. The first asks for $\varepsilon$ of order
+$1/\log\log n$ when $n$ has many small prime factors. A form such
+as Baker's conjectured explicit bound
+$c<\frac65 r(\log r)^{\omega}/\omega!$, with
+$r=\operatorname{rad}(abc)$ and $\omega$ its number of prime factors,
+is adequate in both theorems. Beyond $H>T$ the exclusive input is
+itself unproved, so nothing here applies there.
+
+\section{With $e=1$: a second triple}
+Now $m=2$, $u=v_3(m)=0$, $B=E+1$ and $B'=B/2=(E+1)/2$. The ordinary
+part of $AB$ is $C=DB'$, and $|P|=f$. Since $3^n-1=2ED$ and
+$E=2B'-1$,
+\begin{equation}\label{eq:second}
+ 3^n+(2D-1)=4DB'.
+\end{equation}
+The three terms are coprime, because $D\equiv1\bmod12$ gives
+$2D-1\equiv1\bmod12$.
+
+\begin{proposition}\label{prop:square}
+Under abc$_{K,\varepsilon}$, with $e=1$ and the exclusive input,
+\begin{align*}
+ \log\frac{D}{\operatorname{rad}D}&<\varepsilon n\log3+\log K',\\
+ \log\frac{B'}{\operatorname{rad}B'}&<\varepsilon n\log3
+   +(1+2\varepsilon)\log D+\log K+(1+\varepsilon)\log12 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+For the first, use the triple of Proposition~\ref{prop:first}:
+$2ED<K(6E\operatorname{rad}D)^{1+\varepsilon}$ and $E<3^n/D$. For the
+second, the radical of \eqref{eq:second} is at most
+$3\cdot2D\cdot2D\operatorname{rad}B'$. So
+$4DB'<K(12D^2\operatorname{rad}B')^{1+\varepsilon}$, and
+$\operatorname{rad}B'\le B'<3^n$.
+\end{proof}
+
+Each $q\in Q$ occurs exactly twice in $C$, so $q$ divides
+$C/\operatorname{rad}C$. Since
+$C/\operatorname{rad}C\le(D/\operatorname{rad}D)(B'/\operatorname{rad}B')\gcd(D,B')$,
+\begin{equation}\label{eq:Q}
+ \sum_{q\in Q}\log q\le\log\frac{C}{\operatorname{rad}C}
+ <2\varepsilon n\log3+(2+2\varepsilon)\log D+2\log K+O(1).
+\end{equation}
+For prime $n$ one has $D=\Phi_n(3)/E$, so $\log D<7\cdot10^6$ in the
+bounded range of M7c.8. Then $Q$ is thin and $C$ is squarefree up to
+a factor $3^{2\varepsilon n}$. For composite $n$, $D$ also contains
+the lower cyclotomic layers, of total size about
+$3^{n-\varphi(n)}$, and \eqref{eq:Q} is correspondingly weaker.
+
+\begin{remark}
+In the proof of Theorem~3.1 of M7c.8, $\log C$ is bounded by
+$84=2\log X$ times the number of prime factors, because each prime
+may occur twice. Writing $\log C\le42\,\omega(C)+\log(C/\operatorname{rad}C)$
+and using \eqref{eq:Q} for prime $n$ gives
+\[
+ (1-2\varepsilon)\,n\log3\lesssim42\,\omega(C),
+\]
+in place of $n\log3<84\,\omega(C)$. This improves the ceiling
+$n<1.61\cdot10^{18}$ by the factor $2(1-2\varepsilon)$. It helps only
+when $\varepsilon<1/4$, and halves the ceiling only as
+$\varepsilon\to0$.
+\end{remark}
+
+\section{Why this does not exclude the case}
+\begin{enumerate}
+\item In both triples $E$ occurs only to the first power. abc sees it
+only through the radical, and cannot tell a prime $E$ from a
+squarefree composite. This is the shape of Descartes' spoof, with all
+other exponents two and the special factor to the first power. We
+know no spoof with a factor $3^f$, $f\ge4$, so this is a warning and
+not a counterexample.
+\item At $m=2$ every odd prime dividing $B=E+1$ has full order for
+$E$. The M7c.9 inequality at $\Phi_m(E)$ then reduces to
+$\log E\ll H$. With $\log E>0.85\,n\log3$ this is no stronger than
+$H>n\log n/2000$, which M7c.9 already has.
+\item We found no contradiction between the unit counts at the
+targets in $P$ and the path forest $p\mapsto F(p)/3$ once $Q$ is
+thin. An argument would need one of: an upper bound on $H$; a lower
+bound $U\ge c|P|$ with a good constant $c$; or a use of the primality
+of $E$ beyond $\operatorname{ord}_E(3)=n$. Any such argument should
+be tested against the spoof in item~1.
+\end{enumerate}
+
+\section{Status}
+All arithmetic above was done by hand and the numerical constants in
+Theorems~\ref{thm:bounded} and~\ref{thm:variable} were checked with a
+calculator. There is no code or record for this note. It depends only
+on the merged notes M7c.5--9. If PR~\#50 (M7c.5 under ERH,
+$U>10^{13}$) is accepted, the lower bound on $n$ in
+Theorem~\ref{thm:bounded} rises accordingly and the condition on
+$\log K$ relaxes by the same factor. Independent review should check
+the coprimality of \eqref{eq:second}, the use of $e\equiv1\bmod4$ to
+get $e\ge5$, and the inequality $\gcd(D,B')\le D$ in \eqref{eq:Q}.
+\end{document}
