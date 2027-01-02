@@ -1,0 +1,248 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[Counting composite reduced images]{Counting composite reduced images in an odd perfect number\\
+{\normalfont\small M7c.5, draft 1 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+We combine increasing paths with the interval sieve of M7b.7.
+Only the starts of paths and a bounded number of primes per start
+need the long interval estimate. The result is a lower bound on
+the number of composite reduced images when 3 is the only high
+nonspecial prime. The finite part is computer assisted.
+\end{abstract}
+\maketitle
+\section{The claim}
+Let $N$ be odd perfect, with Euler prime $E$ and exponent $e$, both
+1 modulo 4. Suppose $3^f\Vert N$ with $f\ge4$ even and all remaining
+primes other than $E$ ordinary, of exponent two. Write $P,Q$ for
+the ordinary primes 1 and 2 modulo 3 respectively. Put
+$F(t)=t^2+t+1$, $T(p)=F(p)/3$ for $p\in P$, and
+$U=|\{p\in P:T(p)\text{ is composite}\}|$.
+\begin{theorem}\label{th:many}
+With these hypotheses the computational bounds below imply
+$U>650\,000\,000\,000$ and $f\ge U$. In particular the same lower bound
+applies to $C_1+D_1$ in the project's notation.
+\end{theorem}
+By $\sigma(N)=2N$, each odd target receives its exponent in
+incoming prime factors, counted with multiplicity. A prime other
+than 3 dividing $F(t)$ gives order three for $t$ and is 1 modulo 3.
+Also $v_3(F(p))=1$ for $p\in P$ by expansion at $1+3j$.
+This gives $f\ge |P|\ge U$. Either $E$ divides some $F(t)$ or it
+divides $\sigma(3^f)$. In the latter case 3 has odd order modulo
+$E$ and is a square there. Reciprocity gives $E\equiv1\pmod3$,
+so in both cases $E\equiv1\pmod{12}$.
+
+\section{Finite exclusions and the middle interval}
+Set $L=10^5$, $Y=10^{11}$ and $S=10^{15}$. We use the following
+two finite computations. The last section gives the replay procedure.
+
+For each prime from 5 through $L$ assume it occurs. Expand forced
+primes once each in increasing order among pending labels. An ordinary
+$t$ forces the checked divisors of $F(t)$, and an Euler label forces
+those of $t+1$ since $e$ is odd. Ignore 2 and 3 throughout. An input
+above two at a known nonspecial prime is impossible. In a run without
+a designated Euler prime use this contradiction only for labels
+outside the class 1 modulo 12. At every candidate $t$ in that class
+before its ordinary expansion also restart the seed with $E=t$ fixed.
+Retain the seed if any run exhausts the queue without contradiction.
+
+This branching is exhaustive. Until the actual Euler prime is reached,
+the undesignated run uses valid ordinary consequences. If reached,
+the restart with that prime fixed uses only valid consequences.
+If never reached, the undesignated run itself must survive.
+A missing factor can only weaken the implications. In particular
+the calculation does not presume complete factorization of $F(t)$.
+
+The replay leaves 74 possible labels with least element 4297.
+Thus every prime in the support other than 3 exceeds 4000.
+For the ordinary primes in $(L,Y]$ sieve out composites and, for
+every excluded prime $p\equiv1\pmod3$ through $L$, both roots
+of $F$ modulo $p$. The roots are $a,p-1-a$ for a nontrivial
+cube root of unity $a$. An actual ordinary prime survives.
+For every retained label $t$ count $\lceil S/t\rceil$ units.
+\[
+\begin{array}{c|r|r}
+\text{interval}&\text{retained}&\text{units}\\ \hline
+[5,L]&74&2579169614469\\
+(L,Y]&613164751&115940081563387
+\end{array}
+\]
+Denote the sum of the two unit counts divided by $S$ by $B$.
+Counting the small possible Euler label here as well is harmless.
+
+\section{Where the number of paths enters}
+Draw edges $p\to T(p)$ for prime images on $P\cup\{E\}$.
+Injectivity and $T(p)>p$ give disjoint increasing paths. There
+are $U+1$ terminal vertices including $E$, hence $U+1$ starts.
+Assign each $q\in Q$ to one divisor in $P$ of $F(q)$ if possible.
+At a start at most two assignments are possible. At a noninitial
+$r=T(s)\in P$ there is at most one, since $s$ already consumes one
+unit. Its assigned $q$ satisfies $q\ge r-s-1>r/2$ by the two roots
+$s,-1-s$ modulo $r$ and $q\ne s$. The Euler vertex receives no
+assignments under this convention.
+
+For a noninitial ordinary vertex and its possible assignment count
+only primes above $Y$. Their reciprocal sum is at most
+$\min(2/Y,3/r)\le\min(2/Y,9/s^2)$. Distinct predecessors give the
+following bound on all such contributions, with $J=300000$,
+\[
+ I=2J/Y+9/J,
+\]
+using $\sum_{s>J}s^{-2}\le1/J$.
+
+Every unassigned $q$ has $F(q)=E^a$. Even $a$ is impossible between
+consecutive squares. For each odd $a$ there is at most one $q$.
+Reserve a single position for $a=1$. For $a=3+2j$, $j\ge0$,
+we have $q+1>E^{a/2}$, hence $q>240000\cdot4000^j$.
+Their total reciprocal contribution is at most
+$V=4000/(3999\cdot240000)$.
+
+It remains to count only ordinary starts, primes assigned to them,
+and the reserved position. Call this set above $Y$ the set $A$.
+Under $U\le K$ we have $|A|\le M=3(K+1)+1$.
+This converts a bound on composite images into a bound on the
+number of terms that need an interval sieve.
+
+\section{The interval estimate}
+We reproduce the argument of the repository's M7b.7 design report
+with a single exceptional target. For $Y\le x$ and $2\le d_0<Y$
+let $C(x)=|A\cap(Y,x]|$. Discard sources hitting an ordinary target
+through $d_0$. There are at most $d_0$ such sources because each
+target receives two units and there are at most $d_0/2$ odd primes.
+The remaining labels avoid zero modulo every prime $p\le d_0$.
+If $p\equiv1\pmod3$ and $p\ne E$ they also avoid both roots
+of $F$, since such a target is absent or ordinary.
+
+Let $\rho_p$ be the number of forbidden classes. For squarefree $d$
+put $g(d)=\prod_{p\mid d}\rho_p/(p-\rho_p)$ and sum $g(d)$ over
+squarefree $d\le d_0$ to get $G$. Then
+\begin{equation}\label{eq:sieve}
+ C(x)\le d_0+(x-Y+2d_0^2)/G .
+\end{equation}
+For completeness take the local function equal to 1 on allowed
+classes and $-(p-\rho_p)/\rho_p$ elsewhere. It has mean zero
+and mean square $1/g(p)$. The product modulo $d$ has Fourier
+support on reduced fractions of denominator $d$ by the Chinese
+remainder theorem. Its squared Fourier norm is $1/g(d)$.
+On the remaining set of size $n$ the product is 1. Cauchy's
+inequality bounds $g(d)n^2$ by the sum of squared exponential
+sums on this set at these fractions. Include zero for $d=1$.
+
+All fractions together have circular spacing at least $1/h$ with
+$h=d_0^2$. On an interval of $m$ integer positions the Fourier
+matrix has squared operator norm at most $m+2h$. Indeed translate
+to $[1,m]$ and majorize its indicator by the convolution of the
+indicator of $[2-h,m]$ with uniform mass on $[0,h-1]$ on the
+integers. The mass is $m+h-1$. Geometric summation bounds its
+Fourier modulus away from zero by $1/(4h\|\theta\|^2)$, with
+$\|\theta\|$ distance to the nearest integer. In the weighted Gram
+matrix the off-diagonal absolute row sum is at most
+$2\sum_{j\ge1}h/(4j^2)\le h$ by spacing in both directions.
+The row sum bound and adjoint duality prove the norm estimate.
+Thus $Gn^2\le(m+2h)n$ with $m=\lfloor x\rfloor-Y$, proving
+\eqref{eq:sieve} also when $n=0$.
+
+\section{Exact integration and comparison}
+Compute $G_0$ as for $G$ but use three forbidden residues at all
+primes 1 modulo 3, even $E$. The terms not divisible by $E$ alone
+sum to at least $(1-3/E)G_0$, since multiplying those terms by
+$3/(E-3)$ covers all terms containing $E$. Hence
+$G\ge(3997/4000)G_0$. The program starts each weight at $S$,
+multiplies by $\rho_p/(p-\rho_p)$ rounding down at every step,
+and sets nonsquarefree weights to zero. Let $g_i$ be the resulting
+sum divided by $S$ and multiplied by $3997/4000$ for the level below.
+
+Use $i=0,\dots,9$, $a_i=2^iY$, $d_i=\lfloor\sqrt{a_i/32}\rfloor$.
+Integrating \eqref{eq:sieve} with $d_0$ there taken equal to $d_i$
+over $[a_i,2a_i]$ gives
+\[
+ \int_{a_i}^{2a_i}\frac{C(x)}{x^2}\,dx
+ \le \frac{694}{1000g_i}
+   +\frac{d_i+(2d_i^2-Y)/g_i}{2a_i}.
+\]
+The first six terms of the series for $\exp(0.694)$ sum to more than
+two, giving the logarithm bound. The substitution of $g_i$
+is valid before integration because $x-Y+2d_i^2$ is positive.
+Rounding each bound up to units of $1/S$ and adding gives
+$D=148386701991704/S$. Since $C(x)\le M$ everywhere,
+\[
+ \sum_{t\in A}\frac1t=\int_Y^\infty\frac{C(x)}{x^2}\,dx
+ \le D+\frac{M}{1024Y}.
+\]
+The integral starts at $Y$ because $A$ includes only labels above $Y$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:many}]
+Take $K=650\,000\,000\,000$. Suppose $U\le K$.
+Since the contribution from 3 to $\sigma(N)/N$ is below $3/2$,
+the log of the product of all other contributions exceeds
+$\log(4/3)$. For $t>4000$ the contribution is bounded by
+$\log(t/(t-1))\le1/(t-1)\le(4000/3999)/t$.
+Pay separately for $E$ using $1/3999$. Thus
+\[
+ \log(4/3)<
+ \frac{1}{3999}+\frac{4000}{3999}
+ \left(B+I+V+D+\frac{3(K+1)+1}{1024Y}\right)
+ \le\frac{286310667295017}{S}.
+\]
+But the first two positive terms of the series for
+$2\operatorname{arctanh}(1/7)$ give
+\[
+ \log(4/3)>\frac27+\frac{2}{3\cdot7^3}>
+ \frac{287657920310981}{S}.
+\]
+This contradiction proves the claim.
+\end{proof}
+
+\section{Verification and limits}
+The computer-assisted part uses the two JSON files with prefix
+\texttt{m7c-5} in the notes directory and the Python and C++ sources
+in the package. From the repository root, with Python, SymPy for
+the project tests and a C++17 compiler named \texttt{g++}, run
+\begin{verbatim}
+python -m sigmagraph.m7c_many > replay.json
+diff -u notes/m7c-5.json replay.json
+python -m unittest discover -s tests -p 'test_m7c_many.py'
+\end{verbatim}
+The first command runs the full interval pass. The shorter tests
+use its stored total for the final comparison.
+
+The hints file records divisors of integers and certificates of
+primality. It can be treated as untrusted. The checker sieves primes
+through $L$, then checks larger labels $p$ in order. The listed
+smaller primes must exhaust $p-1$ by repeated division. A witness
+$g$ satisfies $g^{p-1}=1\bmod p$ and $g^{(p-1)/q}\ne1\bmod p$
+for every distinct prime $q\mid p-1$. Hence its order is $p-1$,
+which forces $p$ prime. Every divisor used is verified and the
+multiplicity recomputed. The input generation used partial
+factorization only to discover divisors.
+
+The C++ pass represents $L+1+2j$ at position $j$. For residue $r$
+modulo an odd prime $p$ the strike starts at the least nonnegative
+representative of $(r-L-1)(p+1)/2$ modulo $p$. For the ordinary
+prime sieve it starts no earlier than $p^2$. This protects primes
+between $L$ and $\sqrt Y$. Sieve primes through 320000 suffice.
+The next strike is carried between blocks of $2^{19}$ positions.
+Integer sums fit signed 64-bit arithmetic since the reciprocal
+sum is bounded by the harmonic sum through $Y$ plus $Y/S$ after
+rounding. The tests compare an initial interval and the last block
+with direct indexing. For a separate check through $10^9$ the two
+implementations gave 7568125 survivors and 86068239635793 units.
+
+The result is a necessary condition for the stated family. It
+provides no upper bound for $f$ or $U$, and makes no assertion
+about two or more high nonspecial primes. It uses the M7c.4 path
+method but does not require its numerical conclusion or the earlier
+published lower bound for $f$. The restricted row is optional.
+No production model or certificate registry is changed.
+\end{document}
