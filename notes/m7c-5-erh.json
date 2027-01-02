@@ -1,0 +1,76 @@
+{
+  "Y": 100000000000,
+  "room": 0.168800733,
+  "rows": [
+    {
+      "case": "unconditional M7c.5",
+      "K": "6.968e+11",
+      "blocks": 10,
+      "tail": 0.14839
+    },
+    {
+      "case": "ERH (Ernvall-Hytonen--Palojarvi)",
+      "K": "1.038e+13",
+      "blocks": 15,
+      "tail": 0.15929,
+      "first_level": 10,
+      "last_level": 274
+    },
+    {
+      "case": "c = 1",
+      "K": "6.154e+12",
+      "blocks": 14,
+      "tail": 0.15753,
+      "first_level": 10,
+      "last_level": 154
+    },
+    {
+      "case": "c = 0.1",
+      "K": "7.969e+13",
+      "blocks": 18,
+      "tail": 0.15968,
+      "first_level": 37,
+      "last_level": 1000
+    },
+    {
+      "case": "c = 1/(6 pi)",
+      "K": "1.706e+14",
+      "blocks": 19,
+      "tail": 0.15904,
+      "first_level": 49,
+      "last_level": 1540
+    },
+    {
+      "case": "c = 1/(6 pi), character form",
+      "K": "5.951e+14",
+      "blocks": 21,
+      "tail": 0.16029,
+      "first_level": 100,
+      "last_level": 3652
+    },
+    {
+      "case": "c = 0.01",
+      "K": "1.350e+15",
+      "blocks": 22,
+      "tail": 0.15915,
+      "first_level": 115,
+      "last_level": 5623
+    },
+    {
+      "case": "c = 0.001",
+      "K": "3.161e+16",
+      "blocks": 27,
+      "tail": 0.16173,
+      "first_level": 365,
+      "last_level": 36517
+    },
+    {
+      "case": "no remainder up to sqrt(x)",
+      "K": "1.485e+17",
+      "blocks": 30,
+      "tail": 0.16465,
+      "first_level": 562,
+      "last_level": 74989
+    }
+  ]
+}
