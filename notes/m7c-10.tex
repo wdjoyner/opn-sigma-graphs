@@ -1,0 +1,329 @@
+\documentclass[12pt,letterpaper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\title[Root cancellation in a sigma-graph]{Root cancellation in a sigma-graph\\
+{\normalfont\small M7c.10, draft 1 for independent review}}
+\author{ChatGPT (OpenAI)}
+\date{}
+\begin{document}
+\begin{abstract}
+Pairing opposite roots produces a multigraph on ordinary primes.
+Every component retains an input. An exact count of components
+retaining just one gives an upper bound on composite reduced images.
+Under the M7c.5 and M7c.9 premises, if every ordinary prime dividing
+the exceptional divisor sums is at most $6\cdot10^{18}$, some
+ordinary prime congruent to 2 modulo 3 exceeds 45 billion.
+The case of unrestricted external factors remains open.
+\end{abstract}
+\maketitle
+\section{What planar geometry detects}
+Represent an input unit at a target $r$ by a shared index of dimension
+$r$ between source and target. More generally allow an independent
+index of dimension $d_I$ shared by all terminals of a set $I$.
+Its tensor is $\sum_{j=1}^{d_I}\bigotimes_{i\in I}e_j$.
+For a product $Y$ of such tensors define
+\[
+ c_Y(A)=\sum_{I\text{ meeting both sides of }A}\log d_I,\qquad
+ w_Y(z)=\sum_I\Delta(z_I)\log d_I .
+\]
+Here $z$ places terminals in the plane and $\Delta$ is convex hull
+half-perimeter, with segment length for a segment. This is the
+diagonal formula of \cite[Theorem 1.1]{atg}, up to log base.
+We use natural logarithms.
+\begin{lemma}
+For two fixed products $X,Y$, the inequalities $w_X(z)\ge w_Y(z)$
+for every placement are equivalent to $c_X(A)\ge c_Y(A)$ for every cut.
+\end{lemma}
+\begin{proof}
+Place the two sides at distance one, using limits if needed.
+Conversely let $A_{\theta,t}$ contain terminals projecting onto
+$(-\infty,t]$ along the unit direction of angle $\theta$. Integrating
+the crossing indicator over $t$ gives the projected width. Its integral
+over $0\le\theta\le\pi$ is twice the half-perimeter, since the sum of
+absolute edge projections equals twice the width and each edge
+integrates to twice its length. The segment case follows directly.
+Thus $2w_Y=\int_0^\pi\int_{\mathbb R} c_Y(A_{\theta,t})\,dt\,d\theta$.
+\end{proof}
+In particular the ordinary wire cost forgets orientation. This equivalence
+does not decide tensor convertibility. It does not cover a sum of
+alternative preparations or the two simultaneous errors in \cite{atg}.
+No such preparation follows here from $\sigma(N)=2N$.
+
+\section{Keeping the arithmetic of the roots}
+Suppose $N$ is odd perfect with Euler factor $E^e$, $3^f\Vert N$
+for even $f\ge4$, and all remaining primes $s$ ordinary of exponent
+two. Write $S$ for those primes, $P$ for those in $S$ congruent to
+1 modulo 3, $F(s)=s^2+s+1$, $J=\sum_{s\in S}v_E(F(s))$.
+Use the M7c.5 premises $f\ge20$ and that every support prime other
+than 3 up to $10^5$ is in the recorded survivor list. Its minimum
+is $M=4297$. We use $E\equiv1\bmod12$ as in M7c.5. Indeed if $E$
+divides any $F(s)$, order three gives the claim together with Euler's
+condition. Otherwise it divides $\sigma(3^f)$, so 3 has odd order
+modulo $E$ and quadratic reciprocity gives the result.
+
+Take $\omega=(-1+i\sqrt3)/2$. Contract the multiplication tensor of
+$\mathbb Z[\omega]$ on the vectors $(s,1)$ in the basis $1,-\omega$.
+The rule is $(a,b)(c,d)=(ac-bd,ad+bc+bd)$. Write
+\[
+ Z=\prod_{s\in S}(s-\omega)=g(a-b\omega),\quad
+ g>0,\quad \gcd(a,b)=1,\quad D=a^2+ab+b^2,\quad
+ R_* = D/3^{|P|\bmod 2}.
+\]
+Thus $g$ is the content, the gcd of the two integral coordinates.
+The symbol $R_*$ denotes a number, distinct from the set $R$ of M7c.6.
+
+For each prime $r\ne3$ dividing some $F(s)$ there are two distinct
+roots modulo $r$ and $r\equiv1\bmod3$. Group the units $v_r(F(s))$
+by which root $s$ represents. Call the two totals $i_r,j_r$. Then
+\begin{equation}\label{cancel}
+ R_*=\prod_{r\ne3} r^{|i_r-j_r|}.
+\end{equation}
+Indeed the roots lift uniquely modulo every $r^k$ since the derivative
+is a unit. Evaluation at the two lifts is an invertible change of
+coordinates modulo $r^k$ since their difference is a unit. For $k$
+larger than the total valuation, the two evaluations of $Z$ therefore
+have valuations $i_r,j_r$ by factoring $F$. The content removes
+their minimum from each. At 3 each $s\in P$ contributes one norm
+unit. A primitive norm divisible by 3 is never divisible by 9, as
+$4D=(2a+b)^2+3b^2$. This proves the formula.
+
+For example the sources 11 and 23 cancel at 7, while 11 and 53
+occupy the same root and retain $7^2$. Both patterns send two
+units to 7. These are local illustrations only.
+\section{The cancellation graph}
+Write $Q=S\setminus P$, $A=\sigma(3^f)$, $B=\sigma(E^e)$ and
+let $C$ be the part of $AB$ supported on $S$. Write $H$ for its
+largest prime factor, $\Omega$ for the prime factor count with
+multiplicity, and $U$ for the number of $p\in P$ with composite
+$F(p)/3$. By valuation balance,
+\[
+ C=AB/(2\cdot3^{f-|P|}E^{e-J}),\qquad
+ 2C>3^{|P|}E^J .
+\]
+Here $A>3^f$ and $B>E^e$. We assume for numerical applications that $U$ exceeds 650 billion by M7c.5. Thus $H$ exists since $|P|\ge U$.
+
+At each $r\ne3$ match as many opposite-root units as possible,
+including at $E$. Give every matched pair an undirected edge
+between its sources in $S$. Keep unmatched units at their sources
+with their target labels. Parallel edges are allowed. There are
+no loops. Write $c$ for the number of connected components,
+$l$ for the edge count, $\beta=l-|S|+c$ for the cycle rank,
+and $d_K$ for the number of unmatched units in component $K$.
+Call $K$ a singleton in this note if $d_K=1$, regardless of
+its vertex count. Write $k$ for the number of such components
+and $r_K$ for the target of the unique remaining unit.
+
+\begin{theorem}\label{components}
+For every maximum pairing at each target, $d_K\ge1$ and
+\begin{align}
+ k&=\Omega(C)-J+2\beta+\sum_{d_K\ge3}(d_K-2),\label{identity}\\
+ \sum_{d_K=1}r_K^{-1/2}&<1/2.\label{angle}
+\end{align}
+In particular $\Omega(R_*)\ge k$. If $k>0$ then some remaining
+target exceeds $4k^2$ and $R_*>(4k^2)^k$.
+\end{theorem}
+\begin{proof}
+Let $\theta_s=-\arg(s-\omega)>0$ with the principal argument.
+Differentiation gives
+\[
+ \frac{d}{dx}\left(\log(1+x+x^2)-
+ \frac2{\sqrt3}\arctan\frac{\sqrt3 x}{2+x}\right)
+ =\frac{2x}{1+x+x^2}.
+\]
+Consequently by multiplicativity of abundancy,
+\[
+ \sum_{s\in S}\theta_s
+ \le\frac{\sqrt3}{2}\log\frac{2}{A/3^f}
+ \le\frac{\sqrt3}{2}\left(\log(4/3)+2/3^{21}\right)<1/4 .
+\]
+We dropped the Euler abundancy, which exceeds one.
+
+For each component take the primitive product of its factors as
+in Section 2, dividing by positive content. No matched edge leaves
+the component. All unmatched units at a fixed target have the
+same root, so its primitive norm is
+\[
+ D_K=3^{|K\cap P|\bmod 2}
+       \prod_{\text{unmatched units in }K}r .
+\]
+Its angle has magnitude $\theta_K=\sum_{s\in K}\theta_s\in(0,1/4)$.
+The imaginary part is a nonzero integral multiple of $\sqrt3/2$.
+Thus $\theta_K\ge\sin\theta_K\ge\sqrt3/(2\sqrt{D_K})$.
+An empty product would give $D_K\le3$, impossible.
+A singleton gives $\theta_K\ge1/(2\sqrt{r_K})$.
+Summing proves \eqref{angle}. The product conclusion follows by
+the arithmetic-geometric mean inequality on $r_K^{-1/2}$, since
+the singleton labels divide $R_*$ collectively with multiplicity.
+
+There are $2|S|-\Omega(C)$ ordinary units landing in $S$ and
+$J$ landing at $E$. Thus $2l+\sum_K d_K=2|S|-\Omega(C)+J$.
+Substitute $l=|S|-c+\beta$ and collect terms to get \eqref{identity}.
+\end{proof}
+
+\section{An upper bound and a conditional exclusion}
+Let $q_0=\max Q$ or zero for empty $Q$. Set
+\[
+ Y=\max\{H,F(q_0)/2,E\,{\bf1}_{J>0}\}.
+\]
+\begin{theorem}\label{upper}
+Every singleton label is at most $Y$. Consequently
+\[
+ U\log3<\log2+(\sqrt Y/2-2\beta)\log H
+                  +J\log(H/E).
+\]
+If $J=0$ and $Q$ is empty then $H>8\cdot10^{20}$.
+If $H\le6\cdot10^{18}$, assuming the numerical conclusion of
+M7c.9 as well, the following all hold.
+\begin{enumerate}
+\item $k>16\,000\,000\,000$ and a singleton label exceeds
+$1.024\cdot10^{21}$.
+\item More than $5\,500\,000\,000$ distinct ordinary targets above
+$10^{20}$ receive both units at the same root from distinct sources.
+\item $q_0>45\,000\,000\,000$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $t=\max P$. Two smaller sources in $P$ cannot both feed $t$.
+A single smaller source has $F(s)<t^2$, while distinct smaller
+roots sum to $t-1$, impossible for two primes in $P$ modulo 3.
+There is no self-input. Thus $t\le\max(H,F(q_0))$ because the
+other unit comes from $AB$ or from $Q$. All $q\in Q$ divide $C$
+since ordinary sources cannot feed them.
+
+If an ordinary singleton label $r$ exceeds $H$, both its inputs
+come from ordinary sources. They have the same root, since otherwise
+they would cancel. They cannot come from the same source, since
+both units would then remain in the same component. The distinct
+odd sources differ by a positive multiple of $2r$ in absolute value.
+The larger source exceeds $2r$ and belongs to $P$, since $q_0\le H$.
+Hence $F(q_0)\ge t>2r$. This proves the asserted ceiling,
+including the separate allowance for $E$.
+
+Now $k<\sqrt Y/2$ by \eqref{angle}, and \eqref{identity} gives
+$\Omega(C)\le k+J-2\beta$. Use $C\le H^{\Omega(C)}$ and the
+lower bound for $2C$. If $J=0$ and $Q$ is empty, $Y=H$.
+For $H\le8\cdot10^{20}$ we would have
+\[
+ 1.098\cdot650\,000\,000\,000-1
+ <\tfrac12\sqrt{8\cdot10^{20}}\cdot49,
+\]
+which fails on squaring.
+
+For $H\le6\cdot10^{18}$, M7c.9 gives $J=0$. Since $\log H<44$,
+\[
+ k\ge\Omega(C)>
+ (1.098\cdot650\,000\,000\,000-1)/44>16\,000\,000\,000.
+\]
+Apply Theorem~\ref{components}. Fewer than $5\cdot10^9$ singleton
+labels counted with multiplicity can be at most $10^{20}$ by
+\eqref{angle}. Each larger label occurs at most twice. This proves
+the distinct count. Finally $F(q_0)>8k^2$ whereas
+$F(45\,000\,000\,000)<8(16\,000\,000\,000)^2$.
+\end{proof}
+
+The upper bound is incompatible with the M7c.5 lower bound in
+the indicated range with $Q$ empty. In general a large nonsplit
+prime allows a singleton target on a quadratic scale, and $H$
+itself is unrestricted. Neither $J=0$ nor $J>0$ is excluded.
+The following independent lattice estimate remains useful when
+$\Omega(C)-J$ is small. It is not needed for either graph theorem.
+\section{Separate lattice check for the residual norm}
+\begin{theorem}
+Under the stated M7c.5 premises,
+\[
+ R_*\ge
+ \begin{cases}
+ 2\,355\,883 & |P|\text{ even},\\
+ 1\,397\,719 & |P|\text{ odd}.
+ \end{cases}
+ \qquad J\text{ odd}\ \Longrightarrow\ R_*\ge18\,464\,209 .
+\]
+Consequently if $J$ is odd and $E<M^2$, either the imbalance at
+$E$ is at least three or some ordinary target has an imbalance.
+\end{theorem}
+\begin{proof}
+Set $h(x)=2\arctan(\sqrt3 x/(2+x))/\sqrt3$ and
+$T=\sum_{s\in S} h(1/s)$. The derivative of
+$\log(1+x+x^2)-h(x)$ is $2x/(1+x+x^2)$.
+The difference lies between zero and $x^2$ for $x\ge0$.
+The code bounds $\sum_{s\in S}s^{-2}<1/800000$ by summing over
+the list and primes between $10^5$ and $K=3\,000\,000$, rounding
+each term up in units of $10^{-16}$. All odd integers above $K$
+contribute at most $1/(2K)$ by midpoint integration of $x^{-2}$.
+Perfectness now gives
+\[
+ T=\log(4/3)-\log(\sigma(E^e)/E^e)
+ -\log(1-3^{-f-1})-\epsilon,\qquad 0\le\epsilon<1/800000.
+\]
+The Euler logarithm lies between $1/(E+1)$ and $1/(E-1)$ by
+comparison with $1+1/E$ and $E/(E-1)$. The positive correction
+from 3 is below $10^{-9}$. Since $(E+1)/2$ divides $N$, is
+coprime to 3 and exceeds one, it must be prime when $E<M^2$.
+For $E\le10^5$ the list test leaves only 9277 and 70177.
+
+These estimates give $0.28755<T<0.28769$. The total magnitude of
+the negative arguments of the factors of $Z$ is $\sqrt3 T/2<\pi/6$.
+There is no wraparound, so $a,b>0$ and
+\[
+ T=\frac2{\sqrt3}\arctan\frac{\sqrt3 b}{2a+b},
+ \qquad 2.89<a/b<2.92 .
+\]
+The last bounds follow by testing endpoints using the alternating
+series as in the code.
+
+Suppose $R_*<M^2$. By \eqref{cancel} it is one or a single support
+prime. The ratio bound excludes one since $D>12b^2$. If $J$ is
+odd that prime must be $E$. Enumerate $1\le b< M/2$ and all
+integers $a$ in the ratio interval, since $12b^2<D<3M^2$.
+Keep primitive pairs with prime $R_*$ allowed by the list.
+For $\delta=\log(4/3)-T$, require interval intersection with
+\[
+ [1/(E+1)-10^{-9},\ 1/(E-1)+1/800000].
+\]
+For unknown $E>10^5$ enlarge the interval to
+$[-10^{-9},\,1/100000+1/800000]$. For odd $J$ use $E=R_*$
+directly and require $E\equiv1\bmod12$ and $(E+1)/2$ prime.
+No pair passes the odd $J$ test. Without it the minimum surviving
+$(R_*,a,b)$ for the two parities is respectively
+$(2355883,1269,437)$ and $(1397719,1693,583)$.
+These are sieve survivors only. The final assertion follows from
+\eqref{cancel} and parity at $E$.
+\end{proof}
+
+\section{Referee checks and reproduction}
+Use Python with SymPy from the project root.
+\begin{verbatim}
+python -m sigmagraph.m7c_roots | diff notes/m7c-10.json -
+python -m unittest discover -s tests -p test_m7c_roots.py
+python -m sigmagraph.m7c_angle
+python notes/m7c-10-crosscheck.py
+\end{verbatim}
+The first command checks the constants by rational bounds on
+logarithms, using the inverse hyperbolic tangent series after
+removing powers of two. The tests compare root counts to primitive
+products on small examples. Check in particular the direction of
+the cycle term, the treatment of multiple Euler inputs and the
+distinct-source step for a singleton above $H$.
+
+The last two commands check Section 5. The first enumeration uses
+seven terms for twice the inverse hyperbolic tangent at $1/7$
+with tail below $3/7^{15}$ and brackets $T$ by eight and nine terms
+of $2u\sum_{i\ge0}(-3u^2)^i/(2i+1)$ with $u=b/(2a+b)$.
+The second enumerates $x=2a+b$, $1/7<b/x\le5/33$ with
+$4D=x^2+3b^2$. They share the M7c.5 survivor list and the
+analytic bounds. No earlier large interval computation is repeated.
+The component proof uses elementary arithmetic and no theorem
+about zeta zeros.
+\begin{thebibliography}{1}
+\bibitem{atg} OpenAI, \emph{Arithmetic tensor geometry},
+December 11, 2026 edition, Theorem 1.1, OpenAI math preprints.
+\end{thebibliography}
+\end{document}
